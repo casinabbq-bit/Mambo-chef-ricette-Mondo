@@ -1,0 +1,5 @@
+feedparser>=6.0.11
+beautifulsoup4>=4.12.3
+requests>=2.32.3
+google-genai>=0.8.0
+pydantic>=2.9.0
