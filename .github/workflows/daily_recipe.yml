@@ -1,0 +1,37 @@
+name: Daily Mambo Chef World Recipe
+
+on:
+  schedule:
+    - cron: '30 6 * * *'  # Ogni giorno alle 06:30 UTC (07:30/08:30 ora italiana)
+  workflow_dispatch:      # Permette anche l'avvio manuale con un clic da GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  generate-recipe:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Multi-Agent Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python main.py
+
+      - name: Commit and Push new recipe
+        run: |
+          git config --local user.email "bot@mambochefworld.local"
+          git config --local user.name "Mambo AI Bot"
+          git add _posts/ data/published_urls.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "🍳 Nuova ricetta dal mondo per Mambo Chef" && git push)
