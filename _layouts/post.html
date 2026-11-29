@@ -1,0 +1,80 @@
+---
+layout: default
+---
+
+<article class="post h-entry">
+
+  <a class="back-home"
+     href="{{ '/' | relative_url }}">
+    ← Torna a tutte le ricette
+  </a>
+
+  <header class="post-header">
+
+    <h1 class="post-title p-name">
+      {{ page.title | escape }}
+    </h1>
+
+    {% if page.subtitle %}
+      <p class="recipe-subtitle">
+        {{ page.subtitle | escape }}
+      </p>
+    {% endif %}
+
+    <p class="post-meta">
+
+      Pubblicata il
+
+      <time datetime="{{ page.date | date_to_xmlschema }}">
+        {{ page.date | date: "%d/%m/%Y" }}
+      </time>
+
+      {% if page.author %}
+        — {{ page.author | escape }}
+      {% endif %}
+
+    </p>
+
+    {% if page.categories.size > 0 %}
+
+      <div class="recipe-categories">
+
+        {% for category in page.categories %}
+
+          <span class="recipe-category">
+            {{ category | escape }}
+          </span>
+
+        {% endfor %}
+
+      </div>
+
+    {% endif %}
+
+  </header>
+
+  <div class="recipe-hero">
+
+    {% include recipe-image.html recipe=page %}
+
+  </div>
+
+  <button
+    class="recipe-button print-button"
+    type="button"
+    onclick="window.print()">
+    Stampa la ricetta
+  </button>
+
+  <div class="post-content e-content">
+
+    {{ content }}
+
+  </div>
+
+  <a class="recipe-button"
+     href="{{ '/' | relative_url }}">
+    ← Scopri altre ricette
+  </a>
+
+</article>
