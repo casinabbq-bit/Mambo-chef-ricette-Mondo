@@ -284,3 +284,293 @@ a {
     }
 
 }
+/* ======================================
+   MAMBO CHEF - FASE 3
+   NAVIGAZIONE E RICERCA
+   ====================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* MENU DI NAVIGAZIONE */
+
+.mambo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.mambo-brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none !important;
+}
+
+.brand-name {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #ffffff;
+}
+
+.brand-subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    color: #d7a64b;
+}
+
+.mambo-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.mambo-nav a,
+.mambo-nav a:visited {
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.mambo-nav a:hover {
+    color: #d7a64b !important;
+}
+
+
+/* PRESENTAZIONE HOMEPAGE */
+
+.mambo-welcome {
+    background: linear-gradient(
+        135deg,
+        #202b25,
+        #426b50
+    );
+
+    color: #ffffff;
+    padding: 55px 35px;
+    border-radius: 20px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.welcome-label {
+    color: #e4bd70;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.mambo-welcome h1 {
+    color: white;
+    font-size: 46px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.welcome-subtitle {
+    font-size: 22px;
+}
+
+.recipe-total {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 8px 20px;
+    margin-top: 15px;
+}
+
+
+/* MOTORE DI RICERCA */
+
+.recipe-search {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e8e3d8;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+}
+
+.recipe-search h2 {
+    margin-top: 0;
+    font-size: 27px;
+}
+
+.recipe-search label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #426b50;
+}
+
+.search-input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    background: #faf8f2;
+    border: 2px solid #ddd9d0;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 18px;
+    color: #202b25;
+}
+
+.search-input:focus,
+.search-filters select:focus {
+    border-color: #426b50;
+    outline: 2px solid #b5c9b9;
+}
+
+.search-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.filter-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-filters select {
+    width: 100%;
+    background: #faf8f2;
+    border: 2px solid #ddd9d0;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 16px;
+    color: #202b25;
+}
+
+.search-reset {
+    padding: 14px 20px;
+    background: #e9f0e8;
+    color: #426b50;
+    border: 0;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-reset:hover {
+    background: #d9e7d8;
+}
+
+.search-count {
+    color: #667366;
+    font-size: 14px;
+    margin-top: 18px;
+    margin-bottom: 0;
+}
+
+
+/* GRIGLIA DELLE RICETTE */
+
+.post-list {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.recipe-card[hidden],
+.no-results[hidden] {
+    display: none !important;
+}
+
+.no-results {
+    background: #ffffff;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px solid #e8e3d8;
+}
+
+
+/* TABLET */
+
+@media screen and (max-width: 900px) {
+
+    .post-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .mambo-nav {
+        gap: 15px;
+    }
+
+}
+
+
+/* SMARTPHONE */
+
+@media screen and (max-width: 600px) {
+
+    .mambo-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .mambo-brand {
+        text-align: center;
+    }
+
+    .mambo-nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .mambo-nav a {
+        font-size: 13px;
+    }
+
+    .mambo-welcome {
+        padding: 35px 20px;
+    }
+
+    .mambo-welcome h1 {
+        font-size: 32px;
+    }
+
+    .welcome-subtitle {
+        font-size: 18px;
+    }
+
+    .recipe-search {
+        padding: 20px;
+    }
+
+    .search-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .post-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* STAMPA */
+
+@media print {
+
+    .recipe-search,
+    .mambo-welcome,
+    .mambo-nav {
+        display: none !important;
+    }
+
+}
