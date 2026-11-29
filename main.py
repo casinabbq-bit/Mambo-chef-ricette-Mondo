@@ -2,6 +2,7 @@
 import os
 import re
 import json
+import time
 import random
 import logging
 from datetime import datetime
@@ -25,7 +26,7 @@ from google.genai import types
 MODEL_ID = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 
-MAX_CANDIDATES = 5
+MAX_CANDIDATES = 1
 MIN_PAGE_LENGTH = 400
 
 POSTS_DIR = Path("_posts")
@@ -51,6 +52,18 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger("MamboRecipes")
+
+
+# ============================================================
+# ECCEZIONI
+# ============================================================
+
+class QuotaExceededError(Exception):
+    pass
+
+
+class TemporaryGeminiError(Exception):
+    pass
 
 
 # ============================================================
@@ -106,13 +119,6 @@ class BlogArticle(BaseModel):
     seo_description: str
 
 
-class QCReport(BaseModel):
-    approved: bool
-    score: int
-    problems: list[str] = Field(default_factory=list)
-    suggestions: list[str] = Field(default_factory=list)
-
-
 # ============================================================
 # INIZIALIZZAZIONE
 # ============================================================
@@ -127,10 +133,10 @@ client = genai.Client(api_key=API_KEY)
 
 
 # ============================================================
-# STORICO PUBBLICAZIONI
+# STORICO
 # ============================================================
 
-def load_history() -> set[str]:
+def load_history():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     if not HISTORY_FILE.exists():
@@ -146,14 +152,16 @@ def load_history() -> set[str]:
         return set()
 
     except Exception as error:
-        logger.warning("Impossibile leggere lo storico: %s", error)
+        logger.warning("Errore lettura storico: %s", error)
         return set()
 
 
-def save_history(history: set[str]) -> None:
+def save_history(history):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    with open(HISTORY_FILE, "w", encoding="utf-8") as file:
+    temporary_file = HISTORY_FILE.with_suffix(".tmp")
+
+    with open(temporary_file, "w", encoding="utf-8") as file:
         json.dump(
             sorted(history),
             file,
@@ -161,39 +169,50 @@ def save_history(history: set[str]) -> None:
             indent=2,
         )
 
+    temporary_file.replace(HISTORY_FILE)
+
 
 # ============================================================
 # UTILITÀ
 # ============================================================
 
-def safe_slug(text: str) -> str:
+def safe_slug(text):
     text = text.lower().strip()
-    text = re.sub(r"[àáâãäå]", "a", text)
-    text = re.sub(r"[èéêë]", "e", text)
-    text = re.sub(r"[ìíîï]", "i", text)
-    text = re.sub(r"[òóôõö]", "o", text)
-    text = re.sub(r"[ùúûü]", "u", text)
+
+    replacements = {
+        "à": "a", "á": "a", "ä": "a",
+        "è": "e", "é": "e", "ë": "e",
+        "ì": "i", "í": "i", "ï": "i",
+        "ò": "o", "ó": "o", "ö": "o",
+        "ù": "u", "ú": "u", "ü": "u",
+    }
+
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+
     text = re.sub(r"[^a-z0-9]+", "-", text)
-    return text.strip("-")[:80]
+
+    return text.strip("-")[:80] or "ricetta-mambo"
 
 
-def clean_text(text: str) -> str:
+def clean_text(text):
     text = re.sub(r"\s+", " ", text or "")
     return text.strip()
 
 
-def get_page(url: str) -> str:
+def get_page(url):
     try:
         response = requests.get(
             url,
             headers={"User-Agent": USER_AGENT},
             timeout=25,
         )
+
         response.raise_for_status()
         return response.text
 
     except Exception as error:
-        logger.warning("Errore download %s: %s", url, error)
+        logger.warning("Download non riuscito %s: %s", url, error)
         return ""
 
 
@@ -201,7 +220,7 @@ def get_page(url: str) -> str:
 # ESTRAZIONE RICETTE DALLE PAGINE WEB
 # ============================================================
 
-def extract_jsonld_recipe(soup: BeautifulSoup) -> dict | None:
+def extract_jsonld_recipe(soup):
     scripts = soup.find_all(
         "script",
         type="application/ld+json",
@@ -245,14 +264,13 @@ def extract_jsonld_recipe(soup: BeautifulSoup) -> dict | None:
     return None
 
 
-def extract_recipe_page(url: str) -> dict | None:
+def extract_recipe_page(url):
     html = get_page(url)
 
     if not html:
         return None
 
     soup = BeautifulSoup(html, "html.parser")
-
     recipe_data = extract_jsonld_recipe(soup)
 
     for element in soup([
@@ -267,10 +285,12 @@ def extract_recipe_page(url: str) -> dict | None:
     ]):
         element.decompose()
 
-    page_text = clean_text(soup.get_text(" ", strip=True))
+    page_text = clean_text(
+        soup.get_text(" ", strip=True)
+    )
 
     if len(page_text) < MIN_PAGE_LENGTH:
-        logger.info("Pagina troppo breve: %s", url)
+        logger.info("Pagina troppo breve.")
         return None
 
     title = ""
@@ -287,39 +307,31 @@ def extract_recipe_page(url: str) -> dict | None:
     return {
         "url": url,
         "title": clean_text(title),
-        "text": page_text[:14000],
+        "text": page_text[:12000],
         "jsonld": recipe_data,
     }
 
 
 # ============================================================
-# RICERCA CANDIDATI RSS
+# RICERCA RSS
 # ============================================================
 
-def scout(
-    history: set[str],
-    max_candidates: int = MAX_CANDIDATES,
-) -> list[dict]:
-
-    logger.info("Avvio ricerca ricette tramite RSS...")
+def scout(history):
+    logger.info("Avvio ricerca ricette tramite RSS.")
 
     feeds = RSS_FEEDS.copy()
     random.shuffle(feeds)
 
-    candidates = []
     visited = set()
 
     for feed_url in feeds:
-        if len(candidates) >= max_candidates:
-            break
 
         logger.info("Analisi feed: %s", feed_url)
 
         try:
             feed = feedparser.parse(feed_url)
-
         except Exception as error:
-            logger.warning("Errore feed %s: %s", feed_url, error)
+            logger.warning("Errore feed: %s", error)
             continue
 
         entries = list(feed.entries)
@@ -327,22 +339,16 @@ def scout(
 
         for entry in entries[:15]:
 
-            if len(candidates) >= max_candidates:
-                break
-
             url = entry.get("link", "").strip()
 
-            if not url:
-                continue
-
-            if url in history or url in visited:
+            if not url or url in history or url in visited:
                 continue
 
             visited.add(url)
 
-            parsed_url = urlparse(url)
+            parsed = urlparse(url)
 
-            if parsed_url.scheme not in ("http", "https"):
+            if parsed.scheme not in ("http", "https"):
                 continue
 
             logger.info(
@@ -355,39 +361,42 @@ def scout(
             if not page:
                 continue
 
-            candidates.append(page)
+            # Preferisce pagine con dati strutturati Recipe.
+            if page.get("jsonld"):
+                ingredients = page["jsonld"].get(
+                    "recipeIngredient", []
+                )
+                instructions = page["jsonld"].get(
+                    "recipeInstructions", []
+                )
+
+                if len(ingredients) < 2 or not instructions:
+                    logger.info(
+                        "Dati strutturati incompleti: salto."
+                    )
+                    continue
 
             logger.info(
-                "Candidato acquisito (%s/%s): %s",
-                len(candidates),
-                max_candidates,
+                "Candidato selezionato: %s",
                 page["title"],
             )
 
-    logger.info(
-        "Ricerca completata. Candidati raccolti: %s",
-        len(candidates),
-    )
+            return page
 
-    return candidates
+    return None
 
 
 # ============================================================
-# CHIAMATE GEMINI
+# CHIAMATE GEMINI CON GESTIONE ERRORI
 # ============================================================
 
-def ai_call(
-    prompt: str,
-    response_schema,
-    attempts: int = 3,
-):
-    last_error = None
+def ai_call(prompt, response_schema, attempts=3):
 
     for attempt in range(1, attempts + 1):
 
         try:
             logger.info(
-                "Chiamata Gemini %s (tentativo %s/%s)",
+                "Chiamata Gemini %s - tentativo %s/%s",
                 MODEL_ID,
                 attempt,
                 attempts,
@@ -399,37 +408,75 @@ def ai_call(
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
                     response_schema=response_schema,
-                    temperature=0.4,
+                    temperature=0.3,
                 ),
             )
 
             if getattr(response, "parsed", None) is not None:
-                return response.parsed
+                return response_schema.model_validate(
+                    response.parsed
+                )
 
             if not response.text:
-                raise ValueError("Gemini ha restituito una risposta vuota.")
+                raise ValueError("Risposta Gemini vuota.")
 
-            return response_schema.model_validate_json(response.text)
-
-        except Exception as error:
-            last_error = error
-
-            logger.warning(
-                "Errore Gemini al tentativo %s: %s",
-                attempt,
-                error,
+            return response_schema.model_validate_json(
+                response.text
             )
 
-    raise RuntimeError(
-        f"Gemini non ha completato la richiesta: {last_error}"
+        except Exception as error:
+
+            message = str(error).upper()
+
+            # Quota esaurita: non riprovare e non passare
+            # ad altre ricette.
+            if (
+                "429" in message
+                or "RESOURCE_EXHAUSTED" in message
+                or "QUOTA" in message
+            ):
+                logger.error(
+                    "QUOTA GEMINI ESAURITA. "
+                    "Interruzione immediata."
+                )
+                raise QuotaExceededError(str(error)) from error
+
+            # Errore temporaneo del servizio.
+            if (
+                "503" in message
+                or "UNAVAILABLE" in message
+                or "500" in message
+            ):
+                if attempt < attempts:
+                    wait_seconds = 15 * (2 ** (attempt - 1))
+
+                    logger.warning(
+                        "Gemini temporaneamente indisponibile. "
+                        "Attendo %s secondi.",
+                        wait_seconds,
+                    )
+
+                    time.sleep(wait_seconds)
+                    continue
+
+                raise TemporaryGeminiError(str(error)) from error
+
+            # Errori diversi: non consumare altre richieste.
+            logger.exception("Errore non recuperabile Gemini.")
+            raise
+
+    raise TemporaryGeminiError(
+        "Gemini non ha completato la richiesta."
     )
 
 
 # ============================================================
-# VALIDAZIONE ESTRATTA RICETTA
+# VALIDAZIONE RICETTA
 # ============================================================
 
-def validate_recipe(raw: dict) -> RecipeCandidate:
+def validate_recipe(raw):
+
+    logger.info("Validazione della ricetta originale.")
 
     jsonld = raw.get("jsonld")
 
@@ -443,48 +490,41 @@ def validate_recipe(raw: dict) -> RecipeCandidate:
         source_data = raw.get("text", "")
 
     prompt = f"""
-Sei un esperto di cucina e di analisi delle ricette.
+Sei un esperto di cucina.
 
-Devi estrarre UNA SOLA ricetta completa dalla pagina indicata.
+Estrai UNA SOLA ricetta completa dalla pagina.
 
-Titolo della pagina:
-{raw.get("title", "")}
+Titolo:
+{raw["title"]}
 
-URL:
-{raw.get("url", "")}
+Fonte:
+{raw["url"]}
 
-Contenuto disponibile:
-{source_data[:12000]}
+Contenuto:
+{source_data[:10000]}
 
-ISTRUZIONI IMPORTANTI:
+Regole:
+- Non estrarre raccolte o elenchi di ricette.
+- Non inventare ingredienti o quantità.
+- Estrai tutti gli ingredienti disponibili.
+- Estrai i passaggi nell'ordine corretto.
+- Se la pagina non contiene una ricetta completa,
+  restituisci una struttura non valida.
+- Scrivi in italiano.
+- Mantieni le dosi originali.
 
-1. Se la pagina contiene un elenco di ricette, una raccolta,
-   un articolo generico o non contiene una ricetta completa,
-   non inventare ingredienti o istruzioni.
-2. Devi individuare una ricetta specifica.
-3. Estrai gli ingredienti con quantità e unità di misura.
-4. Estrai le istruzioni di preparazione nell'ordine corretto.
-5. Mantieni le quantità originali quando disponibili.
-6. Se mancano ingredienti o istruzioni sufficienti,
-   non considerare valida la ricetta.
-7. Non inventare tempi o dosi.
-8. Scrivi in italiano.
-
-Restituisci una struttura RecipeCandidate.
+Restituisci RecipeCandidate.
 """
 
     recipe = ai_call(prompt, RecipeCandidate)
 
     if len(recipe.ingredients) < 2:
-        raise ValueError("Ricetta senza ingredienti sufficienti.")
+        raise ValueError("Ingredienti insufficienti.")
 
     if len(recipe.instructions) < 2:
-        raise ValueError("Ricetta senza istruzioni sufficienti.")
+        raise ValueError("Istruzioni insufficienti.")
 
-    if not recipe.title.strip():
-        raise ValueError("Titolo della ricetta mancante.")
-
-    recipe.source_url = raw.get("url", "")
+    recipe.source_url = raw["url"]
 
     return recipe
 
@@ -493,56 +533,43 @@ Restituisci una struttura RecipeCandidate.
 # ADATTAMENTO AL CECOTEC MAMBO
 # ============================================================
 
-def adapt_to_mambo(recipe: RecipeCandidate) -> MamboRecipe:
+def adapt_to_mambo(recipe):
 
-    recipe_json = recipe.model_dump_json(
-        indent=2,
-    )
+    logger.info("Adattamento al Cecotec Mambo.")
 
     prompt = f"""
-Sei uno chef professionista specializzato nel robot da cucina
-Cecotec Mambo.
+Sei uno chef professionista specializzato nel Cecotec Mambo.
 
-Devi trasformare la ricetta originale in una ricetta adatta
-alla preparazione con Cecotec Mambo.
+Trasforma questa ricetta in una ricetta realizzabile
+con il robot da cucina Cecotec Mambo.
 
 RICETTA ORIGINALE:
-{recipe_json}
+{recipe.model_dump_json(indent=2)}
 
-REGOLE:
+Regole:
+- Mantieni gli ingredienti e le quantità originali.
+- Non inventare ingredienti fondamentali.
+- Dividi la preparazione in passaggi numerati.
+- Indica temperature in gradi Celsius quando servono.
+- Indica velocità quando servono.
+- Indica tempi realistici.
+- Specifica l'accessorio: lama, MamboMix, farfalla,
+  cestello o vaporiera, solo quando necessario.
+- Non inventare funzioni del robot.
+- Se serve forno o padella, dichiaralo chiaramente.
+- Scrivi in italiano semplice.
+- Non dichiarare che la ricetta è stata testata.
 
-1. Mantieni il più possibile ingredienti e quantità originali.
-2. Non inventare ingredienti fondamentali.
-3. Suddividi la preparazione in passaggi chiari e numerati.
-4. Indica temperatura in gradi Celsius quando necessaria.
-5. Indica velocità del Mambo quando necessaria.
-6. Indica tempo di lavorazione in minuti o secondi.
-7. Specifica l'accessorio da utilizzare:
-   - lama MamboMix
-   - lama da taglio
-   - farfalla
-   - cestello
-   - vaporiera
-   - accessorio appropriato.
-8. Non impostare velocità o temperature quando non servono.
-9. Evita impostazioni pericolose o incompatibili con il robot.
-10. Se una fase richiede forno, padella o frigorifero,
-    indicalo chiaramente.
-11. Scrivi in italiano semplice e preciso.
-12. Non dichiarare che una ricetta è stata testata se non lo è.
-13. Specifica sempre il numero di porzioni.
-
-Crea una ricetta completa e realmente utilizzabile.
-Restituisci una struttura MamboRecipe.
+Restituisci MamboRecipe.
 """
 
     adapted = ai_call(prompt, MamboRecipe)
 
-    if not adapted.ingredients:
-        raise ValueError("Adattamento senza ingredienti.")
+    if len(adapted.ingredients) < 2:
+        raise ValueError("Ingredienti Mambo insufficienti.")
 
-    if not adapted.mambo_steps:
-        raise ValueError("Adattamento senza passaggi Mambo.")
+    if len(adapted.mambo_steps) < 3:
+        raise ValueError("Servono almeno 3 passaggi Mambo.")
 
     return adapted
 
@@ -551,28 +578,27 @@ Restituisci una struttura MamboRecipe.
 # CREAZIONE TESTO ARTICOLO
 # ============================================================
 
-def create_blog_article(recipe: MamboRecipe) -> BlogArticle:
+def create_blog_article(recipe):
+
+    logger.info("Creazione testo editoriale.")
 
     prompt = f"""
-Sei un redattore esperto di un blog italiano dedicato
-alle ricette con Cecotec Mambo.
+Sei un redattore esperto di un blog italiano
+dedicato alle ricette con Cecotec Mambo.
 
-Crea i testi editoriali per un articolo originale.
+Crea:
+- Titolo accattivante ma veritiero.
+- Sottotitolo descrittivo.
+- Introduzione naturale.
+- Conclusione utile.
+- Descrizione SEO di massimo 155 caratteri.
+
+Non dichiarare che la ricetta è stata testata.
+Non inventare proprietà salutistiche.
+Scrivi in italiano corretto e naturale.
 
 RICETTA:
 {recipe.model_dump_json(indent=2)}
-
-REQUISITI:
-
-- Titolo accattivante ma non ingannevole.
-- Sottotitolo descrittivo.
-- Introduzione naturale e coinvolgente.
-- Conclusione utile al lettore.
-- Descrizione SEO di massimo 155 caratteri.
-- Non dichiarare che la ricetta è stata testata.
-- Non inventare proprietà salutistiche.
-- Non utilizzare frasi pubblicitarie esagerate.
-- Scrivi in italiano corretto e naturale.
 
 Restituisci BlogArticle.
 """
@@ -581,77 +607,89 @@ Restituisci BlogArticle.
 
 
 # ============================================================
-# CONTROLLO QUALITÀ
+# CONTROLLO QUALITÀ LOCALE - NESSUNA CHIAMATA GEMINI
 # ============================================================
 
-def quality_check(
-    recipe: MamboRecipe,
-    article: BlogArticle,
-) -> QCReport:
+def quality_check(recipe, article):
 
-    prompt = f"""
-Sei un revisore editoriale e tecnico specializzato
-in ricette per robot da cucina Cecotec Mambo.
+    logger.info("Controllo qualità locale.")
 
-Controlla questa ricetta e il relativo articolo.
+    problems = []
+    score = 100
 
-RICETTA:
-{recipe.model_dump_json(indent=2)}
+    if not recipe.title.strip():
+        problems.append("Titolo mancante.")
+        score -= 30
 
-ARTICOLO:
-{article.model_dump_json(indent=2)}
+    if len(recipe.ingredients) < 3:
+        problems.append("Ingredienti insufficienti.")
+        score -= 15
 
-Valuta:
+    if len(recipe.mambo_steps) < 3:
+        problems.append("Passaggi insufficienti.")
+        score -= 25
 
-1. Completezza degli ingredienti.
-2. Chiarezza dei passaggi.
-3. Coerenza tra ingredienti e preparazione.
-4. Utilizzabilità delle istruzioni sul Mambo.
-5. Presenza di tempi e temperature sensati.
-6. Qualità e leggibilità del testo.
-7. Eventuali informazioni inventate o contraddittorie.
+    if not article.introduction.strip():
+        problems.append("Introduzione mancante.")
+        score -= 10
 
-Assegna un punteggio da 0 a 100.
+    if not article.conclusion.strip():
+        problems.append("Conclusione mancante.")
+        score -= 10
 
-Approva soltanto se:
-- il punteggio è almeno 70;
-- non ci sono problemi gravi;
-- la ricetta è sufficientemente completa.
+    if not article.seo_description.strip():
+        problems.append("Descrizione SEO mancante.")
+        score -= 10
 
-Restituisci QCReport.
-"""
+    for ingredient in recipe.ingredients:
+        if not ingredient.name.strip():
+            problems.append("Ingrediente senza nome.")
+            score -= 5
 
-    return ai_call(prompt, QCReport)
+    for step in recipe.mambo_steps:
+        if not step.description.strip():
+            problems.append("Passaggio senza descrizione.")
+            score -= 10
+
+    score = max(0, score)
+
+    logger.info("Punteggio controllo qualità: %s/100", score)
+
+    if problems:
+        for problem in problems:
+            logger.warning(problem)
+
+    if score < 70:
+        raise ValueError(
+            "Ricetta non approvata dal controllo qualità."
+        )
+
+    logger.info("Controllo qualità superato.")
+
+    return score
 
 
 # ============================================================
 # GENERAZIONE ARTICOLO MARKDOWN
 # ============================================================
 
-def write_article(
-    recipe: MamboRecipe,
-    article: BlogArticle,
-    source_url: str,
-) -> Path:
+def write_article(recipe, article, source_url):
 
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
 
     today = datetime.now().strftime("%Y-%m-%d")
     slug = safe_slug(recipe.title)
 
-    filename = f"{today}-{slug}.md"
-    filepath = POSTS_DIR / filename
+    filepath = POSTS_DIR / f"{today}-{slug}.md"
 
     ingredients_md = ""
 
     for ingredient in recipe.ingredients:
-        quantity = ingredient.quantity.strip()
-        notes = ingredient.notes.strip()
 
-        line = f"- **{quantity}** {ingredient.name}".strip()
+        line = f"- **{ingredient.quantity}** {ingredient.name}"
 
-        if notes:
-            line += f" ({notes})"
+        if ingredient.notes:
+            line += f" ({ingredient.notes})"
 
         ingredients_md += line + "\n"
 
@@ -665,16 +703,16 @@ def write_article(
         details = []
 
         if step.time:
-            details.append(f"**Tempo:** {step.time}")
+            details.append(f"Tempo: {step.time}")
 
         if step.temperature:
-            details.append(f"**Temperatura:** {step.temperature}")
+            details.append(f"Temperatura: {step.temperature}")
 
         if step.speed:
-            details.append(f"**Velocità:** {step.speed}")
+            details.append(f"Velocità: {step.speed}")
 
         if step.accessory:
-            details.append(f"**Accessorio:** {step.accessory}")
+            details.append(f"Accessorio: {step.accessory}")
 
         if details:
             steps_md += " | ".join(details) + "\n\n"
@@ -682,18 +720,15 @@ def write_article(
         if step.notes:
             steps_md += f"*Nota: {step.notes}*\n\n"
 
-    tips_md = ""
-
-    for tip in recipe.tips:
-        tips_md += f"- {tip}\n"
-
-    categories = recipe.categories or ["Ricette Mambo"]
+    tips_md = "\n".join(
+        f"- {tip}" for tip in recipe.tips
+    )
 
     front_matter = {
         "layout": "post",
         "title": recipe.title,
         "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "categories": categories,
+        "categories": recipe.categories or ["Ricette Mambo"],
         "description": article.seo_description,
         "subtitle": article.subtitle,
         "source_url": source_url,
@@ -730,18 +765,20 @@ def write_article(
 
 ---
 
-<small>Ricetta adattata per Cecotec Mambo. Le impostazioni indicate
-sono una guida di preparazione e possono richiedere piccoli
-aggiustamenti in base agli ingredienti e al modello utilizzato.</small>
+*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
+una guida e possono richiedere piccoli aggiustamenti
+in base al modello e agli ingredienti.*
 
-<small>Fonte della ricetta originale:
-[Consulta la fonte]({source_url})</small>
+Fonte originale: [Consulta la ricetta]({source_url})
 """
 
-    filepath.write_text(
-        content,
-        encoding="utf-8",
-    )
+    counter = 2
+
+    while filepath.exists():
+        filepath = POSTS_DIR / f"{today}-{slug}-{counter}.md"
+        counter += 1
+
+    filepath.write_text(content, encoding="utf-8")
 
     logger.info("Articolo creato: %s", filepath)
 
@@ -752,15 +789,13 @@ aggiustamenti in base agli ingredienti e al modello utilizzato.</small>
 # PUBBLICAZIONE
 # ============================================================
 
-def publish(filepath: Path) -> bool:
+def publish(filepath):
 
     if not filepath.exists():
-        logger.error("File articolo non trovato.")
-        return False
+        raise FileNotFoundError("Articolo non trovato.")
 
     if filepath.stat().st_size < 500:
-        logger.error("Articolo troppo breve: pubblicazione annullata.")
-        return False
+        raise ValueError("Articolo troppo breve.")
 
     logger.info("RICETTA PUBBLICATA: %s", filepath)
 
@@ -780,100 +815,49 @@ def run_pipeline():
 
     history = load_history()
 
-    candidates = scout(
-        history,
-        max_candidates=MAX_CANDIDATES,
-    )
+    # Una sola ricetta per esecuzione.
+    raw = scout(history)
 
-    if not candidates:
-        logger.warning("Nessun candidato trovato nei feed RSS.")
+    if not raw:
+        logger.warning("Nessuna ricetta candidata disponibile.")
         return
 
-    for index, raw in enumerate(candidates, start=1):
+    logger.info("Ricetta selezionata: %s", raw["title"])
 
-        logger.info("----------------------------------------")
-        logger.info(
-            "CANDIDATO %s/%s: %s",
-            index,
-            len(candidates),
-            raw.get("title", "Senza titolo"),
-        )
+    # Fase 1: validazione
+    recipe = validate_recipe(raw)
 
-        try:
-            logger.info("Fase 1: validazione ricetta...")
+    logger.info("Ricetta validata: %s", recipe.title)
 
-            recipe = validate_recipe(raw)
+    # Fase 2: adattamento Mambo
+    mambo_recipe = adapt_to_mambo(recipe)
 
-            logger.info(
-                "Ricetta valida: %s",
-                recipe.title,
-            )
+    # Fase 3: scrittura articolo
+    article = create_blog_article(mambo_recipe)
 
-            logger.info("Fase 2: adattamento al Mambo...")
+    # Fase 4: controllo locale, senza Gemini
+    score = quality_check(mambo_recipe, article)
 
-            mambo_recipe = adapt_to_mambo(recipe)
+    logger.info("Punteggio finale: %s/100", score)
 
-            logger.info("Fase 3: creazione articolo...")
+    # Fase 5: pubblicazione
+    filepath = write_article(
+        mambo_recipe,
+        article,
+        raw["url"],
+    )
 
-            article = create_blog_article(mambo_recipe)
+    publish(filepath)
 
-            logger.info("Fase 4: controllo qualità...")
+    # Aggiorna lo storico solo dopo la pubblicazione.
+    history.add(raw["url"])
+    save_history(history)
 
-            report = quality_check(
-                mambo_recipe,
-                article,
-            )
-
-            logger.info(
-                "Controllo qualità: %s/100",
-                report.score,
-            )
-
-            if not report.approved:
-                logger.warning(
-                    "Candidato non approvato. Problemi: %s",
-                    report.problems,
-                )
-                continue
-
-            logger.info("Fase 5: generazione articolo...")
-
-            filepath = write_article(
-                mambo_recipe,
-                article,
-                raw["url"],
-            )
-
-            if not publish(filepath):
-                logger.warning("Pubblicazione non riuscita.")
-                continue
-
-            history.add(raw["url"])
-            save_history(history)
-
-            logger.info("========================================")
-            logger.info("RICETTA PUBBLICATA CON SUCCESSO!")
-            logger.info("Titolo: %s", mambo_recipe.title)
-            logger.info("File: %s", filepath)
-            logger.info("Fonte: %s", raw["url"])
-            logger.info("========================================")
-
-            return
-
-        except Exception as error:
-
-            logger.exception(
-                "Candidato scartato: %s",
-                error,
-            )
-
-            logger.info(
-                "Passo al candidato successivo..."
-            )
-
-            continue
-
-    logger.warning("Nessuna ricetta valida pubblicata in questa esecuzione.")
+    logger.info("========================================")
+    logger.info("RICETTA PUBBLICATA CON SUCCESSO!")
+    logger.info("Titolo: %s", mambo_recipe.title)
+    logger.info("File: %s", filepath)
+    logger.info("========================================")
 
 
 # ============================================================
@@ -885,6 +869,19 @@ if __name__ == "__main__":
     try:
         run_pipeline()
 
+    except QuotaExceededError:
+        logger.exception(
+            "QUOTA GEMINI ESAURITA. "
+            "Workflow interrotto senza altri tentativi."
+        )
+        raise
+
+    except TemporaryGeminiError:
+        logger.exception(
+            "GEMINI TEMPORANEAMENTE NON DISPONIBILE."
+        )
+        raise
+
     except Exception:
-        logger.exception("ERRORE FATALE NELLA PIPELINE")
+        logger.exception("ERRORE NELLA PIPELINE.")
         raise
