@@ -11,7 +11,7 @@ from google.genai import types
 
 # Configurazione Client Gemini (legge GEMINI_API_KEY dalle variabili d'ambiente)
 client = genai.Client()
-MODEL_ID = "gemini-2.5-flash"
+MODEL_ID = "gemini-3.8-flash"
 
 # Whitelist di Feed RSS di fonti culinarie certificate
 RSS_FEEDS = [
