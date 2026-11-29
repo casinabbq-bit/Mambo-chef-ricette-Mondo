@@ -1,0 +1,88 @@
+---
+layout: default
+---
+
+<div class="home">
+
+  {% if page.title %}
+    <h1 class="page-heading">
+      {{ page.title | escape }}
+    </h1>
+  {% endif %}
+
+  {{ content }}
+
+  {% if site.posts.size > 0 %}
+
+    <h2 class="post-list-heading">
+      {{ page.list_title | default: "Le ultime ricette" }}
+    </h2>
+
+    <ul class="post-list">
+
+      {% for post in site.posts %}
+
+      <li class="recipe-card">
+
+        {% include recipe-image.html recipe=post %}
+
+        <div class="recipe-card-body">
+
+          <span class="post-meta">
+            {{ post.date | date: "%d/%m/%Y" }}
+          </span>
+
+          {% if post.categories.size > 0 %}
+
+          <div class="recipe-categories">
+
+            {% for category in post.categories %}
+
+              <span class="recipe-category">
+                {{ category | escape }}
+              </span>
+
+            {% endfor %}
+
+          </div>
+
+          {% endif %}
+
+          <h3>
+            <a class="post-link"
+               href="{{ post.url | relative_url }}">
+              {{ post.title | escape }}
+            </a>
+          </h3>
+
+          <p>
+            {% if post.description %}
+              {{ post.description | strip_html | escape }}
+            {% else %}
+              {{ post.excerpt | strip_html | truncate: 220 | escape }}
+            {% endif %}
+          </p>
+
+          <a class="recipe-button"
+             href="{{ post.url | relative_url }}">
+            Scopri la ricetta →
+          </a>
+
+        </div>
+
+      </li>
+
+      {% endfor %}
+
+    </ul>
+
+    <p class="rss-subscribe">
+      Segui le nostre ricette
+      <a href="{{ '/feed.xml' | relative_url }}">
+        tramite RSS
+      </a>
+    </p>
+
+  {% endif %}
+
+</div>
