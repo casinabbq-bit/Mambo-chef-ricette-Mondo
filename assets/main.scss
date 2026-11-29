@@ -223,7 +223,20 @@ a:hover {
     grid-template-columns: 1fr;
     gap: 16px;
   }
+/* TEST GRAFICA MAMBO CHEF */
+body {
+  background-color: #fff8e7 !important;
+}
 
+.site-header {
+  background-color: #202b25 !important;
+  border-top: 5px solid #d4a64a !important;
+}
+
+.site-title,
+.site-title:visited {
+  color: #ffffff !important;
+}
   .post-list > li {
     padding: 18px;
   }
