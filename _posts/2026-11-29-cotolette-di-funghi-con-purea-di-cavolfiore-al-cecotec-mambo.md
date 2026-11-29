@@ -11,6 +11,13 @@ description: 'Ricetta delle cotolette di funghi Portobello con purea vellutata d
 subtitle: Una sfiziosa alternativa vegetariana con funghi croccanti e un contorno
   vellutato cotto a vapore nel robot
 source_url: https://www.giallozafferano.com/recipes/mushroom-cutlets-with-cauliflower-puree.html
+image: /assets/recipes/2026-11-29-cotolette-di-funghi-con-purea-di-cavolfiore-al-cecotec-mambo.jpg
+image_title: File:Breaded mushrooms in Derry.jpg
+image_credit: Adriao
+image_license: CC BY-SA 3.0
+image_license_url: https://creativecommons.org/licenses/by-sa/3.0
+image_source: https://commons.wikimedia.org/wiki/File:Breaded_mushrooms_in_Derry.jpg
+image_illustrative: true
 ---
 
 Se cerchi un secondo piatto vegetariano ricco di gusto e consistenze diverse, le cotolette di funghi Portobello sono un'ottima soluzione da portare in tavola. La doppia panatura dona all'esterno una doratura spessa e croccante, mentre il Cecotec Mambo si occupa del contorno, cuocendo a vapore patate e cavolfiore prima di trasformarli in una purea morbida e profumata con l'aggiunta di latte d'avena e olio extravergine.
