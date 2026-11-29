@@ -1,0 +1,43 @@
+{% assign recipe = include.recipe %}
+
+{% if recipe.image %}
+<figure class="recipe-figure">
+
+  <img
+    class="recipe-photo"
+    src="{{ recipe.image | relative_url }}"
+    alt="{{ recipe.image_title | default: 'Immagine della ricetta' | escape }}"
+    loading="lazy"
+    decoding="async">
+
+  <figcaption class="recipe-credit">
+
+    {% if recipe.image_illustrative %}
+      Immagine illustrativa.
+    {% endif %}
+
+    {% if recipe.image_source %}
+      <a href="{{ recipe.image_source | escape }}"
+         target="_blank"
+         rel="noopener noreferrer">
+        {{ recipe.image_title | remove: "File:" | default: "Fonte fotografica" | escape }}
+      </a>
+    {% endif %}
+
+    {% if recipe.image_credit %}
+      — Foto di {{ recipe.image_credit | escape }}
+    {% endif %}
+
+    {% if recipe.image_license_url %}
+      —
+      <a href="{{ recipe.image_license_url | escape }}"
+         target="_blank"
+         rel="noopener noreferrer">
+        {{ recipe.image_license | escape }}
+      </a>
+    {% endif %}
+
+  </figcaption>
+
+</figure>
+{% endif %}
