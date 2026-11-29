@@ -4,25 +4,127 @@ layout: default
 
 <div class="home">
 
-  {% if page.title %}
-    <h1 class="page-heading">
-      {{ page.title | escape }}
+  <section class="mambo-welcome">
+
+    <span class="welcome-label">
+      UN VIAGGIO TRA I SAPORI DEL MONDO
+    </span>
+
+    <h1>
+      Cosa cuciniamo oggi?
     </h1>
-  {% endif %}
 
-  {{ content }}
+    <p class="welcome-subtitle">
+      Scopri il mondo in cucina
+      con il tuo Cecotec Mambo.
+    </p>
 
-  {% if site.posts.size > 0 %}
+    <p>
+      Ricette internazionali, piatti della
+      tradizione e nuove idee ogni giorno.
+    </p>
+
+    <div class="recipe-total">
+      {{ site.posts.size }} ricette nel ricettario
+    </div>
+
+  </section>
+
+
+  <section class="recipe-search" id="cerca">
+
+    <h2>Trova la tua prossima ricetta</h2>
+
+    <p>
+      Cerca per nome, ingrediente o tipologia
+      di piatto.
+    </p>
+
+    <label for="recipe-search-input">
+      Cerca nel ricettario
+    </label>
+
+    <input
+      type="search"
+      id="recipe-search-input"
+      class="search-input"
+      placeholder="Es. funghi, pollo, pasta..."
+      autocomplete="off">
+
+    <div class="search-filters" id="categorie">
+
+      <div class="filter-field">
+
+        <label for="category-filter">
+          Categoria
+        </label>
+
+        <select id="category-filter">
+
+          <option value="">
+            Tutte le categorie
+          </option>
+
+          {% assign sorted_categories = site.categories | sort %}
+
+          {% for category in sorted_categories %}
+
+            <option value="{{ category[0] | escape }}">
+
+              {{ category[0] | escape }}
+              ({{ category[1].size }})
+
+            </option>
+
+          {% endfor %}
+
+        </select>
+
+      </div>
+
+      <button
+        type="button"
+        id="reset-search"
+        class="search-reset">
+
+        Azzera filtri
+
+      </button>
+
+    </div>
+
+    <p id="search-count"
+       class="search-count"
+       aria-live="polite">
+
+      {{ site.posts.size }} ricette disponibili
+
+    </p>
+
+    <noscript>
+      Attiva JavaScript per utilizzare
+      la ricerca e i filtri.
+    </noscript>
+
+  </section>
+
+
+  <section id="ricette">
 
     <h2 class="post-list-heading">
-      {{ page.list_title | default: "Le ultime ricette" }}
+      Le nostre ricette
     </h2>
 
-    <ul class="post-list">
+    <ul class="post-list" id="recipe-list">
 
       {% for post in site.posts %}
 
-      <li class="recipe-card">
+      <li
+        class="recipe-card"
+
+        data-categories="{{ post.categories | join: '|' | escape }}"
+
+        data-search="{{ post.title | escape }} {{ post.categories | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ post.description | strip_html | escape }} {{ post.content | strip_html | escape }}">
 
         {% include recipe-image.html recipe=post %}
 
@@ -34,38 +136,52 @@ layout: default
 
           {% if post.categories.size > 0 %}
 
-          <div class="recipe-categories">
+            <div class="recipe-categories">
 
-            {% for category in post.categories %}
+              {% for category in post.categories %}
 
-              <span class="recipe-category">
-                {{ category | escape }}
-              </span>
+                <span class="recipe-category">
 
-            {% endfor %}
+                  {{ category | escape }}
 
-          </div>
+                </span>
+
+              {% endfor %}
+
+            </div>
 
           {% endif %}
 
           <h3>
+
             <a class="post-link"
                href="{{ post.url | relative_url }}">
+
               {{ post.title | escape }}
+
             </a>
+
           </h3>
 
           <p>
+
             {% if post.description %}
-              {{ post.description | strip_html | escape }}
+
+              {{ post.description | strip_html | truncate: 220 | escape }}
+
             {% else %}
+
               {{ post.excerpt | strip_html | truncate: 220 | escape }}
+
             {% endif %}
+
           </p>
 
           <a class="recipe-button"
              href="{{ post.url | relative_url }}">
+
             Scopri la ricetta →
+
           </a>
 
         </div>
@@ -76,13 +192,167 @@ layout: default
 
     </ul>
 
-    <p class="rss-subscribe">
-      Segui le nostre ricette
-      <a href="{{ '/feed.xml' | relative_url }}">
-        tramite RSS
-      </a>
-    </p>
+    <div id="no-results"
+         class="no-results"
+         hidden>
 
-  {% endif %}
+      <h3>Nessuna ricetta trovata</h3>
+
+      <p>
+        Prova un altro ingrediente
+        oppure modifica la categoria.
+      </p>
+
+    </div>
+
+  </section>
+
+  <p class="rss-subscribe">
+
+    Segui le nostre ricette
+
+    <a href="{{ '/feed.xml' | relative_url }}">
+      tramite RSS
+    </a>
+
+  </p>
 
 </div>
+
+
+<script>
+
+(function () {
+
+    const searchInput =
+        document.getElementById("recipe-search-input");
+
+    const categoryFilter =
+        document.getElementById("category-filter");
+
+    const resetButton =
+        document.getElementById("reset-search");
+
+    const searchCount =
+        document.getElementById("search-count");
+
+    const noResults =
+        document.getElementById("no-results");
+
+    const cards =
+        document.querySelectorAll(".recipe-card");
+
+
+    function normalize(value) {
+
+        return String(value || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim();
+
+    }
+
+
+    function filterRecipes() {
+
+        const query = normalize(
+            searchInput.value
+        );
+
+        const selectedCategory = normalize(
+            categoryFilter.value
+        );
+
+        const terms = query
+            .split(/\s+/)
+            .filter(Boolean);
+
+        let visible = 0;
+
+
+        cards.forEach(function (card) {
+
+            const text = normalize(
+                card.dataset.search
+            );
+
+            const categories = (
+                card.dataset.categories || ""
+            )
+                .split("|")
+                .map(normalize);
+
+            const matchesSearch = terms.every(
+                function (term) {
+
+                    return text.includes(term);
+
+                }
+            );
+
+            const matchesCategory =
+                !selectedCategory ||
+                categories.includes(
+                    selectedCategory
+                );
+
+            const show =
+                matchesSearch &&
+                matchesCategory;
+
+            card.hidden = !show;
+
+            if (show) {
+
+                visible++;
+
+            }
+
+        });
+
+
+        searchCount.textContent =
+
+            visible === 1
+
+                ? "1 ricetta trovata"
+
+                : visible + " ricette trovate";
+
+
+        noResults.hidden = visible !== 0;
+
+    }
+
+
+    searchInput.addEventListener(
+        "input",
+        filterRecipes
+    );
+
+    categoryFilter.addEventListener(
+        "change",
+        filterRecipes
+    );
+
+    resetButton.addEventListener(
+        "click",
+        function () {
+
+            searchInput.value = "";
+
+            categoryFilter.value = "";
+
+            filterRecipes();
+
+            searchInput.focus();
+
+        }
+    );
+
+    filterRecipes();
+
+})();
+
+</script>
