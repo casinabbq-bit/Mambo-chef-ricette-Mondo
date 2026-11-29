@@ -19,7 +19,7 @@ from google.genai import types
 
 # ---------------- CONFIG ----------------
 
-MODEL_ID = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
+MODEL_ID = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview") 
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not API_KEY:
