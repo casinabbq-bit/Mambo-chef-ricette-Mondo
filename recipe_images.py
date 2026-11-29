@@ -7,14 +7,22 @@ from pathlib import Path
 from urllib.parse import urlparse, unquote
 from bs4 import BeautifulSoup
 
+
+# ==========================================
+# CONFIGURAZIONE
+# ==========================================
+
 POSTS_DIR = Path("_posts")
 IMAGES_DIR = Path("assets/recipes")
 
 API_URL = "https://commons.wikimedia.org/w/api.php"
 
+MAX_POSTS = 3
+MAX_IMAGE_SIZE = 5_000_000
+
 HEADERS = {
     "User-Agent": (
-        "MamboChefRecipes/1.0 "
+        "MamboChefRecipes/2.0 "
         "(https://github.com/casinabbq-bit/"
         "Mambo-chef-ricette-Mondo)"
     )
@@ -24,11 +32,28 @@ STOP_WORDS = {
     "recipe", "recipes", "ricetta", "ricette",
     "cecotec", "mambo", "with", "and", "the",
     "della", "delle", "dello", "con", "alla",
-    "alle", "allo", "per", "food", "saveur"
+    "alle", "allo", "per", "food", "saveur",
+    "html", "php", "come", "fare", "style"
+}
+
+VALID_LICENSES = (
+    "CC BY ",
+    "CC BY-SA ",
+    "CC0"
+)
+
+VALID_MIME_TYPES = {
+    "image/jpeg": ".jpg",
+    "image/png": ".png"
 }
 
 
+# ==========================================
+# PULIZIA DEL TESTO
+# ==========================================
+
 def clean_text(value):
+
     return BeautifulSoup(
         str(value or ""),
         "html.parser"
@@ -36,24 +61,89 @@ def clean_text(value):
 
 
 def words(value):
-    value = unicodedata.normalize("NFKD", value)
-    value = value.encode("ascii", "ignore").decode()
+
+    value = unicodedata.normalize(
+        "NFKD",
+        str(value or "")
+    )
+
+    value = value.encode(
+        "ascii",
+        "ignore"
+    ).decode()
+
     return {
-        word for word in re.findall(
-            r"[a-z]+", value.lower()
+        word
+        for word in re.findall(
+            r"[a-z]+",
+            value.lower()
         )
-        if len(word) > 2 and word not in STOP_WORDS
+        if len(word) > 2
+        and word not in STOP_WORDS
     }
 
 
+# ==========================================
+# GENERAZIONE PAROLE CHIAVE
+# ==========================================
+
+def build_queries(metadata):
+
+    title = str(metadata.get("title", ""))
+    source_url = str(metadata.get("source_url", ""))
+
+    slug = unquote(
+        urlparse(source_url)
+        .path.rstrip("/")
+        .split("/")[-1]
+    )
+
+    queries = [
+        str(metadata.get("image_query", "")),
+        " ".join(sorted(words(slug))),
+        " ".join(sorted(words(title)))
+    ]
+
+    title_lower = title.lower()
+
+    # Ricerca specifica per cotolette di funghi
+
+    if (
+        "funghi" in title_lower
+        and "cotolette" in title_lower
+    ):
+
+        queries.extend([
+            "breaded mushrooms",
+            "fried breaded mushrooms",
+            "portobello mushrooms"
+        ])
+
+    # Elimina ricerche vuote e duplicate
+
+    return list(
+        dict.fromkeys(
+            query.strip()
+            for query in queries
+            if query.strip()
+        )
+    )
+
+
+# ==========================================
+# RICERCA IMMAGINI WIKIMEDIA COMMONS
+# ==========================================
+
 def search_image(query):
+
+    print(f"  Ricerca Wikimedia: {query}")
 
     params = {
         "action": "query",
         "generator": "search",
         "gsrsearch": query,
         "gsrnamespace": 6,
-        "gsrlimit": 8,
+        "gsrlimit": 20,
         "prop": "imageinfo",
         "iiprop": "url|mime|extmetadata",
         "iiurlwidth": 1000,
@@ -69,46 +159,82 @@ def search_image(query):
 
     response.raise_for_status()
 
-    pages = response.json().get(
+    result = response.json()
+
+    if "error" in result:
+
+        print(
+            "  Errore API Wikimedia:",
+            result["error"]
+        )
+
+        return None
+
+    pages = result.get(
         "query", {}
     ).get("pages", {})
+
+    print(
+        f"  Risultati ricevuti: {len(pages)}"
+    )
 
     required = words(query)
 
     if not required:
         return None
 
+    candidates = []
+
     for page in pages.values():
 
         title = page.get("title", "")
-        info_list = page.get("imageinfo", [])
+
+        info_list = page.get(
+            "imageinfo",
+            []
+        )
 
         if not info_list:
             continue
 
         info = info_list[0]
 
-        if info.get("mime") not in [
-            "image/jpeg", "image/png"
-        ]:
+        mime = info.get("mime", "")
+
+        if mime not in VALID_MIME_TYPES:
             continue
 
-        if not required.issubset(words(title)):
-            continue
-
-        metadata = info.get("extmetadata", {})
+        metadata = info.get(
+            "extmetadata",
+            {}
+        )
 
         def field(name):
+
             return clean_text(
-                metadata.get(name, {}).get("value", "")
+                metadata.get(
+                    name, {}
+                ).get("value", "")
             )
 
-        license_name = field("LicenseShortName")
-        license_url = field("LicenseUrl")
+        license_name = field(
+            "LicenseShortName"
+        )
+
+        license_url = field(
+            "LicenseUrl"
+        )
+
         author = field("Artist")
 
+        description = field(
+            "ImageDescription"
+        )
+
+        # Verifica licenza
+
         if not license_name.startswith(
-            ("CC BY ", "CC BY-SA ", "CC0")
+            VALID_LICENSES
         ):
             continue
 
@@ -118,106 +244,274 @@ def search_image(query):
         if field("Restrictions"):
             continue
 
-        image_url = info.get("thumburl") or info.get("url")
-        source_url = info.get("descriptionurl")
+        # Verifica pertinenza
+
+        title_words = words(title)
+
+        description_words = words(
+            description
+        )
+
+        searchable_words = (
+            title_words |
+            description_words
+        )
+
+        matched = required.intersection(
+            searchable_words
+        )
+
+        relevance = len(matched) / len(required)
+
+        # Tutte le parole della singola
+        # ricerca devono essere presenti
+        # nel titolo o nella descrizione.
+
+        if relevance < 1.0:
+            continue
+
+        image_url = (
+            info.get("thumburl")
+            or info.get("url")
+        )
+
+        source_url = info.get(
+            "descriptionurl"
+        )
 
         if not image_url or not source_url:
             continue
 
-        return {
+        # Preferenza per le corrispondenze
+        # nel titolo della fotografia.
+
+        score = len(
+            required.intersection(title_words)
+        )
+
+        candidates.append({
             "url": image_url,
             "title": title,
             "author": author,
             "license": license_name,
             "license_url": license_url,
-            "source": source_url
-        }
+            "source": source_url,
+            "score": score
+        })
 
-    return None
+    if not candidates:
 
+        print(
+            "  Nessuna immagine supera "
+            "i controlli."
+        )
 
-def process_post(filepath):
+        return None
 
-    content = filepath.read_text(encoding="utf-8")
-    parts = content.split("---", 2)
-
-    if len(parts) != 3 or parts[0].strip():
-        return
-
-    metadata = yaml.safe_load(parts[1]) or {}
-
-    if metadata.get("image"):
-        return
-
-    title = str(metadata.get("title", ""))
-
-    if not title:
-        return
-
-    source_url = str(metadata.get("source_url", ""))
-    slug = unquote(
-        urlparse(source_url).path.rstrip("/").split("/")[-1]
+    candidates.sort(
+        key=lambda item: item["score"],
+        reverse=True
     )
 
-    queries = [
-        " ".join(sorted(words(slug))),
-        " ".join(sorted(words(title)))
-    ]
+    selected = candidates[0]
 
-    print(f"Ricerca fotografia: {title}")
+    print(
+        f"  Immagine selezionata: "
+        f"{selected['title']}"
+    )
 
-    image = None
+    print(
+        f"  Licenza: "
+        f"{selected['license']}"
+    )
 
-    for query in dict.fromkeys(queries):
+    return selected
 
-        if not query:
-            continue
 
-        image = search_image(query)
+# ==========================================
+# DOWNLOAD DELLA FOTOGRAFIA
+# ==========================================
 
-        if image:
-            break
-
-    if not image:
-        print("Nessuna fotografia compatibile trovata.")
-        return
+def download_image(image, filepath):
 
     response = requests.get(
         image["url"],
         headers=HEADERS,
-        timeout=30
+        timeout=45,
+        stream=True
     )
 
-    response.raise_for_status()
+    with response:
 
-    mime = response.headers.get(
-        "Content-Type", ""
-    ).split(";")[0].strip()
+        response.raise_for_status()
 
-    extensions = {
-        "image/jpeg": ".jpg",
-        "image/png": ".png"
-    }
+        mime = response.headers.get(
+            "Content-Type", ""
+        ).split(";")[0].strip().lower()
 
-    if mime not in extensions:
-        return
+        if mime not in VALID_MIME_TYPES:
 
-    if len(response.content) > 5000000:
-        return
+            print(
+                f"  Formato non supportato: "
+                f"{mime}"
+            )
 
-    IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+            return None
 
-    filename = filepath.stem + extensions[mime]
+        content = bytearray()
+
+        for chunk in response.iter_content(
+            chunk_size=65536
+        ):
+
+            content.extend(chunk)
+
+            if len(content) > MAX_IMAGE_SIZE:
+
+                print(
+                    "  Immagine troppo grande."
+                )
+
+                return None
+
+    if not content:
+        return None
+
+    IMAGES_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    filename = (
+        filepath.stem
+        + VALID_MIME_TYPES[mime]
+    )
+
     image_path = IMAGES_DIR / filename
 
-    image_path.write_bytes(response.content)
+    image_path.write_bytes(content)
 
-    metadata["image"] = "/" + image_path.as_posix()
+    return image_path
+
+
+# ==========================================
+# ELABORAZIONE SINGOLA RICETTA
+# ==========================================
+
+def process_post(filepath):
+
+    content = filepath.read_text(
+        encoding="utf-8-sig"
+    )
+
+    match = re.match(
+        r"\A---[ \t]*\r?\n"
+        r"(.*?)"
+        r"\r?\n---[ \t]*"
+        r"(?:\r?\n|$)",
+        content,
+        flags=re.DOTALL
+    )
+
+    if not match:
+
+        print(
+            f"Front matter non valido: "
+            f"{filepath.name}"
+        )
+
+        return False
+
+    metadata = yaml.safe_load(
+        match.group(1)
+    ) or {}
+
+    if not isinstance(metadata, dict):
+        return False
+
+    body = content[match.end():]
+
+    # Salta le ricette che hanno gia una foto
+
+    if metadata.get("image"):
+
+        print(
+            f"Immagine gia presente: "
+            f"{filepath.name}"
+        )
+
+        return False
+
+    title = str(
+        metadata.get("title", "")
+    )
+
+    if not title:
+        return False
+
+    print("")
+    print("=" * 50)
+    print(f"Ricerca fotografia: {title}")
+    print("=" * 50)
+
+    queries = build_queries(metadata)
+
+    image = None
+
+    for query in queries:
+
+        try:
+
+            image = search_image(query)
+
+            if image:
+                break
+
+        except requests.RequestException as error:
+
+            print(
+                f"  Errore di connessione: "
+                f"{error}"
+            )
+
+    if not image:
+
+        print(
+            "Nessuna fotografia compatibile "
+            "trovata."
+        )
+
+        return False
+
+    image_path = download_image(
+        image,
+        filepath
+    )
+
+    if not image_path:
+        return False
+
+    # Metadati della fotografia
+
+    metadata["image"] = (
+        "/" + image_path.as_posix()
+    )
+
     metadata["image_title"] = image["title"]
+
     metadata["image_credit"] = image["author"]
+
     metadata["image_license"] = image["license"]
-    metadata["image_license_url"] = image["license_url"]
+
+    metadata["image_license_url"] = (
+        image["license_url"]
+    )
+
     metadata["image_source"] = image["source"]
+
+    metadata["image_illustrative"] = True
+
+    # Aggiornamento articolo Jekyll
 
     new_content = (
         "---\n"
@@ -226,31 +520,130 @@ def process_post(filepath):
             allow_unicode=True,
             sort_keys=False
         )
-        + "---"
-        + parts[2]
+        + "---\n"
+        + body
     )
 
-    filepath.write_text(new_content, encoding="utf-8")
+    filepath.write_text(
+        new_content,
+        encoding="utf-8"
+    )
 
-    print(f"Fotografia salvata: {image_path}")
+    print("")
+    print(
+        f"Fotografia salvata: {image_path}"
+    )
 
+    print(
+        f"Autore: {image['author']}"
+    )
+
+    print(
+        f"Licenza: {image['license']}"
+    )
+
+    return True
+
+
+# ==========================================
+# AVVIO PRINCIPALE
+# ==========================================
 
 def main():
+
+    print("=" * 50)
+    print("MAMBO CHEF - RICERCA FOTOGRAFIE")
+    print("Versione 2.0")
+    print("=" * 50)
+
+    POSTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    IMAGES_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     posts = sorted(
         POSTS_DIR.glob("*.md"),
         reverse=True
     )
 
-    for post in posts[:3]:
+    print(
+        f"Ricette presenti: {len(posts)}"
+    )
+
+    processed = 0
+    downloaded = 0
+
+    for post in posts:
+
+        if processed >= MAX_POSTS:
+            break
 
         try:
-            process_post(post)
+
+            content = post.read_text(
+                encoding="utf-8-sig"
+            )
+
+            match = re.match(
+                r"\A---[ \t]*\r?\n"
+                r"(.*?)"
+                r"\r?\n---[ \t]*"
+                r"(?:\r?\n|$)",
+                content,
+                flags=re.DOTALL
+            )
+
+            if not match:
+                continue
+
+            metadata = yaml.safe_load(
+                match.group(1)
+            ) or {}
+
+            if not isinstance(metadata, dict):
+                continue
+
+            if metadata.get("image"):
+                continue
+
+            processed += 1
+
+            if process_post(post):
+
+                downloaded += 1
 
         except Exception as error:
-            print(f"Fotografia non disponibile: {error}")
 
-    print("Ricerca immagini completata.")
+            print(
+                f"Errore elaborazione "
+                f"{post.name}: {error}"
+            )
+
+    print("")
+    print("=" * 50)
+    print("RIEPILOGO FINALE")
+    print("=" * 50)
+
+    print(
+        f"Ricette analizzate: {processed}"
+    )
+
+    print(
+        f"Fotografie scaricate: {downloaded}"
+    )
+
+    print("Richieste Gemini: 0")
+
+    print(
+        "Ricerca immagini completata."
+    )
+
+    print("=" * 50)
 
 
 if __name__ == "__main__":
