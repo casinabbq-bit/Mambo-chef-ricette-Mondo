@@ -1,0 +1,59 @@
+
+name: Mambo Recipes AI
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "30 6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  recipe:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3-flash-preview
+          MIN_QC_SCORE: "75"
+        run: python main.py
+
+      - name: Commit generated posts
+        run: |
+
+          git config user.name "Mambo Recipes AI"
+
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add _posts data
+
+          if git diff --cached --quiet; then
+
+            echo "Nothing to commit"
+
+          else
+
+            git commit -m "Add automated Mambo recipe post"
+
+            git push
+
+          fi
