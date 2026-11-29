@@ -1,3 +1,4 @@
+
 ---
 layout: home
 title: Mambo Chef - Ricette dal Mondo
@@ -16,4 +17,3 @@ Ogni ricetta è spiegata passo dopo passo, con ingredienti, dosi, tempi e indica
 ## Le ultime ricette
 
 Qui trovi le ultime creazioni del nostro ricettario, aggiornate automaticamente.
-
