@@ -6,6 +6,15 @@ title: Mambo Chef - Ricette dal Mondo
 
 # Benvenuto su Mambo Chef!
 
-Ricette dal mondo, trasformate per il tuo Cecotec Mambo.
+## Il mondo in cucina, con il tuo Cecotec Mambo.
 
-Scopri nuovi piatti, idee per la cucina quotidiana e ricette spiegate passo dopo passo, con il tuo robot da cucina.
+Scopri ricette internazionali, piatti della tradizione e nuove idee per ogni giorno, adattate al tuo robot da cucina.
+
+Ogni ricetta è spiegata passo dopo passo, con ingredienti, dosi, tempi e indicazioni per il Mambo.
+
+---
+
+## Le ultime ricette
+
+Qui trovi le ultime creazioni del nostro ricettario, aggiornate automaticamente.
+
