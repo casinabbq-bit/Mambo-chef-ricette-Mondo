@@ -27,6 +27,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Prepare folders
+        run: |
+          mkdir -p _posts data
+
       - name: Run pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -39,10 +43,16 @@ jobs:
           git config user.name "Mambo Recipes AI"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add _posts data
+          if [ -d "_posts" ]; then
+            git add -A -- _posts
+          fi
+
+          if [ -f "data/published_urls.json" ]; then
+            git add -f -- data/published_urls.json
+          fi
 
           if git diff --cached --quiet; then
-            echo "Nothing to commit"
+            echo "Nessuna nuova ricetta da pubblicare"
           else
             git commit -m "Add automated Mambo recipe post"
             git push
