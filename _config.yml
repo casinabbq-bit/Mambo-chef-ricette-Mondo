@@ -1,0 +1,13 @@
+
+title: Mambo Chef - Ricette dal Mondo
+description: Ricette dal mondo adattate al Cecotec Mambo, semplici e gustose.
+theme: minima
+lang: it
+url: https://casinabbq-bit.github.io
+baseurl: /Mambo-chef-ricette-Mondo
+
+markdown: kramdown
+
+permalink: /:year/:month/:day/:title/
+
+show_excerpts: true
