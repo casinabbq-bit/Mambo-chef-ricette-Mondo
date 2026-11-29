@@ -2,12 +2,27 @@ name: Mambo Recipes AI
 
 on:
   workflow_dispatch:
+    inputs:
+      generate_recipe:
+        description: "Genera anche una nuova ricetta con Gemini"
+        type: boolean
+        default: false
 
   schedule:
     - cron: "30 6 * * *"
 
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: mambo-pages
+  cancel-in-progress: false
+
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   recipe:
@@ -29,22 +44,30 @@ jobs:
 
       - name: Prepare folders
         run: |
-          mkdir -p _posts data
+          mkdir -p _posts data assets/recipes
 
-      - name: Run pipeline
+      - name: Generate recipe with Gemini
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generate_recipe)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.8-flash
           MIN_QC_SCORE: "75"
         run: python main.py
 
-      - name: Commit generated posts
+      - name: Search recipe images
+        if: github.event_name != 'push'
+        run: python recipe_images.py
+
+      - name: Commit recipes and images
+        if: github.event_name != 'push'
         run: |
           git config user.name "Mambo Recipes AI"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          if [ -d "_posts" ]; then
-            git add -A -- _posts
+          git add -A -- _posts
+
+          if [ -d "assets/recipes" ]; then
+            git add -A -- assets/recipes
           fi
 
           if [ -f "data/published_urls.json" ]; then
@@ -52,8 +75,35 @@ jobs:
           fi
 
           if git diff --cached --quiet; then
-            echo "Nessuna nuova ricetta da pubblicare"
+            echo "Nessuna modifica da salvare"
           else
-            git commit -m "Add automated Mambo recipe post"
+            git commit -m "Update Mambo recipes and images"
             git push
           fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build website with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+
+  deploy:
+    needs: recipe
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publish Mambo Chef
+        id: deployment
+        uses: actions/deploy-pages@v4
