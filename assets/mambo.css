@@ -1,0 +1,100 @@
+body {
+    background: #faf8f2;
+    color: #343b35;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+.wrapper {
+    max-width: 1100px;
+}
+
+.site-header {
+    background: #202b25;
+    border-top: 5px solid #d7a64b;
+    border-bottom: none;
+    padding: 15px 0;
+}
+
+.site-title,
+.site-title:visited,
+.site-nav .page-link {
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+h1, h2, h3 {
+    color: #202b25;
+    font-weight: bold;
+}
+
+.page-content {
+    padding: 45px 0;
+}
+
+.home .page-heading {
+    font-size: 36px;
+}
+
+.post-list-heading {
+    border-bottom: 3px solid #d7a64b;
+    padding-bottom: 12px;
+    margin-top: 35px;
+}
+
+.post-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-left: 0;
+}
+
+.post-list > li {
+    background: white;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e8e3d8;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    margin-bottom: 0;
+}
+
+.post-link,
+a {
+    color: #426b50 !important;
+}
+
+.post-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.post-content img {
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+.site-footer {
+    background: #202b25;
+    color: white;
+    border-top: 4px solid #d7a64b;
+}
+
+.site-footer a,
+.site-footer .footer-heading {
+    color: white !important;
+}
+
+@media screen and (max-width: 600px) {
+    .post-list {
+        grid-template-columns: 1fr;
+    }
+
+    .post-content {
+        padding: 16px;
+    }
+
+    .site-nav {
+        background: #202b25;
+    }
+}
