@@ -1,4 +1,3 @@
-
 ---
 layout: home
 title: Mambo Chef - Ricette dal Mondo
