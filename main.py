@@ -1,223 +1,806 @@
+
 import os
 import json
-import random
+import re
+import time
+import logging
+import traceback
+from datetime import datetime
+from pathlib import Path
+from typing import Optional
+
 import feedparser
 import requests
+import yaml
 from bs4 import BeautifulSoup
-from datetime import datetime
 from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
 
-# Configurazione Client Gemini (legge GEMINI_API_KEY dalle variabili d'ambiente)
-client = genai.Client()
-MODEL_ID = "gemini-3.8-flash"
+# ---------------- CONFIG ----------------
 
-# Whitelist di Feed RSS di fonti culinarie certificate
+MODEL_ID = os.getenv("GEMINI_MODEL", "gemini-3-flash-preview")
+API_KEY = os.getenv("GEMINI_API_KEY")
+
+if not API_KEY:
+    raise RuntimeError("GEMINI_API_KEY non impostata nell'ambiente.")
+
+client = genai.Client(api_key=API_KEY)
+
+HISTORY_FILE = Path("data/published_urls.json")
+POSTS_DIR = Path("_posts")
+LOG_DIR = Path("logs")
+
+LOG_DIR.mkdir(exist_ok=True)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler(
+            LOG_DIR / "workflow.log",
+            encoding="utf-8"
+        )
+    ]
+)
+
+log = logging.getLogger("mambo-ai")
+
 RSS_FEEDS = [
-    {"name": "BBC Good Food", "url": "https://www.bbcgoodfood.com/feed"},
-    {"name": "Serious Eats", "url": "https://feeds.feedburner.com/seriouseats/recipes"},
-    {"name": "RecipeTin Eats", "url": "https://www.recipetineats.com/feed/"},
-    {"name": "GialloZafferano", "url": "https://www.giallozafferano.it/rss/ricette.xml"},
-    {"name": "Saveur", "url": "https://www.saveur.com/feed/"}
+    {
+        "name": "BBC Good Food",
+        "url": "https://www.bbcgoodfood.com/feed"
+    },
+    {
+        "name": "Serious Eats",
+        "url": "https://feeds.feedburner.com/seriouseats/recipes"
+    },
+    {
+        "name": "RecipeTin Eats",
+        "url": "https://www.recipetineats.com/feed/"
+    },
+    {
+        "name": "GialloZafferano",
+        "url": "https://www.giallozafferano.it/rss/ricette.xml"
+    },
+    {
+        "name": "Saveur",
+        "url": "https://www.saveur.com/feed/"
+    }
 ]
 
-HISTORY_FILE = "data/published_urls.json"
-POSTS_DIR = "_posts"
+HTTP_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; MamboRecipesAI/2.0)"
+}
 
-# --- SCHEMI DATI STRUTTURATI (Garantiscono output pulito tra gli agenti) ---
+MAX_RETRIES = int(os.getenv("AI_MAX_RETRIES", "3"))
+
+
+# ---------------- SCHEMAS ----------------
+
+class RecipeCandidate(BaseModel):
+    is_recipe: bool
+    title: str
+    ingredients: list[str] = Field(default_factory=list)
+    instructions_summary: list[str] = Field(default_factory=list)
+    servings: Optional[str] = None
+    prep_time: Optional[str] = None
+    cook_time: Optional[str] = None
+    notes: str = ""
+
 
 class MamboStep(BaseModel):
     step_number: int
-    action_description: str = Field(description="Spiegazione chiara del passaggio in italiano")
-    accessory: str = Field(description="Accessorio Mambo Chef: Lame, Cucchiaio MamboMix, Farfalla, Cestello, Vaporiera o Nessuno")
-    time: str = Field(description="Tempo impostato, es. '5 min' o '30 sec'")
-    speed: str = Field(description="Velocità (es. 'Vel. 1', 'Vel. 0', 'Vel. 6-8 progressiva')")
-    temperature: str = Field(description="Temperatura (es. '100°C', '120°C', '37°C' o '0°C / Nessuna')")
-    heat_power: str = Field(description="Potenza calorica da 1 a 10 (es. 'Potenza 6' o '0')")
+    action_description: str
+    accessory: str
+    time: str
+    speed: str
+    temperature: str
+    heat_power: str
 
-class MamboRecipeConversion(BaseModel):
+
+class MamboRecipe(BaseModel):
     italian_title: str
     country_of_origin: str
     continent: str
     prep_time_total: str
-    difficulty: str = Field(description="Facile, Media o Difficile")
+    difficulty: str
     servings: str
     main_accessory: str
     ingredients_italian: list[str]
     mambo_steps: list[MamboStep]
-    chef_tips: str = Field(description="Consigli pratici specifici per la riuscita nel Mambo Chef")
+    chef_tips: str
+    safety_notes: str = ""
+
 
 class BlogArticle(BaseModel):
     seo_title: str
-    slug: str = Field(description="Slug URL friendly, es. pollo-tikka-masala-mambo-chef")
+    slug: str
     meta_description: str
     tags: list[str]
-    markdown_body: str = Field(description="Corpo completo dell'articolo in Markdown (escluso il front-matter YAML)")
+    markdown_body: str
 
 
-# --- AGENTE 1: SCOUT & EXTRACTOR ---
-def agent_1_scout_recipe() -> dict | None:
-    print("🕵️ [Agente 1 - Scout] Ricerca nuova ricetta da fonti certificate...")
-    os.makedirs("data", exist_ok=True)
-    if os.path.exists(HISTORY_FILE):
-        with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-            published_urls = set(json.load(f))
-    else:
-        published_urls = set()
+class QCReport(BaseModel):
+    approved: bool
+    issues: list[str] = Field(default_factory=list)
+    corrections: list[str] = Field(default_factory=list)
+    score: int = Field(ge=0, le=100)
 
-    random.shuffle(RSS_FEEDS)
 
-    for source in RSS_FEEDS:
+# ---------------- UTILITIES ----------------
+
+def load_history() -> set[str]:
+
+    HISTORY_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    if HISTORY_FILE.exists():
+
         try:
-            feed = feedparser.parse(source["url"])
-            for entry in feed.entries[:10]:
-                url = entry.link
-                if url in published_urls:
+            data = json.loads(
+                HISTORY_FILE.read_text(
+                    encoding="utf-8"
+                )
+            )
+
+            return set(
+                data if isinstance(data, list) else []
+            )
+
+        except Exception:
+            log.exception("Storico illeggibile.")
+            raise
+
+    return set()
+
+
+def save_history(urls: set[str]) -> None:
+
+    HISTORY_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    temp = HISTORY_FILE.with_suffix(".tmp")
+
+    temp.write_text(
+        json.dumps(
+            sorted(urls),
+            indent=2,
+            ensure_ascii=False
+        ),
+        encoding="utf-8"
+    )
+
+    temp.replace(HISTORY_FILE)
+
+
+def safe_slug(value: str) -> str:
+
+    value = value.lower().strip()
+
+    value = re.sub(
+        r"[^\w\s-]",
+        "",
+        value,
+        flags=re.UNICODE
+    )
+
+    value = re.sub(
+        r"[\s_-]+",
+        "-",
+        value
+    )
+
+    return value.strip("-")[:100] or "ricetta-mambo"
+
+
+def get_page(url: str) -> str:
+
+    response = requests.get(
+        url,
+        headers=HTTP_HEADERS,
+        timeout=20
+    )
+
+    response.raise_for_status()
+
+    return response.text
+
+
+def extract_recipe_page(html: str) -> str:
+
+    soup = BeautifulSoup(
+        html,
+        "html.parser"
+    )
+
+    for tag in soup([
+        "script",
+        "style",
+        "nav",
+        "footer",
+        "header",
+        "aside",
+        "noscript"
+    ]):
+        tag.decompose()
+
+    visible_text = " ".join(
+        soup.get_text(
+            separator=" ",
+            strip=True
+        ).split()
+    )
+
+    return visible_text[:18000]
+
+
+def ai_call(
+    prompt: str,
+    schema: type[BaseModel],
+    temperature: float = 0.2
+):
+
+    last_error = None
+
+    for attempt in range(
+        1,
+        MAX_RETRIES + 1
+    ):
+
+        try:
+
+            response = client.models.generate_content(
+                model=MODEL_ID,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=schema,
+                    temperature=temperature,
+                ),
+            )
+
+            parsed = getattr(
+                response,
+                "parsed",
+                None
+            )
+
+            if parsed is not None:
+
+                if isinstance(parsed, schema):
+                    return parsed
+
+                return schema.model_validate(parsed)
+
+            if response.text:
+
+                return schema.model_validate_json(
+                    response.text
+                )
+
+            raise RuntimeError(
+                "Risposta Gemini vuota."
+            )
+
+        except Exception as e:
+
+            last_error = e
+
+            log.warning(
+                "Chiamata AI fallita (%s/%s): %s",
+                attempt,
+                MAX_RETRIES,
+                e
+            )
+
+            if attempt < MAX_RETRIES:
+
+                time.sleep(
+                    2 ** attempt
+                )
+
+    raise RuntimeError(
+        f"Gemini non ha risposto correttamente "
+        f"dopo {MAX_RETRIES} tentativi: {last_error}"
+    )
+
+
+# ---------------- AGENT 1: SCOUT ----------------
+
+def scout(history: set[str]) -> Optional[dict]:
+
+    log.info("Scout: ricerca feed RSS.")
+
+    feeds = RSS_FEEDS[:]
+
+    import random
+    random.shuffle(feeds)
+
+    for source in feeds:
+
+        try:
+
+            feed = feedparser.parse(
+                source["url"]
+            )
+
+            if getattr(feed, "bozo", False):
+
+                log.warning(
+                    "Feed potenzialmente malformato: %s",
+                    source["name"]
+                )
+
+            for entry in feed.entries[:15]:
+
+                url = getattr(
+                    entry,
+                    "link",
+                    None
+                )
+
+                if not url or url in history:
                     continue
 
-                # Scarica la pagina per estrarre il contenuto completo
-                headers = {"User-Agent": "Mozilla/5.0 (compatible; MamboRecipeBot/1.0)"}
-                resp = requests.get(url, headers=headers, timeout=15)
-                if resp.status_code != 200:
-                    continue
+                try:
 
-                soup = BeautifulSoup(resp.text, "html.parser")
-                for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
-                    tag.decompose()
+                    html = get_page(url)
 
-                clean_text = " ".join(soup.get_text(separator=" ").split())[:12000]
+                    content = extract_recipe_page(
+                        html
+                    )
 
-                # Verifica rapida che sia effettivamente una ricetta cucinabile
-                if len(clean_text) > 800:
-                    print(f"✅ Trovata ricetta da {source['name']}: {entry.title}")
+                    if len(content) < 500:
+                        continue
+
                     return {
                         "source_name": source["name"],
                         "source_url": url,
-                        "original_title": entry.title,
-                        "raw_text": clean_text
+                        "original_title": getattr(
+                            entry,
+                            "title",
+                            "Ricetta"
+                        ),
+                        "raw_text": content,
                     }
-        except Exception as e:
-            print(f"⚠️ Errore lettura feed {source['name']}: {e}")
+
+                except Exception as e:
+
+                    log.warning(
+                        "Pagina non scaricabile (%s): %s",
+                        url,
+                        e
+                    )
+
+        except Exception:
+
+            log.exception(
+                "Errore feed %s",
+                source["name"]
+            )
 
     return None
 
 
-# --- AGENTE 2: MAMBO CHEF ENGINEER ---
-def agent_2_mambo_adapter(raw_recipe: dict) -> MamboRecipeConversion:
-    print("⚙️ [Agente 2 - Mambo Engineer] Conversione tecnica nei parametri Cecotec Mambo Chef...")
+# ---------------- AGENT 2: VALIDATOR ----------------
+
+def validate_recipe(raw: dict) -> RecipeCandidate:
 
     prompt = f"""
-    Sei un esperto ingegnere culinario specializzato esclusivamente nel robot da cucina Cecotec Mambo Chef.
-    Analizza il testo estratto da una fonte culinaria certificata ({raw_recipe['source_name']}) e converti la ricetta 
-    in una procedura precisa, sicura e testata per il Cecotec Mambo Chef.
+Sei un estrattore di ricette.
 
-    REGOLE TECNICHE MAMBO CHEF:
-    - Accessori disponibili: 'Lame' (tritare, frullare, polverizzare), 'Cucchiaio MamboMix' (mescolare delicatamente senza tagliare, risotti, stufati, impasti), 'Farfalla' (montare panna/albumi, emulsioni), 'Cestello' (cottura in immersione, filtraggio), 'Vaporiera' (cottura a vapore su due livelli).
-    - Temperatura: da 37°C a 120°C (soffritto standard a 110°C-120°C, bollore a 100°C, lievitazione a 37°C).
-    - Potenza calorica: scala da 1 a 10 (regola sempre la potenza calorica in modo coerente con la temperatura per evitare che il cibo si attacchi sul fondo, es. soffritto: 120°C, Potenza 7-8; cottura lenta/risotti: 100°C, Potenza 5-6).
-    - Velocità: da 0 (cottura statica senza movimento) a 10 (turbo/polverizzazione). Con il Cucchiaio MamboMix usa massimo Vel. 1 o 2. Con la Farfalla massimo Vel. 4.
-    - Traduci tutte le unità di misura anglosassoni (cups, oz, °F) nel sistema metrico decimale (grammi, ml, °C).
+Usa SOLO il contenuto fornito.
 
-    TESTO FONTE ORIGINALE:
-    Titolo: {raw_recipe['original_title']}
-    Contenuto: {raw_recipe['raw_text']}
-    """
+Estrai ingredienti, quantità e istruzioni
+se presenti.
 
-    response = client.models.generate_content(
-        model=MODEL_ID,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=MamboRecipeConversion,
-            temperature=0.2
-        )
-    )
-    return MamboRecipeConversion.model_validate_json(response.text)
+Non inventare quantità o passaggi.
 
+Se il testo non contiene una ricetta completa
+e cucinabile, is_recipe=false.
 
-# --- AGENTE 3: FOOD BLOGGER & SEO EDITOR ---
-def agent_3_blog_writer(conversion: MamboRecipeConversion, raw_recipe: dict) -> BlogArticle:
-    print("✍️ [Agente 3 - Food Blogger] Stesura articolo in italiano ottimizzato SEO...")
+Se mancano informazioni, segnala in notes
+e lascia i campi incompleti.
 
-    prompt = f"""
-    Sei un food blogger italiano appassionato di cucina internazionale e tecnologia in cucina.
-    Scrivi un articolo coinvolgente, chiaro e ben formattato in Markdown per un blog dedicato alle ricette dal mondo 
-    realizzate con il Cecotec Mambo Chef.
+Titolo RSS:
+{raw['original_title']}
 
-    STRUTTURA OBBLIGATORIA DELL'ARTICOLO (in Markdown):
-    1. Introduzione narrativa: origine geografica e curiosità culturale sul piatto ({conversion.country_of_origin}).
-    2. Box riepilogativo (tempo totale, difficoltà, porzioni, accessorio principale Mambo).
-    3. Lista puntate degli ingredienti con dosi metriche precise.
-    4. Procedimento passo-passo per Cecotec Mambo Chef: per ogni step evidenzia in grassetto i parametri esatti 
-       (es. **[Accessorio | Tempo | Vel. X | XX°C | Potenza X]**).
-    5. Consigli dello Chef & Varianti per personalizzare il piatto.
-    6. Nota di trasparenza finale con link esplicito alla fonte certificata: 
-       *Ricetta ispirata e adattata per Cecotec Mambo Chef dalla fonte originale di [{raw_recipe['source_name']}]({raw_recipe['source_url']}).*
+Fonte:
+{raw['source_name']}
 
-    DATI TECNICI CONVERTITI:
-    {conversion.model_dump_json(indent=2)}
-    """
-
-    response = client.models.generate_content(
-        model=MODEL_ID,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=BlogArticle,
-            temperature=0.6
-        )
-    )
-    return BlogArticle.model_validate_json(response.text)
-
-
-# --- ORCHESTRATORE & PUBLISHER ---
-def run_pipeline():
-    raw_recipe = agent_1_scout_recipe()
-    if not raw_recipe:
-        print("❌ Nessuna nuova ricetta trovata oggi.")
-        return
-
-    conversion = agent_2_mambo_adapter(raw_recipe)
-    article = agent_3_blog_writer(conversion, raw_recipe)
-
-    # Salvataggio file Markdown per il blog
-    os.makedirs(POSTS_DIR, exist_ok=True)
-    today_str = datetime.now().strftime("%Y-%m-%d")
-    filename = f"{POSTS_DIR}/{today_str}-{article.slug}.md"
-
-    front_matter = f"""---
-layout: post
-title: "{article.seo_title.replace('"', "'")}"
-date: {today_str}
-country: "{conversion.country_of_origin}"
-continent: "{conversion.continent}"
-accessory: "{conversion.main_accessory}"
-difficulty: "{conversion.difficulty}"
-prep_time: "{conversion.prep_time_total}"
-description: "{article.meta_description.replace('"', "'")}"
-tags: {json.dumps(article.tags, ensure_ascii=False)}
-source_name: "{raw_recipe['source_name']}"
-source_url: "{raw_recipe['source_url']}"
----
-
-{article.markdown_body}
+Testo pagina:
+{raw['raw_text']}
 """
 
-    with open(filename, "w", encoding="utf-8") as f:
-        f.write(front_matter)
+    candidate = ai_call(
+        prompt,
+        RecipeCandidate,
+        0.1
+    )
 
-    # Aggiorna storico URL pubblicati
-    published_urls = []
-    if os.path.exists(HISTORY_FILE):
-        with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-            published_urls = json.load(f)
-    published_urls.append(raw_recipe["source_url"])
-    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-        json.dump(published_urls, f, indent=2)
+    if (
+        not candidate.is_recipe
+        or not candidate.ingredients
+        or not candidate.instructions_summary
+    ):
 
-    print(f"🎉 Articolo pubblicato con successo in: {filename}")
+        raise ValueError(
+            "Ricetta incompleta/non valida: "
+            + candidate.notes
+        )
+
+    return candidate
+
+
+# ---------------- AGENT 3: MAMBO ENGINEER ----------------
+
+def adapt_to_mambo(
+    candidate: RecipeCandidate,
+    raw: dict
+) -> MamboRecipe:
+
+    prompt = f"""
+Sei un adattatore culinario esperto
+per Cecotec Mambo Chef.
+
+Adatta questa ricetta senza inventare
+ingredienti o quantità sostanziali.
+
+Se una conversione è incerta,
+dichiarala nei consigli.
+
+Le impostazioni del robot sono suggerimenti
+da verificare sul modello specifico
+e sul manuale.
+
+Non dichiarare la ricetta testata.
+
+ACCESSORI:
+Lame, Cucchiaio MamboMix, Farfalla,
+Cestello, Vaporiera, Nessuno.
+
+MamboMix:
+velocità max 1-2.
+
+Farfalla:
+velocità max 4.
+
+Evita velocità elevate con liquidi caldi.
+
+Potenza calorica 0-10.
+
+Temperature:
+0/Nessuna, 37, 100, 110, 120°C.
+
+Evita di proporre cotture a vuoto
+o parametri incoerenti.
+
+Unità metriche:
+grammi e ml.
+
+Tempi e velocità devono essere chiari.
+
+Ogni step deve contenere:
+accessorio, tempo, velocità,
+temperatura e potenza.
+
+Fonte:
+{raw['source_name']}
+
+URL:
+{raw['source_url']}
+
+Ricetta estratta:
+
+{candidate.model_dump_json(indent=2)}
+"""
+
+    return ai_call(
+        prompt,
+        MamboRecipe,
+        0.2
+    )
+
+
+# ---------------- AGENT 4: BLOG WRITER ----------------
+
+def write_article(
+    recipe: MamboRecipe,
+    raw: dict
+) -> BlogArticle:
+
+    prompt = f"""
+Scrivi in italiano un articolo Markdown
+originale per un blog di ricette
+internazionali adattate al Cecotec Mambo.
+
+Non copiare frasi dalla fonte.
+
+Non affermare che la ricetta è stata testata
+se non lo è.
+
+Se non conosci con certezza origine o storia,
+esprimiti con cautela e non inventare aneddoti.
+
+STRUTTURA:
+
+1. Introduzione e contesto culturale prudente.
+
+2. Box riepilogo:
+   tempo, difficoltà, porzioni, accessorio.
+
+3. Ingredienti metrico-decimali.
+
+4. Procedimento numerato.
+
+5. Parametri Mambo in grassetto:
+
+   [Accessorio | tempo | velocità |
+   temperatura | potenza]
+
+6. Consigli e varianti.
+
+7. Nota finale con link alla fonte:
+
+   Ricetta ispirata e adattata dalla fonte
+   [nome](URL).
+
+SEO title massimo 65 caratteri.
+
+Slug URL friendly.
+
+Meta description massimo 160 caratteri.
+
+DATI ADATTATI:
+
+{recipe.model_dump_json(indent=2)}
+
+Fonte:
+{raw['source_name']}
+
+URL:
+{raw['source_url']}
+"""
+
+    return ai_call(
+        prompt,
+        BlogArticle,
+        0.6
+    )
+
+
+# ---------------- AGENT 5: QUALITY CONTROL ----------------
+
+def quality_check(
+    recipe: MamboRecipe,
+    article: BlogArticle,
+    raw: dict
+) -> QCReport:
+
+    prompt = f"""
+Controlla articolo e procedura robotica.
+
+Cerca:
+
+- Contraddizioni tra ingredienti e passaggi.
+- Dosi mancanti.
+- Impostazioni Mambo incoerenti.
+- Rischio di ustioni o schizzi.
+- Accessori incompatibili.
+- Affermazioni di ricetta testata.
+- Copia di frasi dalla fonte.
+- Link fonte assente.
+- Titolo, meta description o slug troppo lunghi.
+
+Non certificare la sicurezza.
+
+Segnala le impostazioni da verificare
+nel manuale del modello.
+
+Se trovi problemi sostanziali,
+approved=false.
+
+Score da 0 a 100.
+
+RICETTA:
+
+{recipe.model_dump_json(indent=2)}
+
+ARTICOLO:
+
+{article.model_dump_json(indent=2)}
+
+URL fonte:
+
+{raw['source_url']}
+"""
+
+    return ai_call(
+        prompt,
+        QCReport,
+        0.1
+    )
+
+
+# ---------------- AGENT 6: PUBLISHER ----------------
+
+def publish(
+    recipe: MamboRecipe,
+    article: BlogArticle,
+    raw: dict,
+    qc: QCReport
+) -> Path:
+
+    POSTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    today = datetime.now().astimezone().strftime(
+        "%Y-%m-%d"
+    )
+
+    slug = safe_slug(
+        article.slug
+    )
+
+    path = POSTS_DIR / f"{today}-{slug}.md"
+
+    if path.exists():
+
+        suffix = 2
+
+        while (
+            POSTS_DIR /
+            f"{today}-{slug}-{suffix}.md"
+        ).exists():
+
+            suffix += 1
+
+        path = POSTS_DIR / (
+            f"{today}-{slug}-{suffix}.md"
+        )
+
+    metadata = {
+
+        "layout": "post",
+        "title": article.seo_title,
+        "date": today,
+        "country": recipe.country_of_origin,
+        "continent": recipe.continent,
+        "accessory": recipe.main_accessory,
+        "difficulty": recipe.difficulty,
+        "prep_time": recipe.prep_time_total,
+        "description": article.meta_description,
+        "tags": article.tags,
+        "source_name": raw["source_name"],
+        "source_url": raw["source_url"],
+        "quality_score": qc.score,
+    }
+
+    header = yaml.safe_dump(
+        metadata,
+        allow_unicode=True,
+        sort_keys=False
+    )
+
+    content = (
+        f"---\n"
+        f"{header}"
+        f"---\n\n"
+        f"{article.markdown_body.rstrip()}\n"
+    )
+
+    temp = path.with_suffix(".tmp")
+
+    temp.write_text(
+        content,
+        encoding="utf-8"
+    )
+
+    temp.replace(path)
+
+    return path
+
+
+# ---------------- ORCHESTRATOR ----------------
+
+def run_pipeline():
+
+    history = load_history()
+
+    raw = scout(history)
+
+    if not raw:
+
+        log.info(
+            "Nessuna nuova ricetta individuata."
+        )
+
+        return
+
+    log.info(
+        "Ricetta candidata: %s | %s",
+        raw["original_title"],
+        raw["source_url"]
+    )
+
+    try:
+
+        candidate = validate_recipe(raw)
+
+        recipe = adapt_to_mambo(
+            candidate,
+            raw
+        )
+
+        article = write_article(
+            recipe,
+            raw
+        )
+
+        qc = quality_check(
+            recipe,
+            article,
+            raw
+        )
+
+        if not qc.approved:
+
+            raise RuntimeError(
+                f"QC non approvato "
+                f"(score {qc.score}): "
+                f"{qc.issues} | {qc.corrections}"
+            )
+
+        if qc.score < int(
+            os.getenv("MIN_QC_SCORE", "75")
+        ):
+
+            raise RuntimeError(
+                f"QC score troppo basso: {qc.score}"
+            )
+
+        output = publish(
+            recipe,
+            article,
+            raw,
+            qc
+        )
+
+        history.add(
+            raw["source_url"]
+        )
+
+        save_history(history)
+
+        log.info(
+            "Post creato: %s (QC %s/100)",
+            output,
+            qc.score
+        )
+
+    except Exception as e:
+
+        log.error(
+            "Workflow fermato per questa ricetta: %s",
+            e
+        )
+
+        log.error(
+            traceback.format_exc()
+        )
+
+        # La ricetta non viene registrata
+        # nello storico se il workflow fallisce.
 
 
 if __name__ == "__main__":
+
     run_pipeline()
