@@ -3,7 +3,6 @@ import os
 import re
 import json
 import time
-import random
 import logging
 from datetime import datetime
 from pathlib import Path
@@ -26,8 +25,24 @@ from google.genai import types
 MODEL_ID = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 API_KEY = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 
-MAX_CANDIDATES = 1
+def _env_int(name, default, minimum, maximum):
+    try:
+        value = int(os.getenv(name, str(default)))
+    except (TypeError, ValueError):
+        return default
+    return max(minimum, min(maximum, value))
+
+
+# Numero di pagine ricetta da valutare prima della scelta editoriale.
+MAX_CANDIDATES = _env_int("MAX_CANDIDATES", 8, 1, 30)
 MIN_PAGE_LENGTH = 400
+
+# Soglia del controllo qualità formale. Il workflow la imposta a 75;
+# prima questa variabile veniva ignorata e il codice usava sempre 70.
+MIN_QC_SCORE = _env_int("MIN_QC_SCORE", 75, 0, 100)
+
+# Soglia minima del filtro editoriale deterministico descritto sotto.
+MIN_EDITORIAL_SCORE = _env_int("MIN_EDITORIAL_SCORE", 35, 0, 100)
 
 POSTS_DIR = Path("_posts")
 DATA_DIR = Path("data")
@@ -316,38 +331,156 @@ def extract_recipe_page(url):
 # RICERCA RSS
 # ============================================================
 
+PREFERRED_EDITORIAL_TERMS = {
+    "soup": 18, "zuppa": 18, "vellutata": 18,
+    "risotto": 18, "pasta": 14, "salad": 14, "insalata": 14,
+    "sauce": 12, "salsa": 12, "pesto": 14, "hummus": 14,
+    "porridge": 14, "oatmeal": 12, "smoothie": 12,
+    "frullato": 12, "stew": 12, "curry": 10, "dip": 10,
+    "spread": 10, "muffin": 8, "lentil": 8, "lenticchie": 8,
+    "chickpea": 8, "ceci": 8, "bean": 6, "fagioli": 6,
+}
+
+DISCOURAGED_EDITORIAL_TERMS = {
+    "cocktail": 35, "rum": 25, "vodka": 25, "gin": 20,
+    "whisky": 25, "wine": 12, "beer": 12, "roast": 22,
+    "arrosto": 22, "deep-fried": 25, "deep fried": 25,
+    "fried": 12, "fritto": 12, "barbecue": 20, "grill": 15,
+    "smoked": 15, "spice powder": 25, "seasoning": 20,
+    "sushi": 20, "laminated": 20, "puff pastry": 15,
+}
+
+
+def _as_text(value):
+    if isinstance(value, list):
+        return " ".join(_as_text(item) for item in value)
+    if isinstance(value, dict):
+        return " ".join(_as_text(item) for item in value.values())
+    return str(value or "")
+
+
+def _duration_minutes(value):
+    """Converte una durata ISO 8601 semplice (PT1H20M) in minuti."""
+    match = re.fullmatch(
+        r"P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?",
+        str(value or "").strip(),
+    )
+    if not match:
+        return None
+    days, hours, minutes, seconds = (
+        int(part or 0) for part in match.groups()
+    )
+    return days * 1440 + hours * 60 + minutes + seconds / 60
+
+
+def editorial_score(page):
+    """Valuta se una ricetta è adatta a principianti e al Mambo.
+
+    È un filtro trasparente e deterministico, non una prova di riuscita:
+    premia categorie centrali per Quaderno Mambo, pochi ingredienti,
+    pochi passaggi e tempi contenuti; penalizza alcol, fritture,
+    arrosti e preparazioni poco adatte al robot.
+    """
+    jsonld = page.get("jsonld") or {}
+    searchable = " ".join([
+        page.get("title", ""),
+        _as_text(jsonld.get("recipeCategory")),
+        _as_text(jsonld.get("recipeCuisine")),
+        _as_text(jsonld.get("keywords")),
+        _as_text(jsonld.get("description")),
+    ]).lower()
+
+    score = 20
+    reasons = []
+
+    for term, points in PREFERRED_EDITORIAL_TERMS.items():
+        if term in searchable:
+            score += points
+            reasons.append(f"categoria adatta: {term}")
+            break
+
+    for term, points in DISCOURAGED_EDITORIAL_TERMS.items():
+        if term in searchable:
+            score -= points
+            reasons.append(f"categoria penalizzata: {term}")
+
+    ingredients = jsonld.get("recipeIngredient") or []
+    instructions = jsonld.get("recipeInstructions") or []
+    if isinstance(instructions, (str, dict)):
+        instructions = [instructions]
+
+    if jsonld:
+        score += 10
+        reasons.append("dati strutturati presenti")
+
+    if 4 <= len(ingredients) <= 12:
+        score += 15
+        reasons.append(f"{len(ingredients)} ingredienti")
+    elif len(ingredients) > 18:
+        score -= 15
+        reasons.append(f"troppi ingredienti: {len(ingredients)}")
+    elif ingredients:
+        score += 5
+
+    if 2 <= len(instructions) <= 8:
+        score += 15
+        reasons.append(f"{len(instructions)} passaggi")
+    elif len(instructions) > 12:
+        score -= 15
+        reasons.append(f"troppi passaggi: {len(instructions)}")
+    elif instructions:
+        score += 5
+
+    minutes = _duration_minutes(jsonld.get("totalTime"))
+    if minutes is not None:
+        if minutes <= 60:
+            score += 10
+            reasons.append(f"tempo totale {minutes:g} minuti")
+        elif minutes > 120:
+            score -= 15
+            reasons.append(f"tempo totale lungo: {minutes:g} minuti")
+
+    return max(0, min(100, score)), reasons
+
+
 def scout(history):
-    logger.info("Avvio ricerca ricette tramite RSS.")
+    logger.info(
+        "Avvio ricerca ricette tramite RSS con filtro editoriale "
+        "(massimo %s candidati, soglia %s/100).",
+        MAX_CANDIDATES,
+        MIN_EDITORIAL_SCORE,
+    )
 
-    feeds = RSS_FEEDS.copy()
-    random.shuffle(feeds)
-
-    visited = set()
-
-    for feed_url in feeds:
-
+    # Legge tutti i feed e li alterna, così il gruppo valutato non
+    # proviene quasi sempre dalla prima fonte e non è scelto a caso.
+    feed_entries = []
+    for feed_url in RSS_FEEDS:
         logger.info("Analisi feed: %s", feed_url)
-
         try:
             feed = feedparser.parse(feed_url)
         except Exception as error:
             logger.warning("Errore feed: %s", error)
             continue
+        feed_entries.append(list(feed.entries)[:15])
 
-        entries = list(feed.entries)
-        random.shuffle(entries)
+    visited = set()
+    candidates = []
 
-        for entry in entries[:15]:
+    for position in range(15):
+        for entries in feed_entries:
+            if position >= len(entries):
+                continue
+            if len(candidates) >= MAX_CANDIDATES:
+                break
 
+            entry = entries[position]
             url = entry.get("link", "").strip()
 
             if not url or url in history or url in visited:
                 continue
 
             visited.add(url)
-
             parsed = urlparse(url)
-
             if parsed.scheme not in ("http", "https"):
                 continue
 
@@ -355,13 +488,10 @@ def scout(history):
                 "Esame candidato: %s",
                 entry.get("title", url),
             )
-
             page = extract_recipe_page(url)
-
             if not page:
                 continue
 
-            # Preferisce pagine con dati strutturati Recipe.
             if page.get("jsonld"):
                 ingredients = page["jsonld"].get(
                     "recipeIngredient", []
@@ -369,21 +499,51 @@ def scout(history):
                 instructions = page["jsonld"].get(
                     "recipeInstructions", []
                 )
-
                 if len(ingredients) < 2 or not instructions:
                     logger.info(
                         "Dati strutturati incompleti: salto."
                     )
                     continue
 
+            score, reasons = editorial_score(page)
+            page["editorial_score"] = score
+            page["editorial_reasons"] = reasons
+            candidates.append(page)
             logger.info(
-                "Candidato selezionato: %s",
+                "Punteggio editoriale %s/100: %s (%s)",
+                score,
                 page["title"],
+                "; ".join(reasons) or "nessun segnale forte",
             )
+        if len(candidates) >= MAX_CANDIDATES:
+            break
 
-            return page
+    if not candidates:
+        logger.warning("Nessun candidato editoriale disponibile.")
+        return None
 
-    return None
+    candidates.sort(
+        key=lambda page: page["editorial_score"],
+        reverse=True,
+    )
+    selected = candidates[0]
+
+    if selected["editorial_score"] < MIN_EDITORIAL_SCORE:
+        logger.warning(
+            "Miglior candidato sotto soglia editoriale: "
+            "%s (%s/100, minimo %s/100). Nessuna pubblicazione.",
+            selected["title"],
+            selected["editorial_score"],
+            MIN_EDITORIAL_SCORE,
+        )
+        return None
+
+    logger.info(
+        "Candidato selezionato dal filtro editoriale: %s (%s/100)",
+        selected["title"],
+        selected["editorial_score"],
+    )
+    return selected
 
 
 # ============================================================
@@ -653,15 +813,20 @@ def quality_check(recipe, article):
 
     score = max(0, score)
 
-    logger.info("Punteggio controllo qualità: %s/100", score)
+    logger.info(
+        "Punteggio controllo qualità: %s/100 (soglia %s/100)",
+        score,
+        MIN_QC_SCORE,
+    )
 
     if problems:
         for problem in problems:
             logger.warning(problem)
 
-    if score < 70:
+    if score < MIN_QC_SCORE:
         raise ValueError(
-            "Ricetta non approvata dal controllo qualità."
+            "Ricetta non approvata dal controllo qualità: "
+            f"{score}/100, soglia {MIN_QC_SCORE}/100."
         )
 
     logger.info("Controllo qualità superato.")
