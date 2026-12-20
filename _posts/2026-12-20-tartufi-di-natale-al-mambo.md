@@ -21,14 +21,23 @@ tested: true
 tested_model: Cecotec Mambo Touch/Chef
 tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
-image_query: "white chocolate truffles"
+image_query: white chocolate truffles
 allergens:
 - Glutine
 - Latte
 - Verifica uova e soia sulle etichette
-storage: "In frigorifero in contenitore ermetico fino a 4-5 giorni, come indicato nella ricetta."
+storage: In frigorifero in contenitore ermetico fino a 4-5 giorni, come indicato nella
+  ricetta.
 substitutions:
-- Granella di pistacchio o cocco rapé al posto degli zuccherini (verifica le allergie degli ospiti).
+- Granella di pistacchio o cocco rapé al posto degli zuccherini (verifica le allergie
+  degli ospiti).
+image: /assets/recipes/2026-12-20-tartufi-di-natale-al-mambo.jpg
+image_title: File:Christmas Truffles , with texture (5236069621).jpg
+image_credit: Trish Hamme from Reno , Nevada, USA
+image_license: CC BY 2.0
+image_license_url: https://creativecommons.org/licenses/by/2.0
+image_source: https://commons.wikimedia.org/wiki/File:Christmas_Truffles_,_with_texture_(5236069621).jpg
+image_illustrative: true
 ---
 
 Durante le festività natalizie portare in tavola piccoli dessert scenografici e golosi è sempre una scelta vincente. Questi tartufi di Natale, realizzati con il supporto del Cecotec Mambo, combinano un cuore morbido a base di pan di Spagna e confettura di albicocche con una copertura lucida al cioccolato bianco, tinta con i classici colori delle feste. Il robot da cucina rende il procedimento estremamente pratico: sminuzza la base in pochi istanti e permette di scaldare la panna con precisione per ottenere una ganache liscia e vellutata, perfetta per glassare i bocconcini prima di arricchirli con festosi zuccherini.
