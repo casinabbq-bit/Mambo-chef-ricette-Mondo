@@ -65,7 +65,9 @@ Cucina quotidiana, Forno, Pollo, Pesce.
 
 Una ricetta diventa `tested: true` solo con:
 
-- `tested_on`: data della prova;
+- `tested_on`: data della prova, oppure `tested_confirmed_on` con la
+  data in cui chi ha cucinato conferma la riuscita, se la data esatta
+  della prova non è nota;
 - `tested_model`: modello Mambo usato davvero;
 - note su cosa è stato corretto (dosi, tempi, accessorio, resa);
 - foto propria del piatto finito (`image_own_photo: true`), oppure una

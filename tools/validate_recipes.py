@@ -118,9 +118,10 @@ def validate(path: Path, strict_tested: bool) -> tuple[list[str], list[str], dic
         message = "non ancora testata in cucina (tested: false)"
         (errors if strict_tested else warnings).append(message)
     else:
-        for field in ("tested_on", "tested_model"):
-            if not fm.get(field):
-                errors.append(f"ricetta testata senza {field}: non dichiarare un test senza data e modello")
+        if not fm.get("tested_model"):
+            errors.append("ricetta testata senza tested_model: non dichiarare un test senza modello")
+        if not (fm.get("tested_on") or fm.get("tested_confirmed_on")):
+            errors.append("ricetta testata senza tested_on/tested_confirmed_on: non dichiarare un test senza data")
 
     # Unità imperiali: escludi URL e crediti immagine, che possono contenere
     # nomi di file inglesi senza essere dosi.

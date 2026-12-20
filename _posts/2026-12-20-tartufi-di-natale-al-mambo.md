@@ -17,7 +17,9 @@ servings_base: 10
 servings_unit: tartufi
 total_minutes: 100
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
 - Glutine
@@ -137,6 +139,6 @@ Una volta pronti, i tartufi si conservano comodamente in frigorifero per 4-5 gio
 
 ---
 
-*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta adattata per Cecotec Mambo Touch/Chef e testata in cucina da Mattia, con conferma registrata il 20 dicembre 2026. Verifica comunque accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.giallozafferano.com/recipes/christmas-truffles.html)

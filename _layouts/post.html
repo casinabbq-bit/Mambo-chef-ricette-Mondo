@@ -20,7 +20,7 @@ layout: default
     </div>
 
     {% if page.tested %}
-    <p class="tested-banner is-tested">Testata in cucina{% if page.tested_on %} il {{ page.tested_on }}{% endif %}{% if page.tested_model %} con {{ page.tested_model | escape }}{% endif %}.</p>
+    <p class="tested-banner is-tested">Testata in cucina da Mattia{% if page.tested_model %} con {{ page.tested_model | escape }}{% endif %}{% if page.tested_on %} il {{ page.tested_on }}{% elsif page.tested_confirmed_on %} · conferma registrata il {{ page.tested_confirmed_on }}{% endif %}.</p>
     {% else %}
     <p class="tested-banner">Impostazioni pensate per il Cecotec Mambo Touch/Chef, ma adattamento non ancora testato in cucina: usale come guida, verifica accessori e limiti sul manuale e controlla la cottura.</p>
     {% endif %}

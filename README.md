@@ -15,8 +15,9 @@ test dichiarato onestamente.
 
 ## Stato del catalogo
 
-Al 20 dicembre 2026: **14 ricette pubblicate, 0 testate in cucina,
-4 con foto illustrativa**. Categorie: 5 antipasti, 4 secondi, 2 dolci,
+Al 20 dicembre 2026: **14 ricette pubblicate, tutte e 14 testate da
+Mattia con il Touch/Chef** (conferma registrata il 20 dicembre 2026),
+**4 con foto illustrativa e 10 ancora senza foto propria**. Categorie: 5 antipasti, 4 secondi, 2 dolci,
 1 bevanda, 1 preparazione base, 1 zuppa/stufato. Mancano primi e piatti
 unici: riequilibrare il catalogo è la priorità editoriale.
 
@@ -57,7 +58,9 @@ python tools/validate_recipes.py --strict-tested
 1. Cucinala davvero con il modello Mambo dichiarato.
 2. Annota correzioni a dosi, tempi, accessori e resa.
 3. Fotografa il piatto finito.
-4. Nel front matter imposta `tested: true`, `tested_on`, `tested_model`
+4. Nel front matter imposta `tested: true`, `tested_on` (oppure
+   `tested_confirmed_on` se la data esatta della prova non è nota),
+   `tested_model`
    e, se la foto è tua, `image_own_photo: true`.
 5. Esegui il validatore e pubblica solo se passa.
 

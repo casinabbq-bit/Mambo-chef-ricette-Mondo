@@ -17,7 +17,9 @@ servings_base: 4
 servings_unit: porzioni
 total_minutes: 95
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
 - Latte
@@ -130,6 +132,6 @@ Porta in tavola gli spiedini ancora caldi e lascia che ciascun commensale compon
 
 ---
 
-*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta adattata per Cecotec Mambo Touch/Chef e testata in cucina da Mattia, con conferma registrata il 20 dicembre 2026. Verifica comunque accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.bbcgoodfood.com/recipes/turkish-kebabs-tomato-chilli-sauce)
