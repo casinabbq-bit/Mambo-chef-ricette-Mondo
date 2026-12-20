@@ -21,14 +21,32 @@ tested: true
 tested_model: Cecotec Mambo Touch/Chef
 tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
-image_query: "toad in the hole dish"
+image_query: toad in the hole dish
 allergens:
 - Glutine
 - Uova
 - Latte
-storage: "Meglio appena sfornato. In frigorifero fino a 1 giorno; riscalda in forno finché è ben caldo."
+storage: Meglio appena sfornato. In frigorifero fino a 1 giorno; riscalda in forno
+  finché è ben caldo.
 substitutions:
 - Cipolle rosse a spicchi al posto degli scalogni, stesso peso.
+image: /assets/recipes/2026-12-17-toad-in-the-hole-con-scalogno-timo-e-parmigiano-al-cecotec-mambo.jpg
+image_title: File:-2022-08-17 Toad in the Hole, Trimingham, Norfolk.jpg
+image_credit: 'Kolforn ( Kolforn ) I''d appreciate if you could mail me (Kolforn@gmail.com)
+  if you want to use this picture out of the Wikimedia project scope. This file is
+  licensed under the Creative Commons Attribution-Share Alike 4.0 International license.
+  You are free: to share – to copy, distribute and transmit the work to remix – to
+  adapt the work Under the following conditions: attribution – You must give appropriate
+  credit, provide a link to the license, and indicate if changes were made. You may
+  do so in any reasonable manner, but not in any way that suggests the licensor endorses
+  you or your use. share alike – If you remix, transform, or build upon the material,
+  you must distribute your contributions under the same or compatible license as the
+  original. https://creativecommons.org/licenses/by-sa/4.0 CC BY-SA 4.0 Creative Commons
+  Attribution-Share Alike 4.0 true true'
+image_license: CC BY-SA 4.0
+image_license_url: https://creativecommons.org/licenses/by-sa/4.0
+image_source: https://commons.wikimedia.org/wiki/File:-2022-08-17_Toad_in_the_Hole,_Trimingham,_Norfolk.jpg
+image_illustrative: true
 ---
 
 Il Toad-in-the-hole è uno dei piatti simbolo della cucina tradizionale britannica, originariamente preparato con salsicce immerse in una pastella soffice e dorata. In questa elegante variante vegetariana, la dolcezza degli scalogni caramellati all'aceto balsamico si fonde con l'aroma del timo fresco e la sapidità del parmigiano. Il Cecotec Mambo si rivela il perfetto alleato per questa ricetta: grazie alla potenza delle sue lame, permette di emulsionare uova, latte e farina in pochi istanti, garantendo una pastella estremamente liscia, omogenea e pronta a gonfiarsi spettacolarmente a contatto con la teglia rovente.
