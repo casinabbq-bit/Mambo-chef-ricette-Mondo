@@ -1,105 +1,97 @@
-# Mambo-chef-ricette-Mondo
-Ricette dal mondo da cucinare con mambo chef Cecotek 
+# Quaderno Mambo
 
-# Mambo Recipes AI 2.0
+**Cucina con il Mambo senza indovinare.**
 
-Pipeline automatica per:
+Ricettario indipendente per Cecotec Mambo, pubblicato con GitHub Pages:
+<https://casinabbq-bit.github.io/Mambo-chef-ricette-Mondo/>
 
-1. Ricercare ricette da feed RSS.
-2. Estrarre e verificare ingredienti e passaggi.
-3. Adattare le ricette al Cecotec Mambo Chef.
-4. Generare articoli SEO in italiano.
-5. Controllare la qualità dell'articolo.
-6. Salvare i post Markdown per Jekyll.
+Ogni scheda deve essere utile mentre si cucina: dosi in grammi e
+millilitri, porzioni ricalcolabili, accessorio, tempo, temperatura e
+velocità per passaggio, allergeni, conservazione, sostituzioni e stato di
+test dichiarato onestamente.
 
-## Requisiti
+> Guida indipendente, non affiliata a Cecotec. Verifica sempre accessori,
+> limiti e sicurezza sul manuale del tuo modello.
 
-- Python 3.10+
-- API Key Google Gemini
-- Repository GitHub
-- GitHub Actions abilitato
+## Stato del catalogo
 
-## Installazione locale
+Al 20 dicembre 2026: **14 ricette pubblicate, 0 testate in cucina,
+4 con foto illustrativa**. Categorie: 5 antipasti, 4 secondi, 2 dolci,
+1 bevanda, 1 preparazione base, 1 zuppa/stufato. Mancano primi e piatti
+unici: riequilibrare il catalogo è la priorità editoriale.
 
-### 1. Creare un ambiente virtuale
+Le ricette attuali sono adattamenti da fonti dichiarate in ogni scheda.
+Non vanno vendute così come sono: un pacchetto a pagamento richiede
+ricette originali o con diritti chiari, testate e fotografate.
+
+## Standard di qualità
+
+Leggi [`docs/STANDARD-QUADERNO-MAMBO.md`](docs/STANDARD-QUADERNO-MAMBO.md)
+e parti da [`templates/recipe-template.md`](templates/recipe-template.md).
+
+Controllo automatico prima di pubblicare:
+
+```bash
+python tools/validate_recipes.py
+python -m unittest discover -s tests
+```
+
+Il validatore blocca, tra l'altro:
+
+- unità imperiali o ambigue (`oz`, `lb`, `cup`, `tbsp`, `tsp`, tazze);
+- più di una categoria principale o categorie fuori elenco;
+- passaggi senza `Tempo:` o `Accessorio:`;
+- porzioni, tempo totale, difficoltà, allergeni, conservazione o
+  sostituzioni mancanti;
+- `tested: true` senza data e modello della prova.
+
+Per un futuro pacchetto a pagamento, dove ogni ricetta deve essere
+testata:
+
+```bash
+python tools/validate_recipes.py --strict-tested
+```
+
+## Come una ricetta diventa “testata”
+
+1. Cucinala davvero con il modello Mambo dichiarato.
+2. Annota correzioni a dosi, tempi, accessori e resa.
+3. Fotografa il piatto finito.
+4. Nel front matter imposta `tested: true`, `tested_on`, `tested_model`
+   e, se la foto è tua, `image_own_photo: true`.
+5. Esegui il validatore e pubblica solo se passa.
+
+## Pipeline automatica
+
+GitHub Actions può proporre una bozza al giorno dai feed RSS, adattarla
+con Gemini e cercare una foto illustrativa con licenza libera. La bozza
+viene committata e pubblicata solo se supera il validatore Quaderno
+Mambo. La pipeline non dichiara mai una ricetta testata.
+
+- Workflow: [`.github/workflows/Daily.yml`](.github/workflows/Daily.yml)
+- Generazione: `main.py`
+- Foto illustrative: `recipe_images.py`
+- Secret richiesto: `GEMINI_API_KEY` in
+  *Settings → Secrets and variables → Actions*
+- Variabili utili: `GEMINI_MODEL`, `MIN_QC_SCORE` (default 75),
+  `MIN_EDITORIAL_SCORE` (default 35), `MAX_CANDIDATES` (default 8)
+
+Esecuzione locale della sola generazione (richiede la chiave Gemini):
 
 ```bash
 python -m venv .venv
-```
-
-### 2. Installare le dipendenze
-
-```bash
 pip install -r requirements.txt
-```
-
-### 3. Impostare la chiave API
-
-Linux/macOS:
-
-```bash
-export GEMINI_API_KEY="LA_TUA_API_KEY"
-```
-
-Windows PowerShell:
-
-```powershell
-$env:GEMINI_API_KEY="LA_TUA_API_KEY"
-```
-
-### 4. Avviare il workflow
-
-```bash
+export GEMINI_API_KEY="LA_TUA_API_KEY"   # PowerShell: $env:GEMINI_API_KEY="..."
 python main.py
+python tools/validate_recipes.py
 ```
-
-## Configurazione
-
-Variabili d'ambiente disponibili:
-
-- GEMINI_API_KEY: chiave API obbligatoria.
-- GEMINI_MODEL: modello Gemini utilizzato.
-- AI_MAX_RETRIES: numero tentativi API (default 3).
-- MIN_QC_SCORE: punteggio minimo QC (default 75).
 
 ## Struttura
 
-- `_posts/`: articoli Markdown generati.
-- `data/published_urls.json`: storico URL.
-- `logs/`: log del workflow.
-
-## GitHub Actions
-
-La workflow si avvia:
-
-- Automaticamente ogni giorno.
-- Manualmente dalla scheda Actions.
-
-Configura il secret:
-
-`GEMINI_API_KEY`
-
-Percorso:
-
-Repository -> Settings -> Secrets and variables -> Actions.
-
-## Trasparenza e sicurezza
-
-Le ricette sono adattamenti AI e non vengono
-automaticamente testate fisicamente.
-
-Le impostazioni del robot devono essere verificate
-sul manuale del modello specifico.
-
-L'articolo deve mantenere il riferimento
-alla fonte originale.
-
-Il controllo AI non sostituisce una verifica umana.
-
-## Pubblicazione
-
-I file generati sono compatibili con
-una struttura di blog Jekyll.
-
-Il deployment del sito dipende dalla configurazione
-del repository.
+- `_posts/` — schede ricetta Markdown con front matter strutturato
+- `_layouts/`, `_includes/`, `assets/` — sito Jekyll e strumenti in cucina
+  (porzioni, checklist, timer, preferite, filtri)
+- `tools/validate_recipes.py` — controllo qualità
+- `tests/` — test del validatore
+- `docs/`, `templates/` — standard editoriale e modello di scheda
+- `data/published_urls.json` — storico delle fonti già usate

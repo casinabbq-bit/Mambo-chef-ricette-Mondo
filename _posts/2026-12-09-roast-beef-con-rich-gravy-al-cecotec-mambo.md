@@ -3,10 +3,11 @@ layout: post
 title: Roast Beef con Rich Gravy al Cecotec Mambo
 date: '2026-12-09 21:33:07'
 categories:
-- Secondi piatti
+- Secondi
+tags:
 - Carne
-- Salse
-- Piatti delle feste
+- Feste
+- Forno
 description: Roast beef al forno con rich gravy preparato al Cecotec Mambo con i succhi
   dell'arrosto. Scopri i passaggi per un secondo piatto da festa perfetto.
 subtitle: Il classico arrosto tenero e saporito servito con una salsa densa e vellutata
@@ -19,6 +20,21 @@ image_license: CC0
 image_license_url: http://creativecommons.org/publicdomain/zero/1.0/deed.en
 image_source: https://commons.wikimedia.org/wiki/File:Roast_Topside_of_Beef_-_Sheppy%27s_2025-07-27.jpg
 image_illustrative: true
+servings_base: 8
+servings_unit: porzioni
+total_minutes: 240
+difficulty: Media
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Glutine
+- Sedano
+- Soia
+- Solfiti
+storage: "In frigorifero, ben coperto, fino a 3 giorni. Riscalda le fette dolcemente nel gravy, senza bollire a lungo."
+substitutions:
+- Acqua o brodo al posto del vino rosso, in pari quantità.
+- Amido di mais (circa 30 g, sciolto in acqua fredda) al posto della farina per addensare senza glutine.
 ---
 
 Preparare un roast beef impeccabile richiede attenzione alla temperatura e ai tempi di riposo, ma il vero tocco da maestro è la salsa di accompagnamento. Con questa ricetta uniamo la tradizionale cottura dell'arrosto al forno con la precisione del Cecotec Mambo, che si occupa di trasformare i succhi della teglia e le verdure arrostite in un rich gravy liscio, profumato e avvolgente, ideale per esaltare ogni fetta di carne.
@@ -27,7 +43,7 @@ Preparare un roast beef impeccabile richiede attenzione alla temperatura e ai te
 
 - **Preparazione:** 15 minuti
 - **Cottura:** 85 minuti
-- **Tempo totale:** 100 minuti
+- **Tempo totale:** circa 4 ore, inclusi 1-2 ore fuori dal frigorifero e 40 minuti di riposo
 - **Porzioni:** 8
 - **Difficoltà:** Media
 
@@ -37,12 +53,12 @@ Preparare un roast beef impeccabile richiede attenzione alla temperatura e ai te
 - **2 1/2 cucchiaini** Sale grosso / sale kosher (dimezzare se sale fino)
 - **1/2 cucchiaino** Pepe nero (per la carne)
 - **1 cucchiaio** Olio (olio di colza, vegetale o grasso di manzo)
-- **1/2 tazza** Vino rosso (Merlot, Cabernet Sauvignon o altro vino, oppure acqua)
+- **120 ml** Vino rosso (Merlot, Cabernet Sauvignon o altro vino, oppure acqua)
 - **1** Testa d'aglio (tagliata a metà orizzontalmente o 8 spicchi schiacciati non sbucciati)
 - **1** Cipolla (non sbucciata, tagliata in 4 spicchi)
 - **1** Carota (non sbucciata, a pezzi di 5 cm)
 - **2** Coste di sedano (senza foglie, a pezzi di 5 cm)
-- **1/2 tazza** Farina 00 (circa 70 g)
+- **circa 70 g** Farina 00
 - **1 litro** Brodo di manzo (a basso contenuto di sodio)
 - **3/4 cucchiaino** Pepe nero (per il gravy)
 - **1/2 - 1 cucchiaino** Salsa di soia scura (per scurire il gravy)
@@ -53,7 +69,9 @@ Preparare un roast beef impeccabile richiede attenzione alla temperatura e ai te
 
 ### Passaggio 1
 
-Togliere la carne dal frigorifero 3 ore prima della cottura. Preriscaldare il forno a 250°C (230°C ventilato). Asciugare il manzo con carta assorbente e massaggiarlo con il sale grosso e 1/2 cucchiaino di pepe nero.
+Togliere la carne dal frigorifero 1-2 ore prima della cottura (non lasciarla a temperatura ambiente oltre 2 ore). Preriscaldare il forno a 250°C (230°C ventilato). Asciugare il manzo con carta assorbente e massaggiarlo con il sale grosso e 1/2 cucchiaino di pepe nero.
+
+Tempo: 1-2 ore fuori dal frigorifero, poi 5 minuti | Accessorio: nessuno (preparazione)
 
 *Nota: Passaggio fuori dal robot.*
 
@@ -62,12 +80,16 @@ Togliere la carne dal frigorifero 3 ore prima della cottura. Preriscaldare il fo
 
 In una teglia adatta anche ai fornelli, scaldare l'olio a fiamma vivace e rosolare il manzo 45 secondi per lato fino a doratura, insistendo sul lato con il grasso. Togliere dal fuoco, sfumare il fondo con il vino rosso e adagiare sul fondo aglio, cipolla, carota e sedano. Posizionare una griglia sopra le verdure e sistemarvi sopra la carne.
 
+Tempo: circa 10 minuti | Accessorio: nessuno (fornello e teglia)
+
 *Nota: Passaggio sul fornello/teglia.*
 
 
 ### Passaggio 3
 
 Infornare la teglia e abbassare subito la temperatura del forno a 150°C (130°C ventilato). Cuocere per 60-70 minuti fino a quando la temperatura al cuore raggiunge i 48°C. Sfornare, trasferire la carne su un tagliere e lasciarla riposare scoperta per 40 minuti.
+
+Tempo: 60-70 minuti di cottura + 40 minuti di riposo | Accessorio: nessuno (forno)
 
 *Nota: Durante il riposo la temperatura interna salirà a circa 56°C (cottura media/al sangue).*
 
@@ -77,6 +99,8 @@ Infornare la teglia e abbassare subito la temperatura del forno a 150°C (130°C
 Montare le lame nella caraffa del Cecotec Mambo. Raccogliere dalla teglia tutti i succhi di cottura, il vino e le verdure arrostite (rimuovendo le bucce più coriacee e le bucce d'aglio) e versarli nella caraffa.
 
 Accessorio: Lame
+
+Tempo: 3 minuti
 
 *Nota: In questo modo si recupera tutto il sapore dell'arrosto.*
 
@@ -108,6 +132,8 @@ Tempo: 30 secondi | Velocità: 7 | Accessorio: Lame
 
 Affettare finemente il roast beef riposato e servirlo caldo o tiepido accompagnato dal gravy bollente.
 
+Tempo: 5 minuti | Accessorio: nessuno (taglio e servizio)
+
 *Nota: Servire subito.*
 
 
@@ -124,8 +150,6 @@ Per ottenere fette sottili e uniformi, ricordate di tagliare sempre la carne con
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.recipetineats.com/best-ever-roast-beef-with-rich-gravy/)

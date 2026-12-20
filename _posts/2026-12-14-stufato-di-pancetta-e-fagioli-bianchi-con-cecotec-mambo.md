@@ -4,13 +4,29 @@ title: Stufato di pancetta e fagioli bianchi con Cecotec Mambo
 date: '2026-12-14 21:54:32'
 categories:
 - Zuppe e stufati
-- Primi piatti
-- Piatto unico
+tags:
+- Piatti unici
+- Legumi
+- Cucina quotidiana
 description: Scopri come preparare un ricco stufato di fagioli bianchi, pancetta e
   cavolo nero con il Cecotec Mambo. Una ricetta rustica facile per ogni occasione.
 subtitle: Un piatto unico rustico e saporito arricchito con cavolo nero, cucinato
   passo dopo passo con il robot
 source_url: https://www.bbcgoodfood.com/recipes/pancetta-white-bean-stew
+servings_base: 4
+servings_unit: porzioni
+total_minutes: 52
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Sedano
+- Latte se usi la crosta di parmigiano
+- Solfiti
+storage: "In frigorifero fino a 3 giorni. Si può congelare in porzioni; scongela in frigorifero e riscalda fino a bollore."
+substitutions:
+- Brodo vegetale al posto del brodo di pollo.
+- Borlotti o ceci già cotti al posto dei fagioli bianchi, stesso peso sgocciolato.
 ---
 
 Quando si cerca un piatto caldo, sostanzioso e dai sapori genuini, lo stufato di fagioli bianchi con pancetta e cavolo nero si rivela una scelta ideale. L'utilizzo del Cecotec Mambo permette di gestire la ricetta con praticità: dopo aver tritato gli odori con le lame, l'accessorio MamboMix consente di rosolare la pancetta ed effettuare la cottura lenta senza sfaldare i legumi. Il tocco finale dell'aceto di sherry regala inoltre un perfetto equilibrio di sapori a tutta la preparazione.
@@ -25,18 +41,18 @@ Quando si cerca un piatto caldo, sostanzioso e dai sapori genuini, lo stufato di
 
 ## Ingredienti
 
-- **150g** pancetta
+- **150 g** pancetta
 - **1 cucchiaio** olio d'oliva
 - **1** cipolla (tagliata a pezzi)
 - **1** costa di sedano (tagliata a pezzi)
 - **1** carota (tagliata a pezzi)
 - **2** spicchi d'aglio (pelati)
 - **2 lattine da 400g** fagioli bianchi in scatola (es. cannellini e fagioli di Spagna) (una scolata, una con il suo liquido)
-- **500ml** brodo di pollo
+- **500 ml** brodo di pollo
 - **1** crosta di parmigiano (opzionale, ben pulita)
-- **200g** foglie di cavolo nero (tagliate grossolanamente e private della costa centrale dura)
+- **200 g** foglie di cavolo nero (tagliate grossolanamente e private della costa centrale dura)
 - **½ cucchiaio** aceto di sherry
-- **10g** erba cipollina (fresca)
+- **10 g** erba cipollina (fresca)
 
 
 ## Preparazione con Cecotec Mambo
@@ -98,6 +114,8 @@ Tempo: 30 secondi | Velocità: 1 | Accessorio: MamboMix
 
 Distribuisci lo stufato caldo in quattro ciotole fondine e decora la superficie con erba cipollina fresca sminuzzata prima di servire.
 
+Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
+
 *Nota: Accompagna a piacere con crostoni di pane casereccio abbrustolito.*
 
 
@@ -113,8 +131,6 @@ Portate in tavola lo stufato ben caldo, completando ogni porzione con una spolve
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.bbcgoodfood.com/recipes/pancetta-white-bean-stew)

@@ -4,14 +4,29 @@ title: Tronchetto di formaggio di Natale con Cecotec Mambo
 date: '2026-12-11 23:51:30'
 categories:
 - Antipasti
+tags:
 - Natale
-- Finger Food
-- Senza Cottura
+- Finger food
+- Senza cottura
+- Da preparare in anticipo
 description: 'Ricetta del tronchetto di formaggio di Natale con Cecotec Mambo: un
   antipasto scenografico e senza cottura con pistacchi, mirtilli rossi e miele.'
 subtitle: Una crema speziata arricchita da frutta secca e mirtilli rossi, perfetta
   da preparare in anticipo per le feste
 source_url: https://www.recipetineats.com/christmas-cheese-log-easy-christmas-appetiser/
+servings_base: 8
+servings_unit: porzioni
+total_minutes: 75
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Latte
+- Frutta a guscio
+- Glutine se servi cracker
+storage: "In frigorifero, ben coperto, fino a 3 giorni. Toglilo dal frigo circa 20 minuti prima di servire."
+substitutions:
+- Noci o nocciole tritate al posto di pistacchi e mandorle, stessa quantità totale (verifica le allergie degli ospiti).
 ---
 
 Durante i pranzi e le cene delle feste, presentare un antipasto d'effetto senza complicarsi la vita ai fornelli è sempre un'ottima mossa. Questo tronchetto di formaggio natalizio, preparato con l'aiuto del Cecotec Mambo, unisce la consistenza morbida del formaggio spalmabile al tocco aromatico di miele, cannella e zenzero. Il robot permette di tritare la frutta secca e amalgamare l'impasto in pochi secondi, creando una base compatta che viene poi avvolta da una vivace copertura di mirtilli rossi e pistacchi, pronta da portare in tavola insieme a cracker fragranti.
@@ -72,12 +87,16 @@ Tempo: 25 secondi | Velocità: 3 | Accessorio: lama
 
 Stendi un foglio abbondante di pellicola trasparente sul piano di lavoro. Versa il composto al centro e aiutati con la pellicola per sagomarlo a forma di cilindro/tronchetto lungo circa 20 cm.
 
+Tempo: 5 minuti | Accessorio: nessuno (passaggio manuale)
+
 *Nota: Avvolgi la pellicola strettamente e falla rotolare sul banco tenendo le estremità per compattare bene il rotolo.*
 
 
 ### Passaggio 5
 
 Riponi il tronchetto avvolto nella pellicola in frigorifero a rassodare per almeno 1 ora (oppure in freezer per 15-20 minuti per accelerare i tempi).
+
+Tempo: almeno 1 ora in frigorifero | Accessorio: nessuno (riposo in frigorifero)
 
 *Nota: Dovrà risultare ben sodo al tatto prima di essere ricoperto.*
 
@@ -86,12 +105,16 @@ Riponi il tronchetto avvolto nella pellicola in frigorifero a rassodare per alme
 
 Distribuisci i mirtilli e i pistacchi tenuti da parte su un vassoio piatto o un tagliere. Rimuovi la pellicola dal tronchetto e fallo rotolare sul mix premendo delicatamente per farlo aderire su tutta la superficie.
 
+Tempo: 3 minuti | Accessorio: nessuno (passaggio manuale)
+
 *Nota: Assicurati di coprire bene anche le due estremità.*
 
 
 ### Passaggio 7
 
 Posiziona il tronchetto su un piatto da portata, decora la superficie con una colata di miele extra a filo e servi accompagnando con cracker o crostini.
+
+Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
 
 *Nota: Servire fresco.*
 
@@ -108,8 +131,6 @@ Questo antipasto senza cottura è ideale per organizzare al meglio i menu festiv
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.recipetineats.com/christmas-cheese-log-easy-christmas-appetiser/)

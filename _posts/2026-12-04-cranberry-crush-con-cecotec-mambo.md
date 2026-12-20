@@ -4,8 +4,10 @@ title: Cranberry Crush con Cecotec Mambo
 date: '2026-12-04 15:21:33'
 categories:
 - Bevande
+tags:
 - Cocktail
-- Aperitivi
+- Contiene alcol
+- Aperitivo
 description: 'Scopri come preparare un ottimo Cranberry Crush con Cecotec Mambo: un
   drink fresco e speziato a base di rum, mirtillo rosso e ginger beer.'
 subtitle: La guida semplice per miscelare a freddo rum, mirtillo rosso e ginger beer
@@ -18,6 +20,17 @@ image_license: CC BY-SA 3.0
 image_license_url: https://creativecommons.org/licenses/by-sa/3.0
 image_source: https://commons.wikimedia.org/wiki/File:Redd%27s_Cranberry_Crush.JPG
 image_illustrative: true
+servings_base: 1
+servings_unit: cocktail
+total_minutes: 5
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Verifica solfiti e altri allergeni sulle etichette
+storage: "Da servire subito, con ghiaccio fresco. Non conservare il drink già diluito."
+substitutions:
+- Per una versione analcolica sostituisci il rum con 60 ml di succo di mela o tè freddo speziato e aggiusta l'acidità con qualche goccia di lime.
 ---
 
 Il Cranberry Crush è una proposta invitante che combina il calore aromatico del rum speziato con la freschezza leggermente aspra del mirtillo rosso, il tutto esaltato dalle bollicine della ginger beer. Usare il Cecotec Mambo per questo tipo di bevanda permette di emulsionare e raffreddare a fondo la base liquida in una manciata di secondi, assicurando un risultato ben bilanciato prima del servizio nel bicchiere.
@@ -32,9 +45,9 @@ Il Cranberry Crush è una proposta invitante che combina il calore aromatico del
 
 ## Ingredienti
 
-- **2 oz. (circa 60 ml)** succo di mirtillo rosso 100% puro
-- **2 oz. (circa 60 ml)** rum speziato
-- **3 oz. (circa 90 ml)** ginger beer (da aggiungere direttamente nel bicchiere)
+- **60 ml** Succo di mirtillo rosso 100% puro
+- **60 ml** Rum speziato
+- **90 ml** Ginger beer (da aggiungere direttamente nel bicchiere)
 - **4-5 cubetti** cubetti di ghiaccio (più 1 cubetto grande per il bicchiere)
 - **q.b.** mirtilli rossi e una fetta d'arancia (per guarnire (opzionale))
 
@@ -57,12 +70,15 @@ Posizionare un cubetto di ghiaccio grande in un bicchiere di tipo rocks. Filtrar
 
 Temperatura: 0 | Velocità: 0
 
+Tempo: 1 minuto | Accessorio: nessuno (passaggio manuale)
 
 ### Passaggio 3
 
 Completare versando delicatamente la ginger beer nel bicchiere per mantenere la vivace effervescenza. Guarnire a piacere con mirtilli rossi freschi e una fetta d'arancia prima di servire.
 
 Temperatura: 0 | Velocità: 0
+
+Tempo: 1 minuto | Accessorio: nessuno (passaggio manuale)
 
 *Nota: Non versare bevande gassate all'interno della caraffa chiusa.*
 
@@ -79,8 +95,6 @@ Questo cocktail rappresenta un'ottima soluzione per un aperitivo casalingo d'eff
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.saveur.com/article/recipes/cranberry-crush/)

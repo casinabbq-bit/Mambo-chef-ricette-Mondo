@@ -4,14 +4,28 @@ title: Tartufi di Natale al Mambo
 date: '2026-12-20 12:50:01'
 categories:
 - Dolci
+tags:
 - Natale
-- Finger Food
-- Senza Cottura in Forno
+- Finger food
+- Senza forno
 description: 'Ricetta dei tartufi di Natale con Cecotec Mambo: morbidi dolcetti al
   pan di Spagna glassati con ganache al cioccolato bianco, facili e festosi.'
 subtitle: Dolcetti facili e colorati a base di pan di Spagna e confettura, avvolti
   da una setosa ganache festiva preparata con il Mambo.
 source_url: https://www.giallozafferano.com/recipes/christmas-truffles.html
+servings_base: 10
+servings_unit: tartufi
+total_minutes: 100
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Glutine
+- Latte
+- Verifica uova e soia sulle etichette
+storage: "In frigorifero in contenitore ermetico fino a 4-5 giorni, come indicato nella ricetta."
+substitutions:
+- Granella di pistacchio o cocco rapé al posto degli zuccherini (verifica le allergie degli ospiti).
 ---
 
 Durante le festività natalizie portare in tavola piccoli dessert scenografici e golosi è sempre una scelta vincente. Questi tartufi di Natale, realizzati con il supporto del Cecotec Mambo, combinano un cuore morbido a base di pan di Spagna e confettura di albicocche con una copertura lucida al cioccolato bianco, tinta con i classici colori delle feste. Il robot da cucina rende il procedimento estremamente pratico: sminuzza la base in pochi istanti e permette di scaldare la panna con precisione per ottenere una ganache liscia e vellutata, perfetta per glassare i bocconcini prima di arricchirli con festosi zuccherini.
@@ -21,16 +35,16 @@ Durante le festività natalizie portare in tavola piccoli dessert scenografici e
 - **Preparazione:** 30 minuti
 - **Cottura:** 6 minuti
 - **Tempo totale:** 1 ora 40 minuti
-- **Porzioni:** 5
+- **Porzioni:** 10 tartufi (circa 2 a persona per 5 persone)
 - **Difficoltà:** Facile
 
 ## Ingredienti
 
-- **8 oz** Pan di Spagna (circa 225 g, tagliato a pezzi grossolani)
-- **6 tbsp** Confettura di albicocche (da dosare in base all'umidità del pan di Spagna)
-- **14 oz** Cioccolato bianco (circa 400 g, a pezzi)
-- **0.67 cup** Panna fresca liquida (circa 160 ml)
-- **3 tbsp** Burro (circa 45 g, a temperatura ambiente a cubetti)
+- **225 g** Pan di Spagna (tagliato a pezzi grossolani)
+- **circa 120 g** Confettura di albicocche (da dosare in base all'umidità del pan di Spagna)
+- **400 g** Cioccolato bianco (a pezzi)
+- **160 ml** Panna fresca liquida
+- **45 g** Burro (a temperatura ambiente, a cubetti)
 - **q.b.** Zuccherini colorati
 - **q.b.** Colorante alimentare liposolubile rosso e verde
 
@@ -49,7 +63,7 @@ Tempo: 10 secondi | Temperatura: 0°C | Velocità: 6 | Accessorio: lama
 
 ### Passaggio 2
 
-Aggiungere la confettura di albicocche gradualmente (iniziare con 4-5 cucchiai) per amalgamare il composto fino a renderlo compatto e modellabile.
+Aggiungere la confettura di albicocche gradualmente (iniziare con circa 80-100 g) per amalgamare il composto fino a renderlo compatto e modellabile.
 
 Tempo: 20 secondi | Temperatura: 0°C | Velocità: 4 | Accessorio: lama
 
@@ -58,7 +72,7 @@ Tempo: 20 secondi | Temperatura: 0°C | Velocità: 4 | Accessorio: lama
 
 ### Passaggio 3
 
-Prelevare l'impasto e formare con le mani circa 10 palline da circa 35 g (1¼ oz) ciascuna. Disporle su un vassoio e trasferirle in frigorifero a rassodare per circa 15 minuti. Nel frattempo, lavare e asciugare perfettamente il boccale.
+Prelevare l'impasto e formare con le mani circa 10 palline da circa 35 g ciascuna. Disporle su un vassoio e trasferirle in frigorifero a rassodare per circa 15 minuti. Nel frattempo, lavare e asciugare perfettamente il boccale.
 
 Tempo: 15 minuti | Temperatura: 0°C | Velocità: 0 | Accessorio: nessuno
 
@@ -123,8 +137,6 @@ Una volta pronti, i tartufi si conservano comodamente in frigorifero per 4-5 gio
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.giallozafferano.com/recipes/christmas-truffles.html)

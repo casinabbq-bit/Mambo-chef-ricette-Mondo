@@ -121,9 +121,71 @@ class MamboRecipe(BaseModel):
     cook_time: str
     total_time: str
     servings: str
+    # Campi strutturati Quaderno Mambo: servono a filtri, ricalcolo
+    # porzioni e controllo qualità. I default evitano di rompere
+    # risposte Gemini incomplete; il QC poi li verifica.
+    servings_base: int = 0
+    servings_unit: str = "porzioni"
+    total_minutes: int = 0
     difficulty: str
     tips: list[str] = Field(default_factory=list)
     categories: list[str] = Field(default_factory=list)
+    tags: list[str] = Field(default_factory=list)
+    allergens: list[str] = Field(default_factory=list)
+    storage: str = ""
+    substitutions: list[str] = Field(default_factory=list)
+
+
+# Una sola categoria principale, da elenco chiuso. Tutto il resto è un tag.
+ALLOWED_CATEGORIES = [
+    "Antipasti", "Primi", "Secondi", "Piatti unici", "Zuppe e stufati",
+    "Contorni e salse", "Dolci", "Colazione e merenda", "Bevande",
+    "Preparazioni base",
+]
+CATEGORY_ALIASES = {
+    "secondi piatti": "Secondi",
+    "primi piatti": "Primi",
+    "piatto unico": "Piatti unici",
+    "contorni": "Contorni e salse",
+    "salse": "Contorni e salse",
+    "spezie e condimenti": "Preparazioni base",
+    "colazione": "Colazione e merenda",
+    "merenda": "Colazione e merenda",
+    "zuppe": "Zuppe e stufati",
+    "ricette mambo": "Piatti unici",
+}
+IMPERIAL_UNITS = re.compile(
+    r"\b(?:oz|lbs?|cups?|tbsp|tsp|fl\s*oz|pints?|quarts?|gallons?|"
+    r"tazza|tazze|fahrenheit)\b|°\s*F\b",
+    re.IGNORECASE,
+)
+
+
+def normalize_recipe(recipe):
+    """Porta categoria e tag nello standard Quaderno Mambo."""
+    categories = []
+    tags = list(recipe.tags or [])
+    for raw in recipe.categories or []:
+        name = str(raw).strip()
+        canonical = name if name in ALLOWED_CATEGORIES else CATEGORY_ALIASES.get(name.lower())
+        if canonical and not categories:
+            categories.append(canonical)
+        elif name and name not in tags:
+            tags.append(name)
+    recipe.categories = categories or ["Piatti unici"]
+    # Tag puliti, senza duplicati e senza ripetere la categoria.
+    seen = set()
+    clean_tags = []
+    for tag in tags:
+        tag = str(tag).strip()
+        key = tag.lower()
+        if tag and key not in seen and tag != recipe.categories[0]:
+            seen.add(key)
+            clean_tags.append(tag)
+    recipe.tags = clean_tags[:4]
+    if recipe.difficulty not in {"Facile", "Media", "Difficile"}:
+        recipe.difficulty = "Media"
+    return recipe
 
 
 class BlogArticle(BaseModel):
@@ -333,12 +395,15 @@ def extract_recipe_page(url):
 
 PREFERRED_EDITORIAL_TERMS = {
     "soup": 18, "zuppa": 18, "vellutata": 18,
-    "risotto": 18, "pasta": 14, "salad": 14, "insalata": 14,
+    "risotto": 18, "pasta": 16, "chicken": 12, "pollo": 12,
+    "egg": 10, "uova": 10, "frittata": 12, "vegetable": 10,
+    "verdure": 10, "salad": 12, "insalata": 12,
     "sauce": 12, "salsa": 12, "pesto": 14, "hummus": 14,
     "porridge": 14, "oatmeal": 12, "smoothie": 12,
-    "frullato": 12, "stew": 12, "curry": 10, "dip": 10,
-    "spread": 10, "muffin": 8, "lentil": 8, "lenticchie": 8,
-    "chickpea": 8, "ceci": 8, "bean": 6, "fagioli": 6,
+    "frullato": 12, "stew": 12, "stufato": 12, "curry": 10,
+    "breakfast": 10, "colazione": 10, "muffin": 8,
+    "lentil": 10, "lenticchie": 10, "chickpea": 10, "ceci": 10,
+    "bean": 8, "fagioli": 8, "fish": 8, "pesce": 8,
 }
 
 DISCOURAGED_EDITORIAL_TERMS = {
@@ -348,6 +413,10 @@ DISCOURAGED_EDITORIAL_TERMS = {
     "fried": 12, "fritto": 12, "barbecue": 20, "grill": 15,
     "smoked": 15, "spice powder": 25, "seasoning": 20,
     "sushi": 20, "laminated": 20, "puff pastry": 15,
+    # Il catalogo è già sbilanciato verso aperitivi e feste:
+    # servono primi, piatti unici e cucina quotidiana.
+    "finger food": 20, "appetizer": 18, "antipasto": 12,
+    "christmas": 15, "natale": 15, "canapé": 18, "canape": 18,
 }
 
 
@@ -706,24 +775,41 @@ con il robot da cucina Cecotec Mambo.
 RICETTA ORIGINALE:
 {recipe.model_dump_json(indent=2)}
 
-Regole:
-- Mantieni gli ingredienti e le quantità originali.
-- Non inventare ingredienti fondamentali.
-- Dividi la preparazione in passaggi numerati.
-- Indica temperature in gradi Celsius quando servono.
-- Indica velocità quando servono.
-- Indica tempi realistici.
-- Specifica l'accessorio: lama, MamboMix, farfalla,
-  cestello o vaporiera, solo quando necessario.
-- Non inventare funzioni del robot.
-- Se serve forno o padella, dichiaralo chiaramente.
+Regole Quaderno Mambo (obbligatorie):
+- Mantieni gli ingredienti originali, ma converti TUTTE le dosi in
+  grammi (g) o millilitri (ml). Mai oz, lb, cup, tbsp, tsp, tazze o
+  Fahrenheit. Cucchiaio/cucchiaino solo per spezie e piccole quantità,
+  con equivalente in g/ml quando incide sul risultato.
+- Le conversioni da tazze sono approssimate: scrivi "circa" davanti
+  alla quantità (es. "circa 250 g").
+- servings_base è un numero intero e servings_unit dice cosa conta
+  (porzioni, muffin, polpette...). Resa e porzioni devono coincidere.
+- total_minutes include marinature, riposi e raffreddamenti necessari
+  prima di servire, non solo preparazione più cottura.
+- categories contiene UNA sola categoria principale, scelta tra:
+  Antipasti, Primi, Secondi, Piatti unici, Zuppe e stufati,
+  Contorni e salse, Dolci, Colazione e merenda, Bevande,
+  Preparazioni base. tags contiene al massimo 4 etichette libere
+  (es. Vegetariano, Cucina quotidiana, Forno).
+- difficulty è solo Facile, Media oppure Difficile.
+- allergens elenca gli allergeni presenti o da verificare sulle
+  etichette; storage dice come e quanto conservare in sicurezza;
+  substitutions propone almeno una sostituzione in pari quantità.
+- Dividi la preparazione in passaggi numerati. Ogni passaggio ha
+  sempre tempo e accessorio: lama/lame, MamboMix, farfalla, cestello
+  o vaporiera nel robot; "nessuno (forno)", "nessuno (padella)" o
+  "nessuno (passaggio manuale)" fuori dal robot.
+- Indica temperature in gradi Celsius e velocità quando servono.
+- Non inventare funzioni del robot o ingredienti fondamentali.
+- Segnala i rischi concreti: vapore, lame, olio caldo, cottura
+  completa di pollo e uova, tempi fuori dal frigorifero.
 - Scrivi in italiano semplice.
 - Non dichiarare che la ricetta è stata testata.
 
 Restituisci MamboRecipe.
 """
 
-    adapted = ai_call(prompt, MamboRecipe)
+    adapted = normalize_recipe(ai_call(prompt, MamboRecipe))
 
     if len(adapted.ingredients) < 2:
         raise ValueError("Ingredienti Mambo insufficienti.")
@@ -755,6 +841,9 @@ Crea:
 
 Non dichiarare che la ricetta è stata testata.
 Non inventare proprietà salutistiche.
+Non usare unità imperiali (oz, lb, cup, tbsp, tsp, tazze).
+Titolo chiaro e cercabile: piatto e ingrediente principale, senza
+superlativi non verificati.
 Scrivi in italiano corretto e naturale.
 
 RICETTA:
@@ -805,11 +894,46 @@ def quality_check(recipe, article):
         if not ingredient.name.strip():
             problems.append("Ingrediente senza nome.")
             score -= 5
+        if IMPERIAL_UNITS.search(
+            f"{ingredient.quantity} {ingredient.name} {ingredient.notes}"
+        ):
+            problems.append(
+                f"Unità non metrica in: {ingredient.quantity} {ingredient.name}"
+            )
+            score -= 25
 
     for step in recipe.mambo_steps:
         if not step.description.strip():
             problems.append("Passaggio senza descrizione.")
             score -= 10
+        if not step.time.strip():
+            problems.append(f"Passaggio {step.step} senza tempo.")
+            score -= 10
+        if not step.accessory.strip():
+            problems.append(f"Passaggio {step.step} senza accessorio.")
+            score -= 10
+        if IMPERIAL_UNITS.search(step.description):
+            problems.append(f"Unità non metrica nel passaggio {step.step}.")
+            score -= 25
+
+    if len(recipe.categories) != 1 or recipe.categories[0] not in ALLOWED_CATEGORIES:
+        problems.append(f"Categoria non valida: {recipe.categories}")
+        score -= 25
+    if recipe.servings_base <= 0:
+        problems.append("Porzioni base numeriche mancanti.")
+        score -= 20
+    if recipe.total_minutes <= 0:
+        problems.append("Tempo totale in minuti mancante.")
+        score -= 20
+    if not recipe.allergens:
+        problems.append("Allergeni mancanti.")
+        score -= 15
+    if not recipe.storage.strip():
+        problems.append("Conservazione mancante.")
+        score -= 15
+    if not recipe.substitutions:
+        problems.append("Sostituzioni mancanti.")
+        score -= 10
 
     score = max(0, score)
 
@@ -851,7 +975,8 @@ def write_article(recipe, article, source_url):
 
     for ingredient in recipe.ingredients:
 
-        line = f"- **{ingredient.quantity}** {ingredient.name}"
+        quantity = ingredient.quantity.strip() or "q.b."
+        line = f"- **{quantity}** {ingredient.name}"
 
         if ingredient.notes:
             line += f" ({ingredient.notes})"
@@ -865,10 +990,7 @@ def write_article(recipe, article, source_url):
         steps_md += f"\n### Passaggio {step.step}\n\n"
         steps_md += step.description + "\n\n"
 
-        details = []
-
-        if step.time:
-            details.append(f"Tempo: {step.time}")
+        details = [f"Tempo: {step.time.strip() or 'vedi descrizione'}"]
 
         if step.temperature:
             details.append(f"Temperatura: {step.temperature}")
@@ -876,11 +998,12 @@ def write_article(recipe, article, source_url):
         if step.speed:
             details.append(f"Velocità: {step.speed}")
 
-        if step.accessory:
-            details.append(f"Accessorio: {step.accessory}")
+        details.append(
+            "Accessorio: "
+            + (step.accessory.strip() or "nessuno (passaggio manuale)")
+        )
 
-        if details:
-            steps_md += " | ".join(details) + "\n\n"
+        steps_md += " | ".join(details) + "\n\n"
 
         if step.notes:
             steps_md += f"*Nota: {step.notes}*\n\n"
@@ -893,10 +1016,21 @@ def write_article(recipe, article, source_url):
         "layout": "post",
         "title": recipe.title,
         "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "categories": recipe.categories or ["Ricette Mambo"],
+        "categories": recipe.categories,
+        "tags": recipe.tags,
         "description": article.seo_description,
         "subtitle": article.subtitle,
         "source_url": source_url,
+        "servings_base": recipe.servings_base,
+        "servings_unit": recipe.servings_unit or "porzioni",
+        "total_minutes": recipe.total_minutes,
+        "difficulty": recipe.difficulty,
+        # La pipeline propone bozze: mai dichiarare un test non fatto.
+        "tested": False,
+        "mambo_model": "Da verificare sul proprio modello",
+        "allergens": recipe.allergens,
+        "storage": recipe.storage,
+        "substitutions": recipe.substitutions,
     }
 
     content = f"""---
@@ -909,7 +1043,7 @@ def write_article(recipe, article, source_url):
 - **Preparazione:** {recipe.prep_time}
 - **Cottura:** {recipe.cook_time}
 - **Tempo totale:** {recipe.total_time}
-- **Porzioni:** {recipe.servings}
+- **Porzioni:** {recipe.servings_base} {recipe.servings_unit}
 - **Difficoltà:** {recipe.difficulty}
 
 ## Ingredienti
@@ -930,9 +1064,10 @@ def write_article(recipe, article, source_url):
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata
+in cucina. Le impostazioni sono una guida: verifica accessori e limiti
+sul manuale del tuo modello e controlla sempre cottura e allergeni
+sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta]({source_url})
 """

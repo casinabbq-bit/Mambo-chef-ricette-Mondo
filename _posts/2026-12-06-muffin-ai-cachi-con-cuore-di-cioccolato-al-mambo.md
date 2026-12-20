@@ -4,7 +4,7 @@ title: Muffin ai cachi con cuore di cioccolato al Mambo
 date: '2026-12-06 16:01:30'
 categories:
 - Dolci
-- Muffin
+tags:
 - Colazione
 - Merenda
 - Autunno
@@ -13,6 +13,20 @@ description: 'Ricetta dei muffin ai cachi con cuore fondente al Cecotec Mambo: d
 subtitle: Dolcetti autunnali soffici e umidi con un ripieno fondente a sorpresa, preparati
   facilmente con il robot da cucina.
 source_url: https://www.giallozafferano.com/recipes/persimmon-muffins.html
+servings_base: 12
+servings_unit: muffin
+total_minutes: 50
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Glutine
+- Uova
+- Latte
+storage: "In contenitore chiuso a temperatura ambiente fino a 2 giorni, oppure in frigorifero fino a 4 giorni. Si possono congelare già cotti e raffreddati."
+substitutions:
+- Cioccolato al latte al posto del fondente, stessa quantità.
+- Polpa di banana matura in pari peso se non hai cachi, con gusto più dolce.
 ---
 
 Quando l'autunno regala cachi dolci e maturi, utilizzarli nei dolci da forno è la scelta ideale per ottenere consistenze straordinariamente soffici e umide. Grazie al Cecotec Mambo, la preparazione dell'impasto risulta veloce e ordinata: in pochi passaggi si ricava una purea vellutata e si monta la base senza fatica. Il tocco irresistibile è il cubetto di cioccolato fondente inserito al centro di ciascun pirottino, che regala un piacevole contrasto a ogni morso.
@@ -27,14 +41,14 @@ Quando l'autunno regala cachi dolci e maturi, utilizzarli nei dolci da forno è 
 
 ## Ingredienti
 
-- **9 oz** Cachi (solo la polpa matura)
-- **2 tazze** Farina tipo 00 (setacciata)
-- **10 cucchiai** Zucchero
-- **4 cucchiaini** Lievito per dolci (in polvere)
-- **2.5 oz** Latte intero
+- **circa 255 g** Cachi (solo la polpa matura)
+- **circa 250 g** Farina tipo 00 (setacciata)
+- **circa 125 g** Zucchero (10 cucchiai)
+- **circa 16 g** Lievito per dolci in polvere (4 cucchiaini)
+- **circa 75 ml** Latte intero
 - **2** Uova (a temperatura ambiente)
-- **6 cucchiai** Burro
-- **3 oz** Cioccolato fondente (diviso in 12 cubetti)
+- **circa 85 g** Burro (6 cucchiai)
+- **circa 85 g** Cioccolato fondente (diviso in 12 cubetti)
 
 
 ## Preparazione con Cecotec Mambo
@@ -43,6 +57,8 @@ Quando l'autunno regala cachi dolci e maturi, utilizzarli nei dolci da forno è 
 ### Passaggio 1
 
 Taglia il cioccolato fondente in 12 cubetti regolari, disponili distanziati su un piattino e riponili in freezer per mantenerli compatti. Preriscalda il forno a 180°C in modalità ventilata e inserisci 12 pirottini di carta in una teglia da muffin.
+
+Tempo: 5 minuti | Accessorio: nessuno (preparazione e forno)
 
 *Nota: Passaggio preliminare*
 
@@ -96,6 +112,8 @@ Tempo: 30 secondi | Velocità: 3 | Accessorio: Lame
 
 Distribuisci un primo cucchiaio di impasto sul fondo dei 12 pirottini. Estrai i cubetti di cioccolato dal freezer e posiziona un pezzo al centro di ciascun pirottino, quindi ricopri con il resto dell'impasto riempiendo per circa 3/4.
 
+Tempo: 5 minuti | Accessorio: nessuno (passaggio manuale)
+
 *Nota: Operazione manuale*
 
 
@@ -104,6 +122,8 @@ Distribuisci un primo cucchiaio di impasto sul fondo dei 12 pirottini. Estrai i 
 Inforna la teglia nel forno preriscaldato a 180°C ventilato e cuoci per circa 25-30 minuti, fino a completa doratura.
 
 Tempo: 25-30 minuti | Temperatura: 180°C
+
+Accessorio: nessuno (forno)
 
 *Nota: Cottura in forno. Fai la prova stecchino sui bordi, evitando il cuore di cioccolato che resterà fuso. Lascia intiepidire prima di servire.*
 
@@ -121,8 +141,6 @@ Per gustare al meglio questi muffin, lasciateli riposare qualche minuto dopo ave
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.giallozafferano.com/recipes/persimmon-muffins.html)

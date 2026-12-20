@@ -3,15 +3,29 @@ layout: post
 title: Toad-in-the-hole con scalogno, timo e parmigiano al Cecotec Mambo
 date: '2026-12-17 13:40:33'
 categories:
-- Secondi piatti
-- Piatti unici
-- Cucina internazionale
+- Secondi
+tags:
 - Vegetariano
+- Piatti unici
+- Forno
 description: Ricetta del Toad-in-the-hole vegetariano con scalogni e timo. Prepara
   una pastella perfetta e senza grumi grazie al robot da cucina Cecotec Mambo.
 subtitle: Una variante ricca e profumata del classico britannico con una pastella
   soffice e priva di grumi preparata nel robot
 source_url: https://www.bbcgoodfood.com/premium/shallot-thyme-parmesan-toad-in-the-hole
+servings_base: 4
+servings_unit: porzioni
+total_minutes: 65
+difficulty: Media
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Glutine
+- Uova
+- Latte
+storage: "Meglio appena sfornato. In frigorifero fino a 1 giorno; riscalda in forno finché è ben caldo."
+substitutions:
+- Cipolle rosse a spicchi al posto degli scalogni, stesso peso.
 ---
 
 Il Toad-in-the-hole è uno dei piatti simbolo della cucina tradizionale britannica, originariamente preparato con salsicce immerse in una pastella soffice e dorata. In questa elegante variante vegetariana, la dolcezza degli scalogni caramellati all'aceto balsamico si fonde con l'aroma del timo fresco e la sapidità del parmigiano. Il Cecotec Mambo si rivela il perfetto alleato per questa ricetta: grazie alla potenza delle sue lame, permette di emulsionare uova, latte e farina in pochi istanti, garantendo una pastella estremamente liscia, omogenea e pronta a gonfiarsi spettacolarmente a contatto con la teglia rovente.
@@ -26,13 +40,13 @@ Il Toad-in-the-hole è uno dei piatti simbolo della cucina tradizionale britanni
 
 ## Ingredienti
 
-- **140g** farina 00
+- **140 g** farina 00
 - **4** uova
-- **200ml** latte
-- **40g** parmigiano o alternativa vegetariana (finemente grattugiato)
+- **200 ml** latte
+- **40 g** parmigiano o alternativa vegetariana (finemente grattugiato)
 - **1 cucchiaio** foglie di timo (più qualche rametto extra)
-- **500g** scalogni (sbucciati e tagliati a metà)
-- **25g** burro
+- **500 g** scalogni (sbucciati e tagliati a metà)
+- **25 g** burro
 - **2 cucchiai** olio di semi di girasole o vegetale
 - **1 cucchiaio** zucchero di canna demerara
 - **1 cucchiaio** aceto balsamico
@@ -76,6 +90,8 @@ Preriscaldare il forno a 220°C in modalità statica (o 200°C ventilata). Posiz
 
 Tempo: 5 minuti
 
+Accessorio: nessuno (forno)
+
 *Nota: Cottura da eseguire in forno tradizionale.*
 
 
@@ -84,6 +100,8 @@ Tempo: 5 minuti
 Estrarre con cura la teglia dal forno, adagiare subito gli scalogni mondati e tagliati a metà insieme a qualche rametto di timo extra, rigirandoli nel grasso caldo. Rimettere in forno per 15 minuti. Dopodiché, cospargere con lo zucchero di canna e l'aceto balsamico, mescolare e infornare per altri 5-10 minuti finché non risultano teneri e caramellati.
 
 Tempo: 20-25 minuti
+
+Accessorio: nessuno (forno)
 
 *Nota: Cottura in forno tradizionale. Fare molta attenzione all'olio bollente durante il mescolamento.*
 
@@ -94,6 +112,8 @@ Sfilare la teglia dal forno, disporre rapidamente gli scalogni con la parte tagl
 
 Tempo: 1 minuto
 
+Accessorio: nessuno (passaggio manuale)
+
 *Nota: Questa operazione deve essere svolta rapidamente per non far raffreddare la teglia e i grassi di cottura.*
 
 
@@ -102,6 +122,8 @@ Tempo: 1 minuto
 Infornare immediatamente a 220°C per 25 minuti senza mai aprire lo sportello del forno durante la cottura, in modo da consentire allo Yorkshire pudding di gonfiarsi e dorarsi uniformemente. Sfornare e servire caldo accompagnato da salsa gravy e verdure al vapore.
 
 Tempo: 25 minuti
+
+Accessorio: nessuno (forno)
 
 *Nota: Cottura finale in forno.*
 
@@ -119,8 +141,6 @@ Portate in tavola il Toad-in-the-hole ancora fumante, direttamente nella sua teg
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.bbcgoodfood.com/premium/shallot-thyme-parmesan-toad-in-the-hole)

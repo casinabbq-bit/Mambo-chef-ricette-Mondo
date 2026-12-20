@@ -4,13 +4,29 @@ title: Polpette di Formaggio Croccanti (JB's Crispy Cheese Balls)
 date: '2026-12-12 22:35:25'
 categories:
 - Antipasti
-- Finger Food
-- Fritti
+tags:
+- Finger food
+- Fritto
+- Formaggio
 description: Prepara sfiziose polpette di formaggio croccanti e filanti con Cecotec
   Mambo. Un finger food facile e veloce, perfetto per aperitivi e antipasti sfiziosi.
 subtitle: Uno sfizioso finger food preparato con il robot da cucina, croccante senza
   impanatura e dal ripieno fuso.
 source_url: https://www.recipetineats.com/crispy-cheese-balls/
+servings_base: 12
+servings_unit: polpette
+total_minutes: 44
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Latte
+- Uova
+- Glutine
+storage: "Meglio appena fritte. In frigorifero fino a 1 giorno; riscalda in forno caldo finché il centro è ben caldo."
+substitutions:
+- Farina senza glutine in pari quantità, come già indicato negli ingredienti.
+- Provola o scamorza al posto del cheddar, stessa quantità.
 ---
 
 Se cercate un finger food saporito per arricchire un aperitivo o un antipasto conviviale, queste polpette di formaggio sono una proposta golosa e di rapida esecuzione. Sfruttando la potenza del Cecotec Mambo, gli ingredienti si amalgamano in meno di un minuto nella caraffa creando un composto compatto e facile da porzionare. La combinazione dei formaggi con una piccola quantita di farina e uovo permette di ottenere una crosticina esterna impeccabile direttamente in frittura, lasciando l'interno morbido e piacevolmente filante senza alcuna necessita di impanatura.
@@ -33,7 +49,7 @@ Se cercate un finger food saporito per arricchire un aperitivo o un antipasto co
 - **25 g** Parmigiano Reggiano (A tocchetti o grattugiato fine (Opzione 1))
 - **175 g** Mix formaggi grattugiati (Alternativa Opzione 2 (es. mozzarella, colby, provola))
 - **25 g** Parmigiano pre-grattugiato (Alternativa Opzione 2)
-- **3 - 3 1/2 tazze** Olio per friggere (Circa 4 cm in una casseruola da 16 cm (arachidi o girasole))
+- **700-825 ml** Olio per friggere (circa 4 cm in una casseruola da 16 cm; arachidi o girasole)
 
 
 ## Preparazione con Cecotec Mambo
@@ -59,12 +75,16 @@ Tempo: 10 secondi | Velocità: 4 | Accessorio: lama
 
 Estrarre l'impasto dalla caraffa, trasferirlo in una ciotola o lasciarlo coperto e riporlo in frigorifero per 30 minuti a rassodare.
 
+Tempo: 30 minuti in frigorifero | Accessorio: nessuno (riposo in frigorifero)
+
 *Nota: Il riposo al freddo rende il composto maneggiabile e impedisce che le polpette si sfaldino in cottura.*
 
 
 ### Passaggio 4
 
 Con le mani leggermente inumidite con acqua, prelevare porzioni da circa 1 cucchiaio di impasto e formare 12 polpette rotonde e lisce (diametro di circa 3 cm).
+
+Tempo: 10 minuti | Accessorio: nessuno (passaggio manuale)
 
 *Nota: Compattare bene la superficie per evitare crepe durante la frittura.*
 
@@ -75,6 +95,8 @@ In un pentolino piccolo e dai bordi alti (circa 16 cm di diametro), scaldare l'o
 
 Temperatura: 170°C
 
+Tempo: circa 5 minuti | Accessorio: nessuno (pentola sul fornello)
+
 *Nota: Cottura tradizionale in pentola. Verificare la temperatura con un termometro da cucina.*
 
 
@@ -84,6 +106,8 @@ Immergere delicatamente 6 polpette nell'olio caldo. Lasciarle indisturbate per 4
 
 Tempo: 2 minuti
 
+Accessorio: nessuno (frittura in pentola)
+
 *Nota: Non sovraccaricare la pentola per mantenere stabile la temperatura dell'olio.*
 
 
@@ -92,6 +116,8 @@ Tempo: 2 minuti
 Scolare le polpette su un vassoio foderato di carta assorbente e procedere con la cottura delle rimanenti 6 polpette. Servire subito caldissime e filanti.
 
 Tempo: 2 minuti
+
+Accessorio: nessuno (frittura in pentola)
 
 *Nota: Da consumare appena cotte per gustare al meglio il cuore fuso.*
 
@@ -109,8 +135,6 @@ Per gustare al meglio queste polpette, portatele a tavola ben calde e appena sco
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.recipetineats.com/crispy-cheese-balls/)

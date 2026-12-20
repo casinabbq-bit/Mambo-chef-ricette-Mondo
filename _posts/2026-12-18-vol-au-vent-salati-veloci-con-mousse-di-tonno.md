@@ -4,14 +4,29 @@ title: Vol-au-vent salati veloci con mousse di tonno
 date: '2026-12-18 13:15:00'
 categories:
 - Antipasti
-- Finger Food
-- Aperitivi
-- Senza Cottura
+tags:
+- Finger food
+- Aperitivo
+- Senza cottura
 description: 'Antipasto veloce con Cecotec Mambo: vol-au-vent friabili ripieni di
   morbida mousse di tonno, capperi e mascarpone. Senza cottura, pronti in 10 minuti.'
 subtitle: Gusci di sfoglia croccanti farciti con una crema spumosa e saporita pronta
   in pochi secondi nel robot
 source_url: https://www.giallozafferano.com/recipes/quick-savory-vol-au-vents.html
+servings_base: 8
+servings_unit: porzioni
+total_minutes: 10
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Glutine
+- Latte
+- Pesce
+- Uova
+storage: "Farcisci poco prima di servire per mantenere croccanti i gusci. La mousse coperta in frigorifero si conserva fino a 1 giorno."
+substitutions:
+- Sgombro sott'olio ben sgocciolato al posto del tonno, stessa quantità.
 ---
 
 Quando si organizza un aperitivo o un buffet, avere a disposizione idee rapide e d'effetto fa sempre la differenza. I vol-au-vent salati con mousse di tonno sono una soluzione pratica che si realizza in pochi minuti grazie all'aiuto del Cecotec Mambo: le lame amalgamano capperi, acciughe, tonno e mascarpone trasformandoli in una crema morbida e vellutata. Senza accendere i fornelli, otterrete uno stuzzichino classico e invitante, perfetto per iniziare qualsiasi menù in compagnia.
@@ -29,10 +44,10 @@ Quando si organizza un aperitivo o un buffet, avere a disposizione idee rapide e
 - **16** Vol-au-vent (gusci pronti di pasta sfoglia)
 - **1 cucchiaino** Acciughe sott'olio (scolate)
 - **2 cucchiai** Capperi sotto sale (sciacquati accuratamente e strizzati)
-- **3 ½ cucchiai** Mascarpone
-- **3 cucchiai** Maionese
-- **¾ tazza** Tonno sott'olio (sgocciolato)
-- **¼ tazza** Frutti del cappero (per la decorazione finale)
+- **circa 50 g** Mascarpone (3 cucchiai e 1/2)
+- **circa 45 g** Maionese (3 cucchiai)
+- **circa 115 g** Tonno sott'olio (sgocciolato)
+- **circa 35 g** Frutti del cappero (per la decorazione finale)
 
 
 ## Preparazione con Cecotec Mambo
@@ -60,6 +75,8 @@ Farcire i gusci di vol-au-vent con la mousse di tonno ottenuta, utilizzando un c
 
 Temperatura: 0 | Velocità: 0
 
+Tempo: 3 minuti | Accessorio: nessuno (passaggio manuale)
+
 *Nota: Operazione manuale fuori dalla caraffa.*
 
 
@@ -69,7 +86,7 @@ Decorare ogni vol-au-vent farcito adagiando sulla superficie un frutto del cappe
 
 Temperatura: 0 | Velocità: 0
 
-
+Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
 
 ## Consigli dello chef
 
@@ -82,8 +99,6 @@ Per gustare al meglio questi finger food, è consigliabile riempire i gusci di s
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.giallozafferano.com/recipes/quick-savory-vol-au-vents.html)
