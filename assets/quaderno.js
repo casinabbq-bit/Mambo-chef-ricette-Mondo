@@ -128,6 +128,11 @@
       });
       if (count) count.textContent = visible === 1 ? "1 ricetta trovata" : visible + " ricette trovate";
       if (noResults) noResults.hidden = visible !== 0;
+      var filtering = terms.length > 0 || selectedCategory || selectedDifficulty ||
+        limit !== null || (favoritesOnly && favoritesOnly.checked);
+      document.querySelectorAll(".quick-recipes, .method").forEach(function (section) {
+        section.hidden = !!filtering;
+      });
     }
 
     function applySort() {
@@ -153,7 +158,10 @@
       });
     });
     [search, category, difficulty, maxTime, favoritesOnly].forEach(function (field) {
-      if (field) field.addEventListener(field.type === "search" ? "input" : "change", apply);
+      if (!field) return;
+      field.addEventListener("input", apply);
+      field.addEventListener("change", apply);
+      field.addEventListener("keyup", apply);
     });
     if (sort) sort.addEventListener("change", function () { applySort(); apply(); });
     if (reset) reset.addEventListener("click", function () {

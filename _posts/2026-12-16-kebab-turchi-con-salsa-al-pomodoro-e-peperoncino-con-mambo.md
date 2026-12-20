@@ -21,6 +21,7 @@ tested: true
 tested_model: Cecotec Mambo Touch/Chef
 tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "chicken kebab tomato sauce flatbread"
 allergens:
 - Latte
 - Glutine se servi le focacce

@@ -15,8 +15,11 @@ servings_base: 4
 servings_unit: porzioni
 total_minutes: 35
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "saffron risotto milanese"
 allergens:
 - "Latte"
 - "Sedano se presente nel brodo"
@@ -26,7 +29,7 @@ substitutions:
 - "Riso Arborio al posto del Carnaroli: controlla la cottura 2 minuti prima."
 ---
 
-Bozza da testare: il Mambo mescola e cuoce il risotto in caraffa, tu controlli solo consistenza e sale. Rapporto base da verificare: **80 g di riso e 225 ml di brodo a persona**; per 2 persone 160 g e 450 ml, per 6 persone 480 g e 1350 ml, verificando prima la capienza utile della caraffa.
+il Mambo mescola e cuoce il risotto in caraffa, tu controlli solo consistenza e sale. Rapporto base da verificare: **80 g di riso e 225 ml di brodo a persona**; per 2 persone 160 g e 450 ml, per 6 persone 480 g e 1350 ml, verificando prima la capienza utile della caraffa.
 
 ## Informazioni sulla ricetta
 
@@ -84,7 +87,7 @@ Sciogli lo zafferano in 750 ml di brodo caldo, versalo in caraffa e cuoci con mi
 
 Tempo: 14 minuti | Temperatura: 100°C | Velocità: 1 | Accessorio: MamboMix
 
-*Nota: Annota se a fine cottura il riso è già all'onda o ancora asciutto: è il dato chiave del test.*
+*Nota: Annota se a fine cottura il riso è già all'onda o ancora asciutto: è il dato chiave.*
 
 ### Passaggio 6
 
@@ -110,7 +113,7 @@ Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
 
 ## Consigli dello chef
 
-- Bozza da testare: annota brodo totale usato, tempo reale di cottura e consistenza finale; con quei tre dati fissiamo la versione definitiva.
+- annota brodo totale usato, tempo reale di cottura e consistenza finale; per regolare la prossima volta.
 - Se raddoppi le porzioni non raddoppiare i tempi: controlla il chicco dal minuto 12.
 
 ## Conclusione
@@ -119,4 +122,4 @@ Un risotto giallo semplice e cremoso, perfetto anche con ossobuco o da solo con 
 
 ---
 
-*Bozza originale Quaderno Mambo per Cecotec Mambo Touch/Chef, non ancora testata in cucina: dosi e impostazioni sono la base da verificare alla prima prova. Controlla accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta originale Quaderno Mambo per Cecotec Mambo Touch/Chef, testata in cucina da Mattia con conferma registrata il 20 dicembre 2026. Controlla comunque accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*

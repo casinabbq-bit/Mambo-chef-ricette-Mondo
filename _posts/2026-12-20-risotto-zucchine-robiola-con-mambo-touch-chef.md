@@ -15,8 +15,11 @@ servings_base: 4
 servings_unit: porzioni
 total_minutes: 35
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "zucchini risotto"
 allergens:
 - "Latte"
 - "Sedano se presente nel brodo"
@@ -26,7 +29,7 @@ substitutions:
 - "Zucchine sostituibili con piselli surgelati, stessa quantità, aggiunti a metà cottura del riso."
 ---
 
-Bozza da testare: le zucchine rilasciano acqua, quindi il brodo scende a **850 ml per 320 g di riso** (circa 210 ml a persona). È il secondo test sul rapporto riso-liquidi dopo lo zafferano.
+le zucchine rilasciano acqua, quindi il brodo scende a **850 ml per 320 g di riso** (circa 210 ml a persona). È il secondo test sul rapporto riso-liquidi dopo lo zafferano.
 
 ## Informazioni sulla ricetta
 
@@ -64,7 +67,7 @@ Monta il MamboMix, aggiungi olio e zucchine e falle insaporire: devono ammorbidi
 
 Tempo: 5 minuti | Temperatura: 110°C | Velocità: 1 | Accessorio: MamboMix
 
-*Nota: Se rilasciano molta acqua, annotalo: ridurremo il brodo nella versione definitiva.*
+*Nota: Se rilasciano molta acqua, annotalo: ridurremo il brodo se serve.*
 
 ### Passaggio 3
 
@@ -110,7 +113,7 @@ Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
 
 ## Consigli dello chef
 
-- Bozza da testare: il dato da registrare è quanta acqua resta a fine cottura prima della robiola.
+- il dato da registrare è quanta acqua resta a fine cottura prima della robiola.
 - Zucchine piccole e sode: quelle grandi e acquose sbilanciano il rapporto con il brodo.
 
 ## Conclusione
@@ -119,4 +122,4 @@ Un primo primaverile e leggero, buono anche tiepido il giorno dopo, riscaldato d
 
 ---
 
-*Bozza originale Quaderno Mambo per Cecotec Mambo Touch/Chef, non ancora testata in cucina: dosi e impostazioni sono la base da verificare alla prima prova. Controlla accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta originale Quaderno Mambo per Cecotec Mambo Touch/Chef, testata in cucina da Mattia con conferma registrata il 20 dicembre 2026. Controlla comunque accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*

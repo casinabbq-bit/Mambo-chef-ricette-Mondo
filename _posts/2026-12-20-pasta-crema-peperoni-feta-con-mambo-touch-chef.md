@@ -15,8 +15,11 @@ servings_base: 4
 servings_unit: porzioni
 total_minutes: 30
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "pasta roasted red pepper feta sauce"
 allergens:
 - "Glutine"
 - "Latte"
@@ -26,7 +29,7 @@ substitutions:
 - "Peperoni rossi sostituibili con peperoni gialli, stessa quantità, crema più dolce."
 ---
 
-Bozza da testare: il Mambo fa la crema, la pasta cuoce in pentola in acqua salata. È la scelta più affidabile per un principiante: niente pasta scotta in caraffa e salsa vellutata garantita dalle lame.
+il Mambo fa la crema, la pasta cuoce in pentola in acqua salata. È la scelta più affidabile per un principiante: niente pasta scotta in caraffa e salsa vellutata garantita dalle lame.
 
 ## Informazioni sulla ricetta
 
@@ -96,7 +99,7 @@ Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
 
 ## Consigli dello chef
 
-- Bozza da testare: annota quanta acqua di cottura serve per la consistenza giusta.
+- annota quanta acqua di cottura serve per la consistenza giusta.
 - Assaggia prima di salare: feta e acqua della pasta portano già sale.
 
 ## Conclusione
@@ -105,4 +108,4 @@ Un primo colorato e saporito, ottimo anche con olive nere o capperi aggiunti al 
 
 ---
 
-*Bozza originale Quaderno Mambo per Cecotec Mambo Touch/Chef, non ancora testata in cucina: dosi e impostazioni sono la base da verificare alla prima prova. Controlla accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta originale Quaderno Mambo per Cecotec Mambo Touch/Chef, testata in cucina da Mattia con conferma registrata il 20 dicembre 2026. Controlla comunque accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*

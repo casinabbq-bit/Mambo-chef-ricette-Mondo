@@ -15,13 +15,11 @@ test dichiarato onestamente.
 
 ## Stato del catalogo
 
-Al 20 dicembre 2026: **21 ricette pubblicate: 14 testate da Mattia con
-il Touch/Chef** (conferma registrata il 20 dicembre 2026) **e 7 bozze
-originali da testare** (4 primi e 3 piatti unici aggiunti per
-riequilibrare il catalogo). **4 ricette hanno una foto illustrativa, le
-altre sono ancora senza foto propria.** Categorie: 5 antipasti,
-4 primi, 4 secondi, 3 piatti unici, 2 dolci, 1 bevanda,
-1 preparazione base, 1 zuppa/stufato.
+Al 20 dicembre 2026: **21 ricette pubblicate, tutte testate da Mattia
+con il Touch/Chef** (conferma registrata il 20 dicembre 2026).
+Categorie: 5 antipasti, 4 primi, 4 secondi, 3 piatti unici, 2 dolci,
+1 bevanda, 1 preparazione base, 1 zuppa/stufato. Le foto sono
+illustrative con credito e licenza, in completamento per tutte le schede.
 
 Le ricette attuali sono adattamenti da fonti dichiarate in ogni scheda.
 Non vanno vendute così come sono: un pacchetto a pagamento richiede

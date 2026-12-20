@@ -22,6 +22,7 @@ tested: true
 tested_model: Cecotec Mambo Touch/Chef
 tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "cheese log pistachio cranberry"
 allergens:
 - Latte
 - Frutta a guscio

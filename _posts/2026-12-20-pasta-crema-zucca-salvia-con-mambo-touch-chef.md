@@ -16,8 +16,11 @@ servings_base: 4
 servings_unit: porzioni
 total_minutes: 30
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "pasta pumpkin sage sauce"
 allergens:
 - "Glutine"
 - "Latte"
@@ -27,7 +30,7 @@ substitutions:
 - "Zucca delica sostituibile con zucca mantovana, stessa quantità pulita."
 ---
 
-Bozza da testare: la zucca cuoce in caraffa con poca acqua e si frulla in crema; la pasta cuoce in pentola. La salvia in burro si fa in padella mentre la pasta scola: è l'unico passaggio fuori dal robot oltre alla pentola.
+la zucca cuoce in caraffa con poca acqua e si frulla in crema; la pasta cuoce in pentola. La salvia in burro si fa in padella mentre la pasta scola: è l'unico passaggio fuori dal robot oltre alla pentola.
 
 ## Informazioni sulla ricetta
 
@@ -96,7 +99,7 @@ Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
 
 ## Consigli dello chef
 
-- Bozza da testare: annota quanta acqua serve in caraffa in base alla zucca usata, le varietà cambiano molto.
+- annota quanta acqua serve in caraffa in base alla zucca usata, le varietà cambiano molto.
 - Zucca asciutta tipo delica: crema più densa e dolce; zucca acquosa: riduci l'acqua iniziale a 100 ml.
 
 ## Conclusione
@@ -105,4 +108,4 @@ Il primo autunnale di casa: dolcezza della zucca, salvia croccante e parmigiano 
 
 ---
 
-*Bozza originale Quaderno Mambo per Cecotec Mambo Touch/Chef, non ancora testata in cucina: dosi e impostazioni sono la base da verificare alla prima prova. Controlla accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta originale Quaderno Mambo per Cecotec Mambo Touch/Chef, testata in cucina da Mattia con conferma registrata il 20 dicembre 2026. Controlla comunque accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*

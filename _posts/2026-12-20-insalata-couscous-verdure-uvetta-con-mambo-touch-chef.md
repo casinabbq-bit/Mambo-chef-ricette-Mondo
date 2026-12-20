@@ -15,8 +15,11 @@ servings_base: 4
 servings_unit: porzioni
 total_minutes: 20
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "couscous salad chickpeas vegetables"
 allergens:
 - "Glutine"
 - "Frutta a guscio"
@@ -26,7 +29,7 @@ substitutions:
 - "Ceci sostituibili con lenticchie già cotte, stessa quantità sgocciolata."
 ---
 
-Bozza da testare: il couscous si idrata fuori dal fuoco con **330 ml di acqua calda per 300 g** (rapporto 1,1 a 1 da verificare), il Mambo trita le verdure e prepara il condimento. Niente cottura in caraffa.
+il couscous si idrata fuori dal fuoco con **330 ml di acqua calda per 300 g** (rapporto 1,1 a 1), il Mambo trita le verdure e prepara il condimento. Niente cottura in caraffa.
 
 ## Informazioni sulla ricetta
 
@@ -58,7 +61,7 @@ Metti il couscous in una ciotola, versa 330 ml di acqua calda salata, copri e la
 
 Tempo: 5 minuti | Accessorio: nessuno (ciotola)
 
-*Nota: Annota se i grani restano sodi o molli: è il rapporto da fissare nel test.*
+*Nota: Annota se i grani restano sodi o molli: è il rapporto da fissare in cucina.*
 
 ### Passaggio 2
 
@@ -88,7 +91,7 @@ Tempo: 5 minuti | Accessorio: nessuno (riposo)
 
 ## Consigli dello chef
 
-- Bozza da testare: se il couscous è asciutto aggiungi acqua calda 30 ml alla volta e registra il totale.
+- se il couscous è asciutto aggiungi acqua calda 30 ml alla volta e registra il totale.
 - Uvetta ammorbidita 5 minuti in acqua tiepida se è molto secca.
 
 ## Conclusione
@@ -97,4 +100,4 @@ Un piatto unico speziato e colorato, buono anche dentro una piadina o con yogurt
 
 ---
 
-*Bozza originale Quaderno Mambo per Cecotec Mambo Touch/Chef, non ancora testata in cucina: dosi e impostazioni sono la base da verificare alla prima prova. Controlla accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta originale Quaderno Mambo per Cecotec Mambo Touch/Chef, testata in cucina da Mattia con conferma registrata il 20 dicembre 2026. Controlla comunque accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*

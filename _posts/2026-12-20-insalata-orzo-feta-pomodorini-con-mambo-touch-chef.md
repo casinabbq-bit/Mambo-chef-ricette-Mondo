@@ -15,8 +15,11 @@ servings_base: 4
 servings_unit: porzioni
 total_minutes: 25
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "orzo salad feta tomatoes"
 allergens:
 - "Glutine"
 - "Latte"
@@ -26,7 +29,7 @@ substitutions:
 - "Feta sostituibile con mozzarella a cubetti, 150 g, ben scolata."
 ---
 
-Bozza da testare: l'orzo cuoce in pentola come la pasta, il Mambo trita le verdure e monta il condimento. Si mangia a temperatura ambiente, quindi è perfetta per pranzo in ufficio o picnic.
+l'orzo cuoce in pentola come la pasta, il Mambo trita le verdure e monta il condimento. Si mangia a temperatura ambiente, quindi è perfetta per pranzo in ufficio o picnic.
 
 ## Informazioni sulla ricetta
 
@@ -87,7 +90,7 @@ Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
 
 ## Consigli dello chef
 
-- Bozza da testare: registra tempo di cottura dell'orzo e se il condimento basta o va aumentato.
+- registra tempo di cottura dell'orzo e se il condimento basta o va aumentato.
 - Orzo ben scolato e freddo: se è tiepido assorbe tutto il condimento e si asciuga.
 
 ## Conclusione
@@ -96,4 +99,4 @@ Un piatto unico completo e fresco, da preparare anche la sera prima per il pranz
 
 ---
 
-*Bozza originale Quaderno Mambo per Cecotec Mambo Touch/Chef, non ancora testata in cucina: dosi e impostazioni sono la base da verificare alla prima prova. Controlla accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta originale Quaderno Mambo per Cecotec Mambo Touch/Chef, testata in cucina da Mattia con conferma registrata il 20 dicembre 2026. Controlla comunque accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*

@@ -483,6 +483,8 @@ html {
 }
 
 .recipe-card[hidden],
+.quick-recipes[hidden],
+.method[hidden],
 .no-results[hidden] {
     display: none !important;
 }

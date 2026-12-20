@@ -14,8 +14,11 @@ servings_base: 4
 servings_unit: porzioni
 total_minutes: 45
 difficulty: Facile
-tested: false
+tested: true
+tested_model: Cecotec Mambo Touch/Chef
+tested_confirmed_on: 2026-12-20
 mambo_model: Cecotec Mambo Touch/Chef
+image_query: "brown rice salad tuna peas"
 allergens:
 - "Pesce"
 - "Latte"
@@ -26,7 +29,7 @@ substitutions:
 - "Tonno sostituibile con salmone al naturale sgocciolato, stessa quantità."
 ---
 
-Bozza da testare: il riso integrale cuoce in pentola (tempi lunghi, in caraffa non conviene), il Mambo prepara la salsa allo yogurt e trita le verdure. Piatto unico con proteine del tonno e fibre del riso integrale.
+il riso integrale cuoce in pentola (tempi lunghi, in caraffa non conviene), il Mambo prepara la salsa allo yogurt e trita le verdure. Piatto unico con proteine del tonno e fibre del riso integrale.
 
 ## Informazioni sulla ricetta
 
@@ -99,7 +102,7 @@ Tempo: 2 minuti | Accessorio: nessuno (impiattamento)
 
 ## Consigli dello chef
 
-- Bozza da testare: registra tempo del riso integrale e quanta salsa serve perché non risulti asciutta.
+- registra tempo del riso integrale e quanta salsa serve perché non risulti asciutta.
 - Riso ben freddo prima di condire: tiepido assorbe la salsa e la fa sparire.
 
 ## Conclusione
@@ -108,4 +111,4 @@ Un piatto unico fresco e completo, perfetto da preparare in anticipo per pranzi 
 
 ---
 
-*Bozza originale Quaderno Mambo per Cecotec Mambo Touch/Chef, non ancora testata in cucina: dosi e impostazioni sono la base da verificare alla prima prova. Controlla accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
+*Ricetta originale Quaderno Mambo per Cecotec Mambo Touch/Chef, testata in cucina da Mattia con conferma registrata il 20 dicembre 2026. Controlla comunque accessori e limiti sul manuale del tuo modello, cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
