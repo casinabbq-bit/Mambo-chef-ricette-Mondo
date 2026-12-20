@@ -8,7 +8,9 @@ tags:
 - Cucina quotidiana
 description: Descrizione utile in massimo 160 caratteri, senza promesse non verificate.
 subtitle: Una riga che spiega il piatto e perché farlo con il Mambo.
-source_url: https://esempio.it/ricetta-originale
+# Adattamento: source_url: https://esempio.it/ricetta-originale
+# Ricetta originale Quaderno Mambo: original: true (senza source_url)
+original: true
 servings_base: 4
 servings_unit: porzioni
 total_minutes: 30

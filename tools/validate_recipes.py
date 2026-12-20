@@ -32,7 +32,7 @@ ALLOWED_CATEGORIES = {
 }
 ALLOWED_DIFFICULTY = {"Facile", "Media", "Difficile"}
 REQUIRED_FIELDS = [
-    "title", "date", "categories", "tags", "description", "source_url",
+    "title", "date", "categories", "tags", "description",
     "servings_base", "servings_unit", "total_minutes", "difficulty",
     "tested", "mambo_model", "allergens", "storage", "substitutions",
 ]
@@ -88,6 +88,8 @@ def validate(path: Path, strict_tested: bool) -> tuple[list[str], list[str], dic
     for field in REQUIRED_FIELDS:
         if field not in fm or fm[field] in ("", []):
             errors.append(f"campo obbligatorio mancante o vuoto: {field}")
+    if not fm.get("source_url") and str(fm.get("original", "")).lower() != "true":
+        errors.append("serve source_url per un adattamento oppure original: true per una ricetta originale")
 
     categories = fm.get("categories") if isinstance(fm.get("categories"), list) else []
     if len(categories) != 1:
