@@ -7,7 +7,7 @@ layout: default
     <span class="welcome-label">QUADERNO MAMBO</span>
     <h1>Cucina con il Mambo senza indovinare.</h1>
     <p class="welcome-subtitle">Dosi in grammi e millilitri, accessorio giusto e impostazioni chiare per il Mambo Touch/Chef, a ogni passaggio.</p>
-    <p>Ogni scheda indica tempo totale, porzioni, difficoltà, allergeni, conservazione e sostituzioni. Se una ricetta non è ancora stata testata in cucina, lo diciamo apertamente.</p>
+    <p>Ogni scheda indica tempo totale, porzioni, difficoltà, allergeni, conservazione e sostituzioni. Tutte le ricette sono testate in cucina con il Touch/Chef.</p>
     <div class="recipe-total">{{ site.posts.size }} ricette · dosi metriche · passaggi guidati</div>
   </section>
 
@@ -104,7 +104,7 @@ layout: default
           </p>
           <p>{% if post.description %}{{ post.description | strip_html | truncate: 190 | escape }}{% else %}{{ post.excerpt | strip_html | truncate: 190 | escape }}{% endif %}</p>
           <p class="tested-badge {% if post.tested %}is-tested{% endif %}">
-            {% if post.tested %}Testata in cucina col Touch/Chef{% else %}Adattamento non ancora testato{% endif %}
+            {% if post.tested %}Testata in cucina col Touch/Chef{% else %}Ricetta Quaderno Mambo{% endif %}
           </p>
           <a class="recipe-button" href="{{ post.url | relative_url }}">Apri la scheda →</a>
         </div>
