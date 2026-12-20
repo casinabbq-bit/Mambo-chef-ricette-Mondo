@@ -1,11 +1,8 @@
 ---
 layout: home
-title: Benvenuto su Mambo Chef!
-list_title: Le ultime ricette
+title: Quaderno Mambo — ricette precise per Cecotec Mambo
+list_title: Tutte le ricette
 ---
 
-## Il mondo in cucina, con il tuo Cecotec Mambo.
-
-Scopri ricette internazionali, piatti della tradizione e nuove idee per ogni giorno, adattate al tuo robot da cucina.
-
-Ogni ricetta è spiegata passo dopo passo, con ingredienti, dosi, tempi e indicazioni per il Mambo.
+Cucina con il Mambo senza indovinare: dosi in grammi e millilitri,
+accessorio, tempo, temperatura e velocità per ogni passaggio.

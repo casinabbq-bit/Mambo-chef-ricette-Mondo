@@ -2,79 +2,108 @@
 layout: default
 ---
 
-<article class="post h-entry">
-
-  <a class="back-home"
-     href="{{ '/' | relative_url }}">
-    ← Torna a tutte le ricette
-  </a>
+<article class="post h-entry" data-recipe
+  data-servings-base="{{ page.servings_base }}"
+  data-servings-unit="{{ page.servings_unit | escape }}">
+  <a class="back-home" href="{{ '/' | relative_url }}">← Tutte le ricette</a>
 
   <header class="post-header">
+    <p class="recipe-kicker">{{ page.categories | first | escape }}{% if page.tags %} · {{ page.tags | join: ' · ' | escape }}{% endif %}</p>
+    <h1 class="post-title p-name">{{ page.title | escape }}</h1>
+    {% if page.subtitle %}<p class="recipe-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
 
-    <h1 class="post-title p-name">
-      {{ page.title | escape }}
-    </h1>
+    <div class="recipe-info-grid" aria-label="Informazioni essenziali">
+      <div><span>Tempo totale</span><strong>{{ page.total_minutes }} minuti</strong></div>
+      <div><span>Quantità base</span><strong>{{ page.servings_base }} {{ page.servings_unit }}</strong></div>
+      <div><span>Difficoltà</span><strong>{{ page.difficulty }}</strong></div>
+      <div><span>Modello Mambo</span><strong>{{ page.mambo_model | escape }}</strong></div>
+    </div>
 
-    {% if page.subtitle %}
-      <p class="recipe-subtitle">
-        {{ page.subtitle | escape }}
-      </p>
+    {% if page.tested %}
+    <p class="tested-banner is-tested">Testata in cucina{% if page.tested_on %} il {{ page.tested_on }}{% endif %}{% if page.tested_model %} con {{ page.tested_model | escape }}{% endif %}.</p>
+    {% else %}
+    <p class="tested-banner">Adattamento non ancora testato in cucina: usa le impostazioni come guida, verifica accessori e limiti sul manuale del tuo modello e controlla la cottura.</p>
     {% endif %}
-
-    <p class="post-meta">
-
-      Pubblicata il
-
-      <time datetime="{{ page.date | date_to_xmlschema }}">
-        {{ page.date | date: "%d/%m/%Y" }}
-      </time>
-
-      {% if page.author %}
-        — {{ page.author | escape }}
-      {% endif %}
-
-    </p>
-
-    {% if page.categories.size > 0 %}
-
-      <div class="recipe-categories">
-
-        {% for category in page.categories %}
-
-          <span class="recipe-category">
-            {{ category | escape }}
-          </span>
-
-        {% endfor %}
-
-      </div>
-
-    {% endif %}
-
   </header>
 
   <div class="recipe-hero">
-
-    {% include recipe-image.html recipe=page %}
-
+    {% include recipe-image.html recipe=page loading="eager" %}
   </div>
 
-  <button
-    class="recipe-button print-button"
-    type="button"
-    onclick="window.print()">
-    Stampa la ricetta
-  </button>
+  <section class="kitchen-tools" aria-label="Strumenti per cucinare">
+    <div class="servings-tool">
+      <span>Quantità per</span>
+      <button type="button" id="servings-minus" aria-label="Riduci le porzioni">−</button>
+      <strong id="servings-value">{{ page.servings_base }} {{ page.servings_unit }}</strong>
+      <button type="button" id="servings-plus" aria-label="Aumenta le porzioni">+</button>
+    </div>
+    <div class="kitchen-actions">
+      <button type="button" id="copy-ingredients">Copia ingredienti</button>
+      <button type="button" id="wake-lock" aria-pressed="false">Schermo sempre acceso</button>
+      <button type="button" onclick="window.print()">Stampa</button>
+    </div>
+    <p>Il ricalcolo modifica le quantità, non automaticamente tempi, temperature o accessori. Per risotti, impasti e fritture controlla liquidi, capienza del boccale e cottura.</p>
+    <p id="steps-progress" aria-live="polite"></p>
+  </section>
 
   <div class="post-content e-content">
-
     {{ content }}
-
   </div>
 
-  <a class="recipe-button"
-     href="{{ '/' | relative_url }}">
-    ← Scopri altre ricette
-  </a>
+  <section class="practical-box" aria-labelledby="practical-heading">
+    <h2 id="practical-heading">Prima di servire e conservare</h2>
+    {% if page.allergens %}
+    <h3>Allergeni da verificare</h3>
+    <p>{{ page.allergens | join: ', ' | escape }}. Controlla sempre le etichette: ingredienti e tracce possono cambiare tra marche.</p>
+    {% endif %}
+    {% if page.storage %}
+    <h3>Conservazione</h3>
+    <p>{{ page.storage | escape }}</p>
+    {% endif %}
+    {% if page.substitutions %}
+    <h3>Sostituzioni ragionate</h3>
+    <ul>
+      {% for substitution in page.substitutions %}<li>{{ substitution | escape }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if page.source_url %}
+    <p class="source-note">Fonte originale dell'adattamento: <a href="{{ page.source_url | escape }}" target="_blank" rel="noopener noreferrer">consulta la ricetta sorgente</a>.</p>
+    {% endif %}
+  </section>
 
+  {% assign category_posts = site.categories[page.categories.first] %}
+  <section class="related-recipes">
+    <h2>Altre ricette {{ page.categories | first | downcase }}</h2>
+    {% if category_posts.size > 1 %}
+    <div class="quick-grid">
+      {% for post in category_posts %}
+        {% if post.url != page.url %}
+        <a class="quick-card" href="{{ post.url | relative_url }}">
+          <span>{{ post.total_minutes }} minuti · {{ post.difficulty }}</span>
+          <strong>{{ post.title | escape }}</strong>
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>Per ora è l'unica ricetta di questa categoria: il catalogo va bilanciato nelle prossime pubblicazioni.</p>
+    {% endif %}
+  </section>
+
+  <a class="recipe-button" href="{{ '/' | relative_url }}">← Scopri altre ricette</a>
 </article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "recipeCategory": {{ page.categories | first | jsonify }},
+  "keywords": {{ page.tags | join: ', ' | jsonify }},
+  "recipeYield": "{{ page.servings_base }} {{ page.servings_unit }}",
+  "totalTime": "PT{{ page.total_minutes }}M",
+  "author": { "@type": "Organization", "name": "Quaderno Mambo" }{% if page.image %},
+  "image": "{{ page.image | absolute_url }}"{% endif %}
+}
+</script>

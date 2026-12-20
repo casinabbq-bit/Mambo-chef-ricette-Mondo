@@ -3,9 +3,10 @@ layout: post
 title: Cotolette di funghi con purea di cavolfiore al Cecotec Mambo
 date: '2026-11-29 09:54:48'
 categories:
-- Secondi piatti
+- Secondi
+tags:
 - Vegetariano
-- Contorni
+- Funghi
 description: 'Ricetta delle cotolette di funghi Portobello con purea vellutata di
   cavolfiore cotta a vapore con Cecotec Mambo: un secondo piatto vegetariano e gustoso.'
 subtitle: Una sfiziosa alternativa vegetariana con funghi croccanti e un contorno
@@ -18,6 +19,19 @@ image_license: CC BY-SA 3.0
 image_license_url: https://creativecommons.org/licenses/by-sa/3.0
 image_source: https://commons.wikimedia.org/wiki/File:Breaded_mushrooms_in_Derry.jpg
 image_illustrative: true
+servings_base: 4
+servings_unit: porzioni
+total_minutes: 55
+difficulty: Media
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Glutine
+- Uova
+storage: "Meglio appena cotte. In frigorifero, in contenitore chiuso, fino a 1 giorno; riscalda in forno o friggitrice ad aria finché sono ben calde."
+substitutions:
+- Pangrattato senza glutine e farina di riso per una versione senza glutine (verifica le etichette).
+- Latte vaccino o bevanda di soia al posto del latte d'avena, in pari quantità.
 ---
 
 Se cerchi un secondo piatto vegetariano ricco di gusto e consistenze diverse, le cotolette di funghi Portobello sono un'ottima soluzione da portare in tavola. La doppia panatura dona all'esterno una doratura spessa e croccante, mentre il Cecotec Mambo si occupa del contorno, cuocendo a vapore patate e cavolfiore prima di trasformarli in una purea morbida e profumata con l'aggiunta di latte d'avena e olio extravergine.
@@ -34,15 +48,15 @@ Se cerchi un secondo piatto vegetariano ricco di gusto e consistenze diverse, le
 
 - **4** Funghi Portobello (senza gambo)
 - **3** Uova (sbattute)
-- **2 ½ tazze** Pangrattato
-- **3.5 oz** Farina tipo 00 (circa 100 g)
+- **circa 270 g** Pangrattato
+- **100 g** Farina tipo 00
 - **q.b.** Sale fino
-- **1.1 lbs** Patate (circa 500 g, pelate e a cubetti)
-- **3 tazze** Cavolfiore (diviso in cimette)
-- **½ tazza** Latte d'avena
+- **500 g** Patate (pelate e a cubetti)
+- **circa 300 g** Cavolfiore (diviso in cimette)
+- **120 ml** Latte d'avena
 - **q.b.** Pepe nero
 - **1 ½ cucchiaio** Olio extravergine d'oliva
-- **1.8 tazze** Olio vegetale (per friggere)
+- **circa 425 ml** Olio vegetale (per friggere)
 - **q.b.** Prezzemolo (fresco tritato)
 - **q.b.** Sale Maldon (a scaglie per servire)
 
@@ -74,6 +88,8 @@ Prepara le cotolette: appiattisci delicatamente le cappelle dei funghi Portobell
 
 Tempo: 10 minuti
 
+Accessorio: nessuno (passaggio manuale)
+
 *Nota: Operazione manuale fuori dal robot*
 
 
@@ -83,6 +99,8 @@ In una padella ampia scalda l'olio vegetale fino a raggiungere circa 170°C. Imm
 
 Tempo: 8-10 minuti | Temperatura: 170°C
 
+Accessorio: nessuno (padella)
+
 *Nota: Cottura tradizionale in padella*
 
 
@@ -91,6 +109,8 @@ Tempo: 8-10 minuti | Temperatura: 170°C
 Distribuisci la purea di cavolfiore e patate tiepida alla base dei piatti, adagia sopra le cotolette di Portobello fumanti e completa con fiocchi di sale Maldon e prezzemolo fresco.
 
 Tempo: 2 minuti
+
+Accessorio: nessuno (impiattamento)
 
 *Nota: Servire subito*
 
@@ -107,8 +127,6 @@ Per un risultato ottimale porta in tavola le cotolette appena scolate, così da 
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.giallozafferano.com/recipes/mushroom-cutlets-with-cauliflower-puree.html)

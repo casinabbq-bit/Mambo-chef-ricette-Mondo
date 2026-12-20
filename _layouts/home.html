@@ -3,356 +3,138 @@ layout: default
 ---
 
 <div class="home">
-
   <section class="mambo-welcome">
-
-    <span class="welcome-label">
-      UN VIAGGIO TRA I SAPORI DEL MONDO
-    </span>
-
-    <h1>
-      Cosa cuciniamo oggi?
-    </h1>
-
-    <p class="welcome-subtitle">
-      Scopri il mondo in cucina
-      con il tuo Cecotec Mambo.
-    </p>
-
-    <p>
-      Ricette internazionali, piatti della
-      tradizione e nuove idee ogni giorno.
-    </p>
-
-    <div class="recipe-total">
-      {{ site.posts.size }} ricette nel ricettario
-    </div>
-
+    <span class="welcome-label">QUADERNO MAMBO</span>
+    <h1>Cucina con il Mambo senza indovinare.</h1>
+    <p class="welcome-subtitle">Dosi in grammi e millilitri, accessorio giusto e impostazioni chiare per ogni passaggio.</p>
+    <p>Ogni scheda indica tempo totale, porzioni, difficoltà, allergeni, conservazione e sostituzioni. Se una ricetta non è ancora stata testata in cucina, lo diciamo apertamente.</p>
+    <div class="recipe-total">{{ site.posts.size }} ricette · dosi metriche · passaggi guidati</div>
   </section>
-
 
   <section class="recipe-search" id="cerca">
-
-    <h2>Trova la tua prossima ricetta</h2>
-
-    <p>
-      Cerca per nome, ingrediente o tipologia
-      di piatto.
-    </p>
-
-    <label for="recipe-search-input">
-      Cerca nel ricettario
-    </label>
-
-    <input
-      type="search"
-      id="recipe-search-input"
-      class="search-input"
-      placeholder="Es. funghi, pollo, pasta..."
-      autocomplete="off">
+    <h2>Trova la ricetta giusta per stasera</h2>
+    <p>Cerca per ingrediente, poi filtra per categoria, difficoltà o tempo che hai davvero.</p>
+    <label for="recipe-search-input">Cerca nel ricettario</label>
+    <input type="search" id="recipe-search-input" class="search-input" placeholder="Es. pollo, funghi, cioccolato..." autocomplete="off">
 
     <div class="search-filters" id="categorie">
-
       <div class="filter-field">
-
-        <label for="category-filter">
-          Categoria
-        </label>
-
+        <label for="category-filter">Categoria</label>
         <select id="category-filter">
-
-          <option value="">
-            Tutte le categorie
-          </option>
-
+          <option value="">Tutte le categorie</option>
           {% assign sorted_categories = site.categories | sort %}
-
           {% for category in sorted_categories %}
-
-            <option value="{{ category[0] | escape }}">
-
-              {{ category[0] | escape }}
-              ({{ category[1].size }})
-
-            </option>
-
+          <option value="{{ category[0] | escape }}">{{ category[0] | escape }} ({{ category[1].size }})</option>
           {% endfor %}
-
         </select>
-
       </div>
-
-      <button
-        type="button"
-        id="reset-search"
-        class="search-reset">
-
-        Azzera filtri
-
-      </button>
-
+      <div class="filter-field">
+        <label for="difficulty-filter">Difficoltà</label>
+        <select id="difficulty-filter">
+          <option value="">Qualsiasi</option>
+          <option value="Facile">Facile</option>
+          <option value="Media">Media</option>
+          <option value="Difficile">Difficile</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="time-filter">Tempo totale</label>
+        <select id="time-filter">
+          <option value="">Qualsiasi</option>
+          <option value="15">Fino a 15 minuti</option>
+          <option value="30">Fino a 30 minuti</option>
+          <option value="60">Fino a 1 ora</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="sort-filter">Ordina</label>
+        <select id="sort-filter">
+          <option value="recenti">Più recenti</option>
+          <option value="veloci">Più veloci</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
     </div>
 
-    <p id="search-count"
-       class="search-count"
-       aria-live="polite">
-
-      {{ site.posts.size }} ricette disponibili
-
-    </p>
-
-    <noscript>
-      Attiva JavaScript per utilizzare
-      la ricerca e i filtri.
-    </noscript>
-
+    <div class="search-actions">
+      <label class="favorites-toggle"><input type="checkbox" id="favorites-filter"> Solo le mie preferite</label>
+      <button type="button" id="reset-search" class="search-reset">Azzera filtri</button>
+    </div>
+    <p id="search-count" class="search-count" aria-live="polite">{{ site.posts.size }} ricette disponibili</p>
+    <noscript>Attiva JavaScript per usare ricerca e filtri; le ricette restano comunque elencate qui sotto.</noscript>
   </section>
 
+  {% assign quick = site.posts | where_exp: "post", "post.total_minutes <= 30" | where: "difficulty", "Facile" | sort: "total_minutes" %}
+  {% if quick.size > 0 %}
+  <section class="quick-recipes" aria-labelledby="quick-heading">
+    <h2 id="quick-heading">Veloci per stasera</h2>
+    <div class="quick-grid">
+      {% for post in quick limit: 3 %}
+      <a class="quick-card" href="{{ post.url | relative_url }}">
+        <span>{{ post.total_minutes }} minuti · {{ post.categories | first }}</span>
+        <strong>{{ post.title | escape }}</strong>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <section id="ricette">
-
-    <h2 class="post-list-heading">
-      Le nostre ricette
-    </h2>
-
+    <h2 class="post-list-heading">Tutte le ricette</h2>
     <ul class="post-list" id="recipe-list">
-
       {% for post in site.posts %}
-
-      <li
-        class="recipe-card"
-
+      <li class="recipe-card"
+        data-title="{{ post.title | escape }}"
+        data-date="{{ post.date | date: '%Y-%m-%d' }}"
         data-categories="{{ post.categories | join: '|' | escape }}"
-
+        data-difficulty="{{ post.difficulty | escape }}"
+        data-total-minutes="{{ post.total_minutes }}"
         data-search="{{ post.title | escape }} {{ post.categories | join: ' ' | escape }} {{ post.tags | join: ' ' | escape }} {{ post.description | strip_html | escape }} {{ post.content | strip_html | escape }}">
-
-        {% include recipe-image.html recipe=post %}
-
+        {% include recipe-image.html recipe=post placeholder=true %}
         <div class="recipe-card-body">
-
-          <span class="post-meta">
-            {{ post.date | date: "%d/%m/%Y" }}
-          </span>
-
-          {% if post.categories.size > 0 %}
-
-            <div class="recipe-categories">
-
-              {% for category in post.categories %}
-
-                <span class="recipe-category">
-
-                  {{ category | escape }}
-
-                </span>
-
-              {% endfor %}
-
-            </div>
-
-          {% endif %}
-
-          <h3>
-
-            <a class="post-link"
-               href="{{ post.url | relative_url }}">
-
-              {{ post.title | escape }}
-
-            </a>
-
-          </h3>
-
-          <p>
-
-            {% if post.description %}
-
-              {{ post.description | strip_html | truncate: 220 | escape }}
-
-            {% else %}
-
-              {{ post.excerpt | strip_html | truncate: 220 | escape }}
-
-            {% endif %}
-
+          <div class="recipe-card-top">
+            <span class="recipe-category">{{ post.categories | first | escape }}</span>
+            <button type="button" class="favorite-button" data-favorite="{{ post.url }}" aria-pressed="false">☆ Preferita</button>
+          </div>
+          <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+          <p class="recipe-facts">
+            <span>{{ post.total_minutes }} min totali</span>
+            <span>{{ post.servings_base }} {{ post.servings_unit }}</span>
+            <span>{{ post.difficulty }}</span>
           </p>
-
-          <a class="recipe-button"
-             href="{{ post.url | relative_url }}">
-
-            Scopri la ricetta →
-
-          </a>
-
+          <p>{% if post.description %}{{ post.description | strip_html | truncate: 190 | escape }}{% else %}{{ post.excerpt | strip_html | truncate: 190 | escape }}{% endif %}</p>
+          <p class="tested-badge {% if post.tested %}is-tested{% endif %}">
+            {% if post.tested %}Testata in cucina{% if post.tested_on %} il {{ post.tested_on }}{% endif %}{% else %}Adattamento non ancora testato{% endif %}
+          </p>
+          <a class="recipe-button" href="{{ post.url | relative_url }}">Apri la scheda →</a>
         </div>
-
       </li>
-
       {% endfor %}
-
     </ul>
-
-    <div id="no-results"
-         class="no-results"
-         hidden>
-
+    <div id="no-results" class="no-results" hidden>
       <h3>Nessuna ricetta trovata</h3>
-
-      <p>
-        Prova un altro ingrediente
-        oppure modifica la categoria.
-      </p>
-
+      <p>Prova un altro ingrediente oppure allarga tempo e categoria.</p>
     </div>
-
   </section>
 
-  <p class="rss-subscribe">
+  <section class="method" id="metodo">
+    <h2>Il metodo Quaderno Mambo</h2>
+    <div class="method-grid">
+      <article>
+        <h3>1. Prima di iniziare</h3>
+        <p>Controlla porzioni, allergeni e accessorio. Con i pulsanti sulla scheda puoi ricalcolare le quantità e spuntare gli ingredienti pronti.</p>
+      </article>
+      <article>
+        <h3>2. Un passaggio alla volta</h3>
+        <p>Ogni passaggio dichiara tempo e accessorio; quando serve trovi anche temperatura e velocità. I timer partono dal valore più basso degli intervalli, così controlli prima di cuocere troppo.</p>
+      </article>
+      <article>
+        <h3>3. Dopo aver cucinato</h3>
+        <p>Conservazione e sostituzioni sono nella scheda. Una ricetta diventa “testata” solo dopo una prova reale, con data, modello Mambo e foto del piatto.</p>
+      </article>
+    </div>
+    <p class="method-note">Guida indipendente, non affiliata a Cecotec. Verifica sempre accessori, limiti e sicurezza sul manuale del tuo modello.</p>
+  </section>
 
-    Segui le nostre ricette
-
-    <a href="{{ '/feed.xml' | relative_url }}">
-      tramite RSS
-    </a>
-
-  </p>
-
+  <p class="rss-subscribe">Segui le nuove ricette <a href="{{ '/feed.xml' | relative_url }}">tramite RSS</a>.</p>
 </div>
-
-
-<script>
-
-(function () {
-
-    const searchInput =
-        document.getElementById("recipe-search-input");
-
-    const categoryFilter =
-        document.getElementById("category-filter");
-
-    const resetButton =
-        document.getElementById("reset-search");
-
-    const searchCount =
-        document.getElementById("search-count");
-
-    const noResults =
-        document.getElementById("no-results");
-
-    const cards =
-        document.querySelectorAll(".recipe-card");
-
-
-    function normalize(value) {
-
-        return String(value || "")
-            .toLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .trim();
-
-    }
-
-
-    function filterRecipes() {
-
-        const query = normalize(
-            searchInput.value
-        );
-
-        const selectedCategory = normalize(
-            categoryFilter.value
-        );
-
-        const terms = query
-            .split(/\s+/)
-            .filter(Boolean);
-
-        let visible = 0;
-
-
-        cards.forEach(function (card) {
-
-            const text = normalize(
-                card.dataset.search
-            );
-
-            const categories = (
-                card.dataset.categories || ""
-            )
-                .split("|")
-                .map(normalize);
-
-            const matchesSearch = terms.every(
-                function (term) {
-
-                    return text.includes(term);
-
-                }
-            );
-
-            const matchesCategory =
-                !selectedCategory ||
-                categories.includes(
-                    selectedCategory
-                );
-
-            const show =
-                matchesSearch &&
-                matchesCategory;
-
-            card.hidden = !show;
-
-            if (show) {
-
-                visible++;
-
-            }
-
-        });
-
-
-        searchCount.textContent =
-
-            visible === 1
-
-                ? "1 ricetta trovata"
-
-                : visible + " ricette trovate";
-
-
-        noResults.hidden = visible !== 0;
-
-    }
-
-
-    searchInput.addEventListener(
-        "input",
-        filterRecipes
-    );
-
-    categoryFilter.addEventListener(
-        "change",
-        filterRecipes
-    );
-
-    resetButton.addEventListener(
-        "click",
-        function () {
-
-            searchInput.value = "";
-
-            categoryFilter.value = "";
-
-            filterRecipes();
-
-            searchInput.focus();
-
-        }
-    );
-
-    filterRecipes();
-
-})();
-
-</script>

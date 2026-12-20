@@ -3,9 +3,10 @@ layout: post
 title: Sambar Powder con Cecotec Mambo
 date: '2026-12-10 23:18:07'
 categories:
-- Spezie e condimenti
-- Cucina indiana
 - Preparazioni base
+tags:
+- Spezie
+- Cucina indiana
 description: 'Ricetta del Sambar powder con Cecotec Mambo: tosta e polverizza le spezie
   indiane per insaporire curry, zuppe e verdure con aromi autentici.'
 subtitle: Come tostare e polverizzare le spezie dell'India meridionale direttamente
@@ -18,6 +19,17 @@ image_license: CC BY-SA 4.0
 image_license_url: https://creativecommons.org/licenses/by-sa/4.0
 image_source: https://commons.wikimedia.org/wiki/File:Sambar_powder.jpg
 image_illustrative: true
+servings_base: 4
+servings_unit: cucchiai
+total_minutes: 20
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Senape
+storage: "In barattolo ermetico, al riparo da luce e umidità, fino a 3 mesi per il profumo migliore."
+substitutions:
+- Riduci i peperoncini se preferisci una miscela meno piccante; il sapore cambierà leggermente.
 ---
 
 Preparare in casa le miscele di spezie permette di riscoprire profumi intensi e sfumature aromatiche difficili da trovare nei prodotti confezionati. Il Sambar powder è una combinazione tradizionale dell'India meridionale a base di legumi tostati, peperoncini, coriandolo, cumino e foglie di curry, ideale per insaporire zuppe di lenticchie, stufati e verdure saltate. Grazie al Cecotec Mambo possiamo gestire con precisione sia la tostatura delicata per risvegliare gli oli essenziali degli ingredienti, sia la successiva macinazione fine, ottenendo una polvere uniforme e fragrante in pochi passaggi.
@@ -96,8 +108,6 @@ Una volta ottenuta la polvere di sambar, trasferitela in un barattolo di vetro a
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.bbcgoodfood.com/recipes/sambar-powder)

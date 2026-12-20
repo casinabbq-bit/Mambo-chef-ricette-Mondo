@@ -574,3 +574,148 @@ html {
     }
 
 }
+
+/* ======================================
+   QUADERNO MAMBO — STRUMENTI IN CUCINA
+   ====================================== */
+
+.search-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+.search-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+.favorites-toggle { font-weight: bold; color: #426b50; cursor: pointer; }
+.favorites-toggle input { width: 20px; height: 20px; vertical-align: middle; }
+
+.quick-recipes, .method, .related-recipes { margin: 42px 0; }
+.quick-grid, .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+.quick-card, .method-grid article {
+    background: #ffffff;
+    border: 1px solid #e8e3d8;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+}
+.quick-card { display: block; text-decoration: none !important; }
+.quick-card span { display: block; color: #8a6414; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: .04em; }
+.quick-card strong { display: block; color: #202b25; font-size: 20px; line-height: 1.35; margin-top: 6px; }
+.method-grid h3 { margin-top: 0; }
+.method-note { color: #667366; font-size: 14px; }
+
+.recipe-placeholder {
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 28px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #202b25, #426b50);
+}
+.recipe-placeholder span { color: #e4bd70; font-weight: bold; letter-spacing: .08em; text-transform: uppercase; }
+.recipe-placeholder strong { font-size: 22px; line-height: 1.35; }
+.recipe-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.favorite-button {
+    border: 1px solid #cfdccf;
+    background: #f4f8f4;
+    color: #426b50;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.favorite-button[aria-pressed="true"] { background: #fff3cf; border-color: #d7a64b; color: #6d4d08; }
+.recipe-facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.recipe-facts span { background: #faf8f2; border: 1px solid #e8e3d8; border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: bold; color: #202b25; }
+.tested-badge { font-size: 13px; font-weight: bold; color: #8a6414; }
+.tested-badge.is-tested { color: #2f6b3c; }
+
+.recipe-kicker { color: #8a6414; font-weight: bold; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
+.recipe-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+}
+.recipe-info-grid div { background: #ffffff; border: 1px solid #e8e3d8; border-radius: 14px; padding: 14px; }
+.recipe-info-grid span { display: block; color: #667366; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: .05em; }
+.recipe-info-grid strong { color: #202b25; }
+.tested-banner { border-left: 5px solid #d7a64b; background: #fff8e6; padding: 14px 18px; border-radius: 0 12px 12px 0; }
+.tested-banner.is-tested { border-color: #426b50; background: #edf5ed; }
+
+.kitchen-tools {
+    background: #202b25;
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 22px;
+    margin: 28px 0;
+}
+.kitchen-tools p { color: #e7ece7; font-size: 14px; }
+.servings-tool { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 18px; }
+.servings-tool button {
+    width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: #d7a64b; color: #202b25; font-size: 26px; font-weight: bold; cursor: pointer;
+}
+.kitchen-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.kitchen-actions button, .timer-button {
+    border: 1px solid #b5c9b9; background: #ffffff; color: #202b25;
+    border-radius: 999px; padding: 10px 16px; font-weight: bold; cursor: pointer;
+}
+#steps-progress { font-weight: bold; color: #e4bd70; }
+
+.post-content li.is-done { opacity: .55; text-decoration: line-through; }
+.ingredient-check { display: inline-block; margin-right: 8px; }
+.ingredient-check input { width: 20px; height: 20px; vertical-align: middle; }
+.step-card {
+    border: 1px solid #e8e3d8;
+    border-left: 5px solid #426b50;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    background: #fffdf8;
+}
+.step-card h3 { margin-top: 0; }
+.step-card.is-done { opacity: .62; border-left-color: #9db8a2; }
+.step-card.timer-done { border-left-color: #d7a64b; background: #fff8e6; }
+.step-controls { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.step-controls label { font-weight: bold; cursor: pointer; }
+.step-controls input { width: 20px; height: 20px; vertical-align: middle; }
+
+.practical-box {
+    background: #ffffff;
+    border: 1px solid #e8e3d8;
+    border-radius: 18px;
+    padding: 26px;
+    margin: 34px 0;
+}
+.source-note { color: #667366; font-size: 14px; }
+
+@media screen and (max-width: 900px) {
+    .search-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quick-grid, .method-grid { grid-template-columns: 1fr; }
+    .recipe-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 600px) {
+    .search-filters { grid-template-columns: 1fr; }
+    .recipe-placeholder { min-height: 180px; }
+    .kitchen-tools, .practical-box { padding: 18px; }
+    .step-card { padding: 16px; }
+}
+@media print {
+    .kitchen-tools, .step-controls, .favorite-button, .quick-recipes, .related-recipes { display: none !important; }
+    .step-card { break-inside: avoid; border-color: #999; }
+    .recipe-info-grid div, .practical-box { box-shadow: none; }
+}

@@ -4,14 +4,27 @@ title: Stelline di pancarré con mousse di prosciutto al Mambo
 date: '2026-12-15 02:26:28'
 categories:
 - Antipasti
-- Finger Food
-- Aperitivi
+tags:
+- Finger food
+- Aperitivo
 - Feste
 description: 'Stelline di pancarré con mousse di prosciutto al Cecotec Mambo: antipasto
   scenografico e veloce da preparare, perfetto per feste e buffet speciali.'
 subtitle: Un antipasto sfizioso e scenografico a base di pane tostato e crema spumosa,
   perfetto per buffet e aperitivi delle feste
 source_url: https://www.giallozafferano.com/recipes/sandwich-bread-stars-with-ham-mousse.html
+servings_base: 4
+servings_unit: porzioni
+total_minutes: 25
+difficulty: Facile
+tested: false
+mambo_model: Da verificare sul proprio modello
+allergens:
+- Glutine
+- Latte
+storage: "Assembla poco prima di servire. La mousse, coperta in frigorifero, si conserva fino a 1 giorno."
+substitutions:
+- Formaggio spalmabile al posto della ricotta, stessa quantità, per una mousse più soda.
 ---
 
 Cerchi un antipasto semplice da realizzare ma capace di portare una nota raffinata a tavola? Le stelline di pancarré con mousse di prosciutto al Mambo sono la soluzione ideale. Mentre il forno rende le basi di pane croccanti e dorate, il boccale del Mambo lavora ricotta, panna e prosciutto cotto fino a ottenere una crema liscia, vellutata e facile da dosare con la sac-à-poche. Completate con una nota fresca di ribes e mirto, queste tartine a forma di stella decorano il buffet con eleganza e gusto senza richiedere lunghe preparazioni.
@@ -27,10 +40,10 @@ Cerchi un antipasto semplice da realizzare ma capace di portare una nota raffina
 ## Ingredienti
 
 - **12 fette** Pancarré
-- **1 ¾ cucchiai** Burro fuso
-- **3.5 oz (circa 100 g)** Prosciutto cotto
-- **3 cucchiai** Ricotta vaccina
-- **3 ½ cucchiai** Panna fresca liquida
+- **circa 25 g** Burro fuso (1 cucchiaio e 3/4)
+- **100 g** Prosciutto cotto
+- **circa 45 g** Ricotta vaccina (3 cucchiai)
+- **circa 50 ml** Panna fresca liquida (3 cucchiai e 1/2)
 - **q.b.** Timo
 - **q.b.** Ribes rosso
 - **1 cucchiaino** Mirto (Fresco o essiccato per decorare)
@@ -45,6 +58,8 @@ Preriscaldare il forno ventilato a 180°C. Con un tagliabiscotti a stella di cir
 
 Tempo: 8-10 minuti | Temperatura: 180°C (forno)
 
+Accessorio: nessuno (forno)
+
 *Nota: Cottura in forno tradizionale*
 
 
@@ -54,6 +69,7 @@ Montare le lame nel boccale del Mambo. Inserire il prosciutto cotto spezzettato 
 
 Accessorio: Lame
 
+Tempo: 2 minuti
 
 ### Passaggio 3
 
@@ -73,7 +89,7 @@ Tempo: 20 secondi | Velocità: 9 | Accessorio: Lame
 
 Trasferire la mousse in una sac-à-poche munita di bocchetta a stella da 1,5 cm. Dressare un ciuffetto di mousse al centro di ogni stellina di pane fredda. Guarnire con chicchi di ribes e foglioline di mirto prima di servire.
 
-
+Tempo: 5 minuti | Accessorio: nessuno (passaggio manuale)
 
 ## Consigli dello chef
 
@@ -86,8 +102,6 @@ Per organizzare al meglio i preparativi, potete tostare le stelline di pane con 
 
 ---
 
-*Ricetta adattata per Cecotec Mambo. Le impostazioni sono
-una guida e possono richiedere piccoli aggiustamenti
-in base al modello e agli ingredienti.*
+*Ricetta adattata per Cecotec Mambo e non ancora segnata come testata in cucina. Le impostazioni sono una guida: verifica accessori e limiti sul manuale del tuo modello e controlla sempre cottura e allergeni sulle etichette. Guida indipendente, non affiliata a Cecotec.*
 
 Fonte originale: [Consulta la ricetta](https://www.giallozafferano.com/recipes/sandwich-bread-stars-with-ham-mousse.html)
