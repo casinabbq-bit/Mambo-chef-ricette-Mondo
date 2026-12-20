@@ -1,4 +1,5 @@
 import re
+import time
 import requests
 import yaml
 import unicodedata
@@ -150,16 +151,30 @@ def search_image(query):
         "format": "json"
     }
 
-    response = requests.get(
-        API_URL,
-        params=params,
-        headers=HEADERS,
-        timeout=30
-    )
+    result = None
+    for attempt, wait in enumerate((0, 10, 30, 60)):
+        if wait:
+            print(f"  API Wikimedia occupata: riprovo tra {wait} secondi")
+            time.sleep(wait)
+        response = requests.get(
+            API_URL,
+            params=params,
+            headers=HEADERS,
+            timeout=30
+        )
+        if response.status_code == 429:
+            continue
+        response.raise_for_status()
+        result = response.json()
+        error = result.get("error", {})
+        if "error" in result and "too many" in str(error).lower():
+            result = None
+            continue
+        break
 
-    response.raise_for_status()
-
-    result = response.json()
+    if not result:
+        print("  Errore API Wikimedia: Too Many Requests (dopo i tentativi)")
+        return None
 
     if "error" in result:
 
@@ -612,6 +627,7 @@ def main():
                 continue
 
             processed += 1
+            time.sleep(2)
 
             if process_post(post):
 
