@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Pasta con crema di zucca e salvia con Mambo Touch/Chef
+title: "Pasta con crema di zucca e salvia con Mambo Touch/Chef"
 date: '2026-12-20 13:03:00'
 categories:
 - Primi
@@ -9,8 +9,8 @@ tags:
 - Pasta
 - Vegetariano
 - Autunno
-description: Pasta con crema di zucca e salvia: zucca cotta e frullata nel Mambo Touch/Chef, pasta in pentola, mantecatura con parmigiano.
-subtitle: Dolce, cremosa e profumata di salvia, senza panna.
+description: "Pasta con crema di zucca e salvia: zucca cotta e frullata nel Mambo Touch/Chef, pasta in pentola, mantecatura con parmigiano."
+subtitle: "Dolce, cremosa e profumata di salvia, senza panna."
 original: true
 servings_base: 4
 servings_unit: porzioni

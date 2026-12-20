@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Insalata di couscous, verdure e uvetta con Mambo Touch/Chef
+title: "Insalata di couscous, verdure e uvetta con Mambo Touch/Chef"
 date: '2026-12-20 13:05:00'
 categories:
 - Piatti unici
@@ -8,8 +8,8 @@ tags:
 - Cucina quotidiana
 - Vegetariano
 - Veloce
-description: Couscous con verdure, ceci e uvetta: rapporto couscous-acqua preciso, verdure tritate nel Mambo Touch/Chef, pronto in 20 minuti.
-subtitle: Dolce e salato insieme, con ceci per renderlo un piatto unico vero.
+description: "Couscous con verdure, ceci e uvetta: rapporto couscous-acqua preciso, verdure tritate nel Mambo Touch/Chef, pronto in 20 minuti."
+subtitle: "Dolce e salato insieme, con ceci per renderlo un piatto unico vero."
 original: true
 servings_base: 4
 servings_unit: porzioni

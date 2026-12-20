@@ -1,14 +1,14 @@
 ---
 layout: post
-title: Insalata di riso integrale, tonno e piselli con Mambo Touch/Chef
+title: "Insalata di riso integrale, tonno e piselli con Mambo Touch/Chef"
 date: '2026-12-20 13:06:00'
 categories:
 - Piatti unici
 tags:
 - Cucina quotidiana
 - Pesce
-description: Insalata di riso integrale, tonno e piselli con salsa allo yogurt preparata nel Mambo Touch/Chef: piatto unico completo e leggero.
-subtitle: La classica insalata di riso, più leggera: yogurt al limone invece di maionese.
+description: "Insalata di riso integrale, tonno e piselli con salsa allo yogurt preparata nel Mambo Touch/Chef: piatto unico completo e leggero."
+subtitle: "La classica insalata di riso, più leggera: yogurt al limone invece di maionese."
 original: true
 servings_base: 4
 servings_unit: porzioni

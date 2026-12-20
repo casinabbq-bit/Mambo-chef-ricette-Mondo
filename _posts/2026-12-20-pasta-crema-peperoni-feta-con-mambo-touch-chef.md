@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Pasta con crema di peperoni e feta con Mambo Touch/Chef
+title: "Pasta con crema di peperoni e feta con Mambo Touch/Chef"
 date: '2026-12-20 13:02:00'
 categories:
 - Primi
@@ -8,8 +8,8 @@ tags:
 - Cucina quotidiana
 - Pasta
 - Vegetariano
-description: Pasta con crema di peperoni e feta: la salsa cuoce e si frulla nel Mambo Touch/Chef, la pasta in pentola per un risultato affidabile.
-subtitle: Salsa dolce e salata insieme, pronta mentre la pasta cuoce.
+description: "Pasta con crema di peperoni e feta: la salsa cuoce e si frulla nel Mambo Touch/Chef, la pasta in pentola per un risultato affidabile."
+subtitle: "Salsa dolce e salata insieme, pronta mentre la pasta cuoce."
 original: true
 servings_base: 4
 servings_unit: porzioni

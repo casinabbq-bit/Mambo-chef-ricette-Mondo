@@ -88,6 +88,13 @@ def validate(path: Path, strict_tested: bool) -> tuple[list[str], list[str], dic
     for field in REQUIRED_FIELDS:
         if field not in fm or fm[field] in ("", []):
             errors.append(f"campo obbligatorio mancante o vuoto: {field}")
+    for raw_line in text.split("---", 2)[1].splitlines():
+        if ": " in raw_line and not raw_line.startswith("- "):
+            key, _, value = raw_line.partition(": ")
+            if ": " in value and not value.startswith(('"', "'")):
+                errors.append(
+                    f"front matter non valido per Jekyll: {key} contiene ': ' senza virgolette"
+                )
     if not fm.get("source_url") and str(fm.get("original", "")).lower() != "true":
         errors.append("serve source_url per un adattamento oppure original: true per una ricetta originale")
 

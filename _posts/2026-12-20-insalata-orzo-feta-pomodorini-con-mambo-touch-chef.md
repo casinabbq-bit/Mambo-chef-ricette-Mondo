@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Insalata di orzo, feta e pomodorini con Mambo Touch/Chef
+title: "Insalata di orzo, feta e pomodorini con Mambo Touch/Chef"
 date: '2026-12-20 13:04:00'
 categories:
 - Piatti unici
@@ -8,8 +8,8 @@ tags:
 - Cucina quotidiana
 - Vegetariano
 - Senza cottura in forno
-description: Insalata di orzo, feta e pomodorini: orzo in pentola, verdure e condimento preparati con il Mambo Touch/Chef, pronta da portare via.
-subtitle: Piatto unico fresco, con proteine della feta e verdure croccanti.
+description: "Insalata di orzo, feta e pomodorini: orzo in pentola, verdure e condimento preparati con il Mambo Touch/Chef, pronta da portare via."
+subtitle: "Piatto unico fresco, con proteine della feta e verdure croccanti."
 original: true
 servings_base: 4
 servings_unit: porzioni

@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Risotto con zucchine e robiola con Mambo Touch/Chef
+title: "Risotto con zucchine e robiola con Mambo Touch/Chef"
 date: '2026-12-20 13:01:00'
 categories:
 - Primi
@@ -8,8 +8,8 @@ tags:
 - Cucina quotidiana
 - Risotti
 - Vegetariano
-description: Risotto zucchine e robiola nel Mambo Touch/Chef: dosi per 4, brodo ridotto per l'acqua delle zucchine e mantecatura fresca al limone.
-subtitle: Cremoso senza panna: la robiola entra a fuoco spento, con scorza di limone e basilico.
+description: "Risotto zucchine e robiola nel Mambo Touch/Chef: dosi per 4, brodo ridotto per l'acqua delle zucchine e mantecatura fresca al limone."
+subtitle: "Cremoso senza panna: la robiola entra a fuoco spento, con scorza di limone e basilico."
 original: true
 servings_base: 4
 servings_unit: porzioni

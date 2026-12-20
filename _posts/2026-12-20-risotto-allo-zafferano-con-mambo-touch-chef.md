@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Risotto allo zafferano con Mambo Touch/Chef
+title: "Risotto allo zafferano con Mambo Touch/Chef"
 date: '2026-12-20 13:00:00'
 categories:
 - Primi
@@ -8,8 +8,8 @@ tags:
 - Cucina quotidiana
 - Risotti
 - Vegetariano
-description: Risotto allo zafferano nel Mambo Touch/Chef: 320 g di riso e 900 ml di brodo per 4, con acqua ricalcolata per porzione e mantecatura finale.
-subtitle: Il primo classico da testare per fissare rapporto riso-brodo e tempi del Touch/Chef.
+description: "Risotto allo zafferano nel Mambo Touch/Chef: 320 g di riso e 900 ml di brodo per 4, con acqua ricalcolata per porzione e mantecatura finale."
+subtitle: "Il primo classico da testare per fissare rapporto riso-brodo e tempi del Touch/Chef."
 original: true
 servings_base: 4
 servings_unit: porzioni
