@@ -18,7 +18,7 @@ servings_unit: polpette
 total_minutes: 44
 difficulty: Facile
 tested: false
-mambo_model: Da verificare sul proprio modello
+mambo_model: Cecotec Mambo Touch/Chef
 allergens:
 - Latte
 - Uova

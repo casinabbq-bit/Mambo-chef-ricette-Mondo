@@ -21,7 +21,7 @@ servings_unit: porzioni
 total_minutes: 30
 difficulty: Facile
 tested: false
-mambo_model: Da verificare sul proprio modello
+mambo_model: Cecotec Mambo Touch/Chef
 allergens:
 - Glutine
 storage: "In frigorifero fino a 2 giorni."

@@ -16,7 +16,7 @@ Ogni ricetta pubblicata deve dichiarare in modo strutturato:
 - tempo totale realistico in minuti, inclusi marinature, riposi e
   raffreddamenti necessari prima di servire;
 - difficoltà: `Facile`, `Media` oppure `Difficile`;
-- modello Mambo di riferimento, oppure `Da verificare sul proprio modello`;
+- modello Mambo di riferimento: **Cecotec Mambo Touch/Chef** (deciso da Mattia il 20 dicembre 2026, è il modello che usa a casa e può testare);
 - stato di test onesto: `tested: false` finché non c'è una prova reale;
 - allergeni da verificare, conservazione e almeno una sostituzione ragionata;
 - fonte originale, quando la ricetta è un adattamento.

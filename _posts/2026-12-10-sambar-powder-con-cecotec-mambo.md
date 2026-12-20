@@ -24,7 +24,7 @@ servings_unit: cucchiai
 total_minutes: 20
 difficulty: Facile
 tested: false
-mambo_model: Da verificare sul proprio modello
+mambo_model: Cecotec Mambo Touch/Chef
 allergens:
 - Senape
 storage: "In barattolo ermetico, al riparo da luce e umidità, fino a 3 mesi per il profumo migliore."

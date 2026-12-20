@@ -18,7 +18,7 @@ servings_unit: muffin
 total_minutes: 50
 difficulty: Facile
 tested: false
-mambo_model: Da verificare sul proprio modello
+mambo_model: Cecotec Mambo Touch/Chef
 allergens:
 - Glutine
 - Uova

@@ -19,7 +19,7 @@ servings_unit: porzioni
 total_minutes: 75
 difficulty: Facile
 tested: false
-mambo_model: Da verificare sul proprio modello
+mambo_model: Cecotec Mambo Touch/Chef
 allergens:
 - Latte
 - Frutta a guscio

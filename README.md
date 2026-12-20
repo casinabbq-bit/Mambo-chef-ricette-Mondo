@@ -2,7 +2,7 @@
 
 **Cucina con il Mambo senza indovinare.**
 
-Ricettario indipendente per Cecotec Mambo, pubblicato con GitHub Pages:
+Ricettario indipendente per **Cecotec Mambo Touch/Chef** (modello di riferimento deciso da Mattia il 20 dicembre 2026), pubblicato con GitHub Pages:
 <https://casinabbq-bit.github.io/Mambo-chef-ricette-Mondo/>
 
 Ogni scheda deve essere utile mentre si cucina: dosi in grammi e

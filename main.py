@@ -800,6 +800,9 @@ Regole Quaderno Mambo (obbligatorie):
   o vaporiera nel robot; "nessuno (forno)", "nessuno (padella)" o
   "nessuno (passaggio manuale)" fuori dal robot.
 - Indica temperature in gradi Celsius e velocità quando servono.
+- Il modello di riferimento è il Cecotec Mambo Touch/Chef: usa solo
+  accessori e impostazioni plausibili per quel modello e segnala se
+  un passaggio richiede forno, padella o un altro strumento.
 - Non inventare funzioni del robot o ingredienti fondamentali.
 - Segnala i rischi concreti: vapore, lame, olio caldo, cottura
   completa di pollo e uova, tempi fuori dal frigorifero.
@@ -1027,7 +1030,7 @@ def write_article(recipe, article, source_url):
         "difficulty": recipe.difficulty,
         # La pipeline propone bozze: mai dichiarare un test non fatto.
         "tested": False,
-        "mambo_model": "Da verificare sul proprio modello",
+        "mambo_model": "Cecotec Mambo Touch/Chef",
         "allergens": recipe.allergens,
         "storage": recipe.storage,
         "substitutions": recipe.substitutions,

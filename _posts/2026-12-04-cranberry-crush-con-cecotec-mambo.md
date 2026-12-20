@@ -25,7 +25,7 @@ servings_unit: cocktail
 total_minutes: 5
 difficulty: Facile
 tested: false
-mambo_model: Da verificare sul proprio modello
+mambo_model: Cecotec Mambo Touch/Chef
 allergens:
 - Verifica solfiti e altri allergeni sulle etichette
 storage: "Da servire subito, con ghiaccio fresco. Non conservare il drink già diluito."
