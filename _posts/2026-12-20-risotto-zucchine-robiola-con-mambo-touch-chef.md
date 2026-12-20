@@ -5,9 +5,9 @@ date: '2026-12-20 13:01:00'
 categories:
 - Primi
 tags:
-- Cucina quotidiana
-- Risotti
-- Vegetariano
+- "Cucina quotidiana"
+- "Risotti"
+- "Vegetariano"
 description: "Risotto zucchine e robiola nel Mambo Touch/Chef: dosi per 4, brodo ridotto per l'acqua delle zucchine e mantecatura fresca al limone."
 subtitle: "Cremoso senza panna: la robiola entra a fuoco spento, con scorza di limone e basilico."
 original: true
@@ -18,12 +18,12 @@ difficulty: Facile
 tested: false
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
-- Latte
-- Sedano se presente nel brodo
+- "Latte"
+- "Sedano se presente nel brodo"
 storage: "In frigorifero fino a 2 giorni; riscalda con un goccio di brodo. La robiola tende a separarsi se bolle: scalda dolcemente."
 substitutions:
-- Robiola sostituibile con caprino fresco, stessa quantità, gusto più deciso.
-- Zucchine sostituibili con piselli surgelati, stessa quantità, aggiunti a metà cottura del riso.
+- "Robiola sostituibile con caprino fresco, stessa quantità, gusto più deciso."
+- "Zucchine sostituibili con piselli surgelati, stessa quantità, aggiunti a metà cottura del riso."
 ---
 
 Bozza da testare: le zucchine rilasciano acqua, quindi il brodo scende a **850 ml per 320 g di riso** (circa 210 ml a persona). È il secondo test sul rapporto riso-liquidi dopo lo zafferano.

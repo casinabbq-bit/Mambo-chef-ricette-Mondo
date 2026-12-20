@@ -5,9 +5,9 @@ date: '2026-12-20 13:04:00'
 categories:
 - Piatti unici
 tags:
-- Cucina quotidiana
-- Vegetariano
-- Senza cottura in forno
+- "Cucina quotidiana"
+- "Vegetariano"
+- "Senza cottura in forno"
 description: "Insalata di orzo, feta e pomodorini: orzo in pentola, verdure e condimento preparati con il Mambo Touch/Chef, pronta da portare via."
 subtitle: "Piatto unico fresco, con proteine della feta e verdure croccanti."
 original: true
@@ -18,12 +18,12 @@ difficulty: Facile
 tested: false
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
-- Glutine
-- Latte
+- "Glutine"
+- "Latte"
 storage: "In frigorifero fino a 2 giorni in contenitore chiuso. Aggiungi la feta al momento di servire se la prepari in anticipo."
 substitutions:
-- Orzo sostituibile con farro perlato, stessa quantità, cottura più lunga.
-- Feta sostituibile con mozzarella a cubetti, 150 g, ben scolata.
+- "Orzo sostituibile con farro perlato, stessa quantità, cottura più lunga."
+- "Feta sostituibile con mozzarella a cubetti, 150 g, ben scolata."
 ---
 
 Bozza da testare: l'orzo cuoce in pentola come la pasta, il Mambo trita le verdure e monta il condimento. Si mangia a temperatura ambiente, quindi è perfetta per pranzo in ufficio o picnic.

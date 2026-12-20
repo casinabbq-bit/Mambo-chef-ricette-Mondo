@@ -5,9 +5,9 @@ date: '2026-12-20 13:05:00'
 categories:
 - Piatti unici
 tags:
-- Cucina quotidiana
-- Vegetariano
-- Veloce
+- "Cucina quotidiana"
+- "Vegetariano"
+- "Veloce"
 description: "Couscous con verdure, ceci e uvetta: rapporto couscous-acqua preciso, verdure tritate nel Mambo Touch/Chef, pronto in 20 minuti."
 subtitle: "Dolce e salato insieme, con ceci per renderlo un piatto unico vero."
 original: true
@@ -18,12 +18,12 @@ difficulty: Facile
 tested: false
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
-- Glutine
-- Frutta a guscio
+- "Glutine"
+- "Frutta a guscio"
 storage: "In frigorifero fino a 2 giorni. Prima di servire, sgrana con una forchetta e aggiungi un filo d'olio e limone."
 substitutions:
-- Mandorle sostituibili con pinoli tostati, 30 g.
-- Ceci sostituibili con lenticchie già cotte, stessa quantità sgocciolata.
+- "Mandorle sostituibili con pinoli tostati, 30 g."
+- "Ceci sostituibili con lenticchie già cotte, stessa quantità sgocciolata."
 ---
 
 Bozza da testare: il couscous si idrata fuori dal fuoco con **330 ml di acqua calda per 300 g** (rapporto 1,1 a 1 da verificare), il Mambo trita le verdure e prepara il condimento. Niente cottura in caraffa.

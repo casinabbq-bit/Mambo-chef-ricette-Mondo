@@ -89,8 +89,10 @@ def validate(path: Path, strict_tested: bool) -> tuple[list[str], list[str], dic
         if field not in fm or fm[field] in ("", []):
             errors.append(f"campo obbligatorio mancante o vuoto: {field}")
     for raw_line in text.split("---", 2)[1].splitlines():
-        if ": " in raw_line and not raw_line.startswith("- "):
+        if ": " in raw_line:
             key, _, value = raw_line.partition(": ")
+            if raw_line.startswith("- "):
+                key, value = "voce elenco", raw_line[2:]
             if ": " in value and not value.startswith(('"', "'")):
                 errors.append(
                     f"front matter non valido per Jekyll: {key} contiene ': ' senza virgolette"

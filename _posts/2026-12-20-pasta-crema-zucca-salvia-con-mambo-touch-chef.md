@@ -5,10 +5,10 @@ date: '2026-12-20 13:03:00'
 categories:
 - Primi
 tags:
-- Cucina quotidiana
-- Pasta
-- Vegetariano
-- Autunno
+- "Cucina quotidiana"
+- "Pasta"
+- "Vegetariano"
+- "Autunno"
 description: "Pasta con crema di zucca e salvia: zucca cotta e frullata nel Mambo Touch/Chef, pasta in pentola, mantecatura con parmigiano."
 subtitle: "Dolce, cremosa e profumata di salvia, senza panna."
 original: true
@@ -19,12 +19,12 @@ difficulty: Facile
 tested: false
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
-- Glutine
-- Latte
+- "Glutine"
+- "Latte"
 storage: "La crema di zucca si conserva in frigorifero fino a 3 giorni o si congela fino a 2 mesi."
 substitutions:
-- Parmigiano sostituibile con pecorino, 40 g, gusto più sapido.
-- Zucca delica sostituibile con zucca mantovana, stessa quantità pulita.
+- "Parmigiano sostituibile con pecorino, 40 g, gusto più sapido."
+- "Zucca delica sostituibile con zucca mantovana, stessa quantità pulita."
 ---
 
 Bozza da testare: la zucca cuoce in caraffa con poca acqua e si frulla in crema; la pasta cuoce in pentola. La salvia in burro si fa in padella mentre la pasta scola: è l'unico passaggio fuori dal robot oltre alla pentola.

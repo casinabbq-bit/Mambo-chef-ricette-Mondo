@@ -5,8 +5,8 @@ date: '2026-12-20 13:06:00'
 categories:
 - Piatti unici
 tags:
-- Cucina quotidiana
-- Pesce
+- "Cucina quotidiana"
+- "Pesce"
 description: "Insalata di riso integrale, tonno e piselli con salsa allo yogurt preparata nel Mambo Touch/Chef: piatto unico completo e leggero."
 subtitle: "La classica insalata di riso, più leggera: yogurt al limone invece di maionese."
 original: true
@@ -17,13 +17,13 @@ difficulty: Facile
 tested: false
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
-- Pesce
-- Latte
-- Uova se presenti nello yogurt scelto
+- "Pesce"
+- "Latte"
+- "Uova se presenti nello yogurt scelto"
 storage: "In frigorifero fino a 2 giorni in contenitore chiuso. Non lasciare a temperatura ambiente oltre 2 ore per via di tonno e yogurt."
 substitutions:
-- Yogurt greco sostituibile con maionese leggera, 120 g.
-- Tonno sostituibile con salmone al naturale sgocciolato, stessa quantità.
+- "Yogurt greco sostituibile con maionese leggera, 120 g."
+- "Tonno sostituibile con salmone al naturale sgocciolato, stessa quantità."
 ---
 
 Bozza da testare: il riso integrale cuoce in pentola (tempi lunghi, in caraffa non conviene), il Mambo prepara la salsa allo yogurt e trita le verdure. Piatto unico con proteine del tonno e fibre del riso integrale.

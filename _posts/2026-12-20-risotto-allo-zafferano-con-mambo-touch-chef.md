@@ -5,9 +5,9 @@ date: '2026-12-20 13:00:00'
 categories:
 - Primi
 tags:
-- Cucina quotidiana
-- Risotti
-- Vegetariano
+- "Cucina quotidiana"
+- "Risotti"
+- "Vegetariano"
 description: "Risotto allo zafferano nel Mambo Touch/Chef: 320 g di riso e 900 ml di brodo per 4, con acqua ricalcolata per porzione e mantecatura finale."
 subtitle: "Il primo classico da testare per fissare rapporto riso-brodo e tempi del Touch/Chef."
 original: true
@@ -18,12 +18,12 @@ difficulty: Facile
 tested: false
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
-- Latte
-- Sedano se presente nel brodo
+- "Latte"
+- "Sedano se presente nel brodo"
 storage: "In frigorifero fino a 2 giorni; riscalda con 2-3 cucchiai di brodo o acqua per porzione. Non congelare."
 substitutions:
-- Brodo vegetale al posto del brodo di carne, stesso volume.
-- Riso Arborio al posto del Carnaroli: controlla la cottura 2 minuti prima.
+- "Brodo vegetale al posto del brodo di carne, stesso volume."
+- "Riso Arborio al posto del Carnaroli: controlla la cottura 2 minuti prima."
 ---
 
 Bozza da testare: il Mambo mescola e cuoce il risotto in caraffa, tu controlli solo consistenza e sale. Rapporto base da verificare: **80 g di riso e 225 ml di brodo a persona**; per 2 persone 160 g e 450 ml, per 6 persone 480 g e 1350 ml, verificando prima la capienza utile della caraffa.

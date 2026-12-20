@@ -5,9 +5,9 @@ date: '2026-12-20 13:02:00'
 categories:
 - Primi
 tags:
-- Cucina quotidiana
-- Pasta
-- Vegetariano
+- "Cucina quotidiana"
+- "Pasta"
+- "Vegetariano"
 description: "Pasta con crema di peperoni e feta: la salsa cuoce e si frulla nel Mambo Touch/Chef, la pasta in pentola per un risultato affidabile."
 subtitle: "Salsa dolce e salata insieme, pronta mentre la pasta cuoce."
 original: true
@@ -18,12 +18,12 @@ difficulty: Facile
 tested: false
 mambo_model: Cecotec Mambo Touch/Chef
 allergens:
-- Glutine
-- Latte
+- "Glutine"
+- "Latte"
 storage: "La crema si conserva in frigorifero fino a 3 giorni. La pasta già condita va mangiata subito o riscaldata in padella con poca acqua."
 substitutions:
-- Feta sostituibile con ricotta salata grattugiata, 80 g, aggiungendo sale con cautela.
-- Peperoni rossi sostituibili con peperoni gialli, stessa quantità, crema più dolce.
+- "Feta sostituibile con ricotta salata grattugiata, 80 g, aggiungendo sale con cautela."
+- "Peperoni rossi sostituibili con peperoni gialli, stessa quantità, crema più dolce."
 ---
 
 Bozza da testare: il Mambo fa la crema, la pasta cuoce in pentola in acqua salata. È la scelta più affidabile per un principiante: niente pasta scotta in caraffa e salsa vellutata garantita dalle lame.
