@@ -278,11 +278,11 @@ def search_image(query):
 
         relevance = len(matched) / len(required)
 
-        # Tutte le parole della singola
-        # ricerca devono essere presenti
-        # nel titolo o nella descrizione.
+        # Almeno il 60% delle parole della ricerca deve essere
+        # presente nel titolo o nella descrizione: con query lunghe
+        # richiedere il 100% scarta foto pertinenti.
 
-        if relevance < 1.0:
+        if relevance < 0.6 or len(matched) < 2:
             continue
 
         image_url = (
