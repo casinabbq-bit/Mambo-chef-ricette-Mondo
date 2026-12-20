@@ -17,7 +17,7 @@ IMAGES_DIR = Path("assets/recipes")
 
 API_URL = "https://commons.wikimedia.org/w/api.php"
 
-MAX_POSTS = 3
+MAX_POSTS = 25
 MAX_IMAGE_SIZE = 5_000_000
 
 HEADERS = {
